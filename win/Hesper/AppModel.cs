@@ -485,6 +485,10 @@ sealed class AppModel
         setup = ("Preparing…", null);
         Emit();
         var ui = SynchronizationContext.Current;
+        // Setup.Run's last report ("Ready") is posted, and this method then goes on at once, on the
+        // same thread: that post arrives after `setup = null` below. Taken then, it left the setup
+        // "running" until a restart (AI models' buttons and Reinstall greyed out after a first launch).
+        var done = false;
         try
         {
             Settings.WriteConfig();
@@ -492,7 +496,7 @@ sealed class AppModel
             var speakerModels = Path.Combine(Paths.Home, "models", "nemo_en_titanet_small.onnx");
             var modelsThere = Setup.WasInstalled && File.Exists(speakerModels)
                               && new[] { NotesModel, SpeechModel, "base" }.All(m => m.Length > 0 && have.ContainsKey(m));
-            await Setup.Run((text, p) => ui?.Post(_ => { setup = (text, p); Emit(); }, null), CancellationToken.None, modelsThere);
+            await Setup.Run((text, p) => ui?.Post(_ => { if (done) return; setup = (text, p); Emit(); }, null), CancellationToken.None, modelsThere);
             PinModels();
         }
         catch (Exception e)
@@ -502,6 +506,7 @@ sealed class AppModel
             if (Settings.Welcomed)  // set up again after an update, in the background: say so
                 Notify?.Invoke(T("Hesper couldn't finish setting up"), T("Click here to try again."), () => OpenWelcomeWindow?.Invoke());
         }
+        done = true;
         setup = null;
         Emit();
         ResumeUnprocessed();
@@ -779,7 +784,8 @@ sealed class AppModel
                 {
                     if (s != null) jobStep = s;
                     if (p != null) jobProgress = p;
-                    if (modelJob != null && job.Kind == "model") { modelJob["status"] = jobStep; modelJob["progress"] = jobProgress; }
+                    // Not once that job is over: a progress line arriving late would leave the download "running"
+                    if (modelJob != null && job.Kind == "model" && current == job) { modelJob["status"] = jobStep; modelJob["progress"] = jobProgress; }
                     Emit();
                 }, null);
             });
