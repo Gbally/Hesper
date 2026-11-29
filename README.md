@@ -117,7 +117,7 @@ Details in [INSTALL.txt](mac/INSTALL.txt).
 
 ### Windows (preview)
 
-Requirements: Windows 10 or 11, 16 GB memory, ~8 GB free disk space. An NVIDIA graphics card makes
+Requirements: Windows 10 or 11, 8 GB memory or more (16 GB recommended), ~8 GB free disk space. An NVIDIA graphics card makes
 it about 5× faster; without one everything runs on the processor.
 
 1. Get Hesper from the [Microsoft Store](https://apps.microsoft.com/detail/9ppcqszfl1fh): signed by
