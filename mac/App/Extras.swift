@@ -123,7 +123,7 @@ extension AppModel {
             startRecording(title: URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first { $0.name == "title" }?.value ?? "")
             // Anything on this Mac can open a link: a recording started by one is always announced.
-            notify(title: tr("Recording started"), body: tr("Started by a hesper:// link (Shortcuts, Raycast…)."))
+            notify(title: tr("Recording started"), body: tr("Started by a hesper:// link (Shortcuts, Raycast…).") + stopHint)
         case "stop": stopRecording()
         case "toggle": toggleRecording()
         case "pause": if isRecording && !isPaused { togglePause() }

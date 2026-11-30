@@ -322,6 +322,10 @@ struct HomeView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
+                if let hk = model.settings.hotkey {  // remembered for when the menu bar icon is out of reach
+                    Text(tr("%@ stops the recording from any app.", hk.display))
+                        .font(.caption).foregroundColor(.secondary).frame(maxWidth: .infinity)
+                }
                 Button("Discard this recording", role: .destructive) { confirmDiscard = true }
                     .buttonStyle(.borderless)
                     .font(.caption)

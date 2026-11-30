@@ -88,6 +88,7 @@ struct AppSettings: Codable, Equatable {
     var calendarLink = ""        // a calendar's ICS / webcal link (Google, the new Outlook…), besides the Mac's calendar
     var allowLinks = true        // hesper:// links (Shortcuts, Raycast, Stream Deck…) can start, stop, pause, mark
     var autoRecord = false       // start when a call starts, stop when it ends
+    var recordingBar = false     // a small bar over every window while recording (RecordingBar.swift)
     var defaultTemplate = "general"
     var hotkey: Hotkey? = .defaultShortcut
     var markHotkey: Hotkey? = .defaultMark   // while recording: mark the moment as important
@@ -144,6 +145,7 @@ struct AppSettings: Codable, Equatable {
         calendarLink = try c.decodeIfPresent(String.self, forKey: .calendarLink) ?? ""
         allowLinks = try c.decodeIfPresent(Bool.self, forKey: .allowLinks) ?? d.allowLinks
         autoRecord = try c.decodeIfPresent(Bool.self, forKey: .autoRecord) ?? d.autoRecord
+        recordingBar = try c.decodeIfPresent(Bool.self, forKey: .recordingBar) ?? d.recordingBar
         defaultTemplate = try c.decodeIfPresent(String.self, forKey: .defaultTemplate) ?? d.defaultTemplate
         hotkey = c.contains(.hotkey) ? try c.decodeIfPresent(Hotkey.self, forKey: .hotkey) : d.hotkey
         markHotkey = c.contains(.markHotkey) ? try c.decodeIfPresent(Hotkey.self, forKey: .markHotkey) : d.markHotkey
@@ -180,7 +182,7 @@ struct AppSettings: Codable, Equatable {
 
     private enum CodingKeys: String, CodingKey {
         case myName, language, languages, notesLanguage, useCalendar, callReminders, endReminders, stopWhenOver, notifyWhenReady,
-             emailApp, gmailAccount, briefs, dueReminders, weeklyRecap, calendarLink, allowLinks, autoRecord, defaultTemplate, hotkey, markHotkey, audioRetentionDays, llmModel, whisperModel,
+             emailApp, gmailAccount, briefs, dueReminders, weeklyRecap, calendarLink, allowLinks, autoRecord, recordingBar, defaultTemplate, hotkey, markHotkey, audioRetentionDays, llmModel, whisperModel,
              vocabulary, summaryStyle, todoFilter, teamsOnly, keepAudio, storage, oneDrivePath,
              customFolderPath, notesFolderPath, exportFolderPath, autoExport, notesTiming, laterModel, laterWindows,
              laterInWindows, laterWhenIdle, laterIdleMinutes, laterWhenLocked
@@ -204,6 +206,7 @@ struct AppSettings: Codable, Equatable {
         try c.encode(calendarLink, forKey: .calendarLink)
         try c.encode(allowLinks, forKey: .allowLinks)
         try c.encode(autoRecord, forKey: .autoRecord)
+        try c.encode(recordingBar, forKey: .recordingBar)
         try c.encode(defaultTemplate, forKey: .defaultTemplate)
         try c.encode(hotkey, forKey: .hotkey)
         try c.encode(markHotkey, forKey: .markHotkey)

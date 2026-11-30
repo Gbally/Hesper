@@ -78,6 +78,7 @@ final class AppModel: ObservableObject {
             saveSettings()
             if settings.hotkey != oldValue.hotkey { HotkeyCenter.shared.register(settings.hotkey) }
             if settings.markHotkey != oldValue.markHotkey, isRecording { HotkeyCenter.shared.register(settings.markHotkey, slot: 2) }
+            if settings.recordingBar != oldValue.recordingBar { RecordingBar.sync(self) }
         }
     }
     @Published var meetings: [Meeting] = []
@@ -88,7 +89,7 @@ final class AppModel: ObservableObject {
     @Published var setupError: String?
 
     // Recording
-    @Published var recorder: MeetingRecorder?
+    @Published var recorder: MeetingRecorder? { didSet { RecordingBar.sync(self) } }
     @Published var recordingID: Meeting.ID?
     @Published var elapsed: Double = 0
     @Published var micLevel: Float = 0
@@ -429,7 +430,7 @@ final class AppModel: ObservableObject {
     var isRecording: Bool { recorder != nil || demoRecording }
     /// Screenshots and the demo video only (`--demo … --fake-recording`): the recording card, with no
     /// recording behind it.
-    @Published var demoRecording = false
+    @Published var demoRecording = false { didSet { RecordingBar.sync(self) } }
     static func demoFlag(_ name: String) -> Bool { demo != nil && CommandLine.arguments.contains(name) }
 
     func toggleRecording() {
@@ -460,7 +461,7 @@ final class AppModel: ObservableObject {
                                               duration: nil, calendar: event, template: template ?? settings.defaultTemplate))
                 if auto {
                     notify(title: tr("Recording “%@”", name.isEmpty ? tr("this call") : name),
-                           body: tr("Started automatically — it stops by itself when the call ends."), category: "AUTO")
+                           body: tr("Started automatically — it stops by itself when the call ends.") + stopHint, category: "AUTO")
                 }
                 recordingEvent = event
                 endReminderSent = false
@@ -1161,6 +1162,9 @@ final class AppModel: ObservableObject {
         notify(title: event.map { tr("Record “%@”?", $0.title) } ?? tr("Record this call?"),
                body: tr("%@ is using the microphone. Click Record to take notes with Hesper.", app), category: "CALL")
     }
+
+    /// " ⌃⌥R stops the recording from any app." after a recording's notification ("" without a shortcut).
+    var stopHint: String { settings.hotkey.map { " " + tr("%@ stops the recording from any app.", $0.display) } ?? "" }
 
     func notify(title: String, body: String, category: String? = nil) {
         let content = UNMutableNotificationContent()

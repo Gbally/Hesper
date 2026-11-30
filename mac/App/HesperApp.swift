@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let args = CommandLine.arguments
         func value(_ flag: String) -> String? { args.firstIndex(of: flag).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil } }
         if args.contains("--light") { NSApp.appearance = NSAppearance(named: .aqua) }  // screenshots
+        if AppModel.demoFlag("--recording-bar") { model.settings.recordingBar = true }  // testing (never saved in a demo)
         if let i = args.firstIndex(of: "--settings") {
             let tab = i + 1 < args.count ? SettingsTab(rawValue: args[i + 1]) : nil
             Windows.showSettings(model, tab: tab)
@@ -113,9 +114,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         for url in urls { model.handleLink(url) }
     }
 
-    /// The Dock icon (shown while the detached window is open) brings that window back.
+    /// Opened again (Spotlight, Launchpad, the Finder) or its Dock icon clicked: Hesper's window,
+    /// so it's within reach even when the menu bar icon is hidden (a small screen, an app with many
+    /// menus).
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if Windows.isDetached { Windows.showMain(model) }
+        if model.shouldWelcome { Windows.showWelcome(model) } else { Windows.showMain(model) }
         return false
     }
 

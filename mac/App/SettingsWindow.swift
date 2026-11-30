@@ -307,6 +307,10 @@ struct RecordingPane: View {
             Toggle("Record calls automatically", isOn: $model.settings.autoRecord)
             Caption("Starts when Teams, Zoom or a browser call uses the microphone, and stops when the call ends.")
         }
+        Section("While recording") {
+            Toggle("Show a recording bar over other windows", isOn: $model.settings.recordingBar)
+            Caption("The timer, Pause and Stop stay in view even when the menu bar icon is hidden (a small screen, an app with many menus). Drag it anywhere.")
+        }
         Section("Calendar") { CalendarRow() }
         Section("Languages") {
             LanguagesSection()
