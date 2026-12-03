@@ -217,6 +217,9 @@ struct MeetingView: View {
                         }
                     }
                 }
+                if let possible = n.possible, !possible.isEmpty, !editing {
+                    PossibleTodos(meeting: m, items: possible)
+                }
                 bullets("Summary", n.summary)
                 ForEach(n.sections ?? [], id: \.self) { sec in bullets(sec.title, sec.items) }
                 bullets("Decisions", n.decisions)
@@ -696,5 +699,68 @@ struct AskView: View {
             question = model.askQuestion
             NSApp.activate(ignoringOtherApps: true)
         }
+    }
+}
+
+/// The to-dos the check doubted, folded away under the list: "+" adds a right one to the to-dos,
+/// "×" drops a wrong one (both kept in notes.original.json's pair: what the model wrote, what it should have).
+struct PossibleTodos: View {
+    @EnvironmentObject var model: AppModel
+    var meeting: Meeting
+    var items: [ActionItem]
+    @State private var open = AppModel.demoFlag("--expand-possible")  // screenshots: shown open
+    @State private var whereShown: Set<Int> = []
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button { withAnimation(.easeInOut(duration: 0.15)) { open.toggle() } } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: open ? "chevron.down" : "chevron.right").font(.caption2.weight(.semibold))
+                    Text(tr("Possible to-dos (%@)", "\(items.count)")).font(.caption.weight(.medium))
+                    Spacer(minLength: 0)
+                }
+                .foregroundColor(.secondary)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("To-dos Hesper isn't sure about. Add the right ones to the list.")
+            if open {
+                ForEach(Array(items.enumerated()), id: \.offset) { i, a in
+                    HStack(alignment: .top, spacing: 8) {
+                        Button { model.acceptPossible(meeting.id, i) } label: {
+                            Image(systemName: "plus.circle").foregroundColor(Brand.accent)
+                        }
+                        .buttonStyle(.borderless)
+                        .help("Add to the to-dos")
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(a.task).font(.callout).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                            HStack(spacing: 6) {
+                                if !a.owner.isEmpty { Text(a.owner).font(.caption).foregroundColor(.secondary) }
+                                if !a.due.isEmpty { Text(a.due).font(.caption).foregroundColor(.secondary) }
+                            }
+                        }
+                        Spacer(minLength: 0)
+                        if a.at != nil && meeting.hasTranscript {
+                            Button {
+                                if whereShown.contains(i) { whereShown.remove(i) } else { whereShown.insert(i) }
+                            } label: {
+                                Image(systemName: "text.quote").foregroundColor(whereShown.contains(i) ? Brand.accent : .secondary)
+                            }
+                            .buttonStyle(.borderless)
+                            .help("Where was this said?")
+                        }
+                        Button { model.dismissPossible(meeting.id, i) } label: {
+                            Image(systemName: "xmark").font(.caption).foregroundColor(.secondary)
+                        }
+                        .buttonStyle(.borderless)
+                        .help("Not a to-do")
+                    }
+                    if whereShown.contains(i), let at = a.at {
+                        WhereSaid(meeting: meeting, at: at).padding(.leading, 26)
+                    }
+                }
+            }
+        }
+        .padding(.top, 2)
     }
 }

@@ -487,6 +487,23 @@ def test_judge_actions():
     judge_actions(llm, "Organizer: Guillaume\nInvited: Ana\n(Speaker labels …)\n\n" + transcript, todos)
     assert ">> [00:00:09] Ana: I'll send the deck tonight" in llm.asked[1], llm.asked[1]
     assert judge_actions(Fake([]), transcript, todos, "off") == todos
+    # The doubtful ones (between standard and strict) are listed apart as possible to-dos; strict drops them
+    from hesper.summarize import _with_actions, sort_actions
+    assert sort_actions(Fake([-1.8, 1.5]), transcript, todos) == (todos[1:], todos[:1])
+    assert sort_actions(Fake([-1.8, 1.5]), transcript, todos, "strict") == (todos[1:], [])
+    assert sort_actions(Fake([-3.0, 1.5]), transcript, todos) == (todos[1:], [])
+    assert sort_actions(Fake([]), transcript, todos, "off") == (todos, [])
+    from hesper.notes import parse_notes, render_markdown
+    rows = [dict(t, due="", at="00:00:0" + str(i)) for i, t in enumerate(todos)]
+    md = _with_actions("## Summary\n- The deck\n\n## Open questions\n- None.", rows[1:], rows[:1])
+    notes = parse_notes(md)
+    assert [a["task"] for a in notes["actions"]] == ["send the deck"], notes
+    assert [a["task"] for a in notes["possible"]] == ["share her screen"], notes
+    assert "## Possible to-dos" not in _with_actions("## Summary\n- x", rows[1:], [])
+    assert parse_notes("## Action items\n| Owner | Task | Due | At |\n|---|---|---|---|\n| Ana | send it | — | 00:00:01 |")["possible"] == []
+    out = render_markdown(dict(notes, title="T", date="2026-12-03T10:00:00"), "00:01:00")
+    assert out.index("## Action items") < out.index("## Possible to-dos") < out.index("## Open questions"), out
+    assert [a["task"] for a in parse_notes(out)["possible"]] == ["share her screen"]
 
 def test_whisper_stall():
     """Whisper that stops moving ends the job with a message instead of running forever."""

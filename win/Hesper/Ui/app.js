@@ -84,6 +84,8 @@ const ICONS = {
   wave: '<path d="M2 8h1.5M5 5v6M8 3v10M11 5.5v5M14 8h-1"/>',
   warn: '<path d="M8 2 15 14H1z" fill="currentColor" stroke="none"/><path d="M8 6.5v3.5M8 12v.2" stroke="var(--bg)"/>',
   chevron: '<path d="M6 3.5 10.5 8 6 12.5"/>',
+  plus: '<circle cx="8" cy="8" r="6"/><path d="M8 5.2v5.6M5.2 8h5.6"/>',
+  close: '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>',
   mic: '<rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2"/>',
   speaker: '<path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.5 6.5 0 0 1 0 9"/>',
   person: '<circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/>',
@@ -587,6 +589,7 @@ async function onContentMenu(e) {
 
 // ============================================================ a meeting
 let meeting = null, view = "notes", speakers = null, editing = null, drawnAt = "", meetingSeen = "", whereOpen = new Set(), playingSeen = null;
+let possibleOpen = false;  // the "Possible to-dos" fold
 
 async function loadMeeting(id) {
   meeting = await call("meeting", { id });
@@ -663,7 +666,15 @@ function renderMeeting() {
     if (act === "namesRight") call("confirmNames", { id: m.id });
     if (act === "writeNow") call("writeLaterNow");
     const where = e.target.closest("[data-where]")?.dataset.where;
-    if (where != null) { e.preventDefault(); whereOpen.has(+where) ? whereOpen.delete(+where) : whereOpen.add(+where); renderMeeting(); }
+    if (where != null) {
+      e.preventDefault();
+      const key = /^\d+$/.test(where) ? +where : where;  // "p2": a possible to-do's
+      whereOpen.has(key) ? whereOpen.delete(key) : whereOpen.add(key);
+      renderMeeting();
+    }
+    if (act === "possible") { possibleOpen = !possibleOpen; renderMeeting(); }
+    const accept = e.target.closest("[data-accept]")?.dataset.accept, dismiss = e.target.closest("[data-dismiss]")?.dataset.dismiss;
+    if (accept != null || dismiss != null) call("possibleTodo", { id: m.id, index: +(accept ?? dismiss), accept: accept != null });
     const listen = e.target.closest("[data-listen]");
     if (listen) { e.preventDefault(); call("playMoment", { id: m.id, key: listen.dataset.listen, from: +listen.dataset.from, length: +listen.dataset.length }); }
   };
@@ -711,6 +722,16 @@ function notesHtml(m, busy) {
           ${a.at && m.transcript.length ? `<button class="plain where" data-where="${i}" title="${L("Where was this said?")}">${icon("quote", "icon small")}</button>` : ""}</div>
         ${a.at && whereOpen.has(i) ? whereSaid(m, a.at) : ""}</span></label>`;
   }).join("")}</section>`);
+  // The to-dos the check doubted, folded away: "+" adds a right one to the list, "×" drops a wrong one
+  if (n.possible?.length) out.push(`<section class="possible"><button class="plain possible-fold ${possibleOpen ? "open" : ""}" data-act="possible"
+      title="${L("To-dos Hesper isn't sure about. Add the right ones to the list.")}">${icon("chevron", "icon small")}${esc(tr("Possible to-dos (%@)", n.possible.length))}</button>
+    ${possibleOpen ? n.possible.map((a, i) => `<div class="todo possible-todo">
+      <button class="plain accept" data-accept="${i}" title="${L("Add to the to-dos")}">${icon("plus")}</button>
+      <span class="grow"><div class="task">${esc(a.task)}</div>
+        <div class="row" style="gap:6px"><span class="caption">${esc(a.owner)}</span>${a.due ? `<span class="caption">${esc(a.due)}</span>` : ""}
+          ${a.at && m.transcript.length ? `<button class="plain where" data-where="p${i}" title="${L("Where was this said?")}">${icon("quote", "icon small")}</button>` : ""}</div>
+        ${a.at && whereOpen.has("p" + i) ? whereSaid(m, a.at) : ""}</span>
+      <button class="plain dismiss" data-dismiss="${i}" title="${L("Not a to-do")}">${icon("close", "icon small")}</button></div>`).join("") : ""}</section>`);
   for (const s of n.sections ?? []) out.push(bullets(s.title, s.items));
   out.push(bullets("Open questions", n.questions));
   out.push(highlightsHtml(m));
@@ -903,8 +924,8 @@ const STYLES = { brief: ["Brief", "As short as possible — a few bullet points 
                  standard: ["Standard", "The main topics and outcomes, one line each."],
                  detailed: ["Detailed", "Long notes with context, who said what, numbers — for people who missed the meeting."] };
 const FILTERS = { off: ["Off", "Every to-do the AI finds is listed."],
-                  standard: ["Standard", "Each to-do is checked once more: about a third of the false ones go, almost no real ones (a few seconds per to-do)."],
-                  strict: ["Strict", "Removes about half of the false to-dos, but also about one real to-do in ten."] };
+                  standard: ["Standard", "Each to-do is checked once more: the doubtful ones are set apart under “Possible to-dos”, where one click adds a right one (a few seconds per to-do)."],
+                  strict: ["Strict", "Only the to-dos the check is sure of: the doubtful ones are left out."] };
 const RETENTION = [[0, "Right after the notes are made"], [1, "After 1 day"], [3, "After 3 days"], [7, "After 7 days"], [14, "After 14 days"], [30, "After 30 days"], [-1, "Never"]];
 const REPO = "https://github.com/Gbally/Hesper";
 let pane = "general", devices = null, voices = null, models = null, engineBytes = null, hotkeyRecording = false, customSpeech = false, customLink = { false: "", true: "" };

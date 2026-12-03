@@ -42,6 +42,7 @@ struct MeetingNotes: Codable {
     var summary: [String]
     var decisions: [String]
     var actions: [ActionItem]
+    var possible: [ActionItem]?   // doubtful to-dos, set apart by the check ("Possible to-dos")
     var questions: [String]
     var tracks: [String]?
     var template: String?
@@ -52,7 +53,7 @@ struct MeetingNotes: Codable {
     var myNotes: String?          // typed in the app during the recording
 
     enum CodingKeys: String, CodingKey {
-        case title, date, duration, participants, summary, decisions, actions, questions, tracks, template,
+        case title, date, duration, participants, summary, decisions, actions, possible, questions, tracks, template,
              sections, version, highlights, guessedNames = "guessed_names", myNotes = "my_notes"
     }
 

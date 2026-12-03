@@ -332,6 +332,13 @@ sealed class AppModel
                     Enqueue(new("render", en, ["render", en]));
                 }
                 return null;
+            case "possibleTodo":  // "+" (it is one: into the to-dos) or "×" (it isn't) on a possible to-do
+                if (Folder() is { } pt)
+                {
+                    Meetings.MovePossible(pt, a["index"]!.GetValue<int>(), a["accept"]?.GetValue<bool>() == true);
+                    Enqueue(new("render", pt, ["render", pt]));
+                }
+                return null;
             case "deleteTodo":
                 if (Folder() is { } dt) { Meetings.DeleteTodo(dt, a["index"]!.GetValue<int>()); Enqueue(new("render", dt, ["render", dt])); }
                 return null;

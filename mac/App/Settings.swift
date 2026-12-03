@@ -58,8 +58,8 @@ enum TodoFilter: String, Codable, CaseIterable {
     var help: String {
         switch self {
         case .off: return i18n("Every to-do the AI finds is listed.")
-        case .standard: return i18n("Each to-do is checked once more: about a third of the false ones go, almost no real ones (a few seconds per to-do).")
-        case .strict: return i18n("Removes about half of the false to-dos, but also about one real to-do in ten.")
+        case .standard: return i18n("Each to-do is checked once more: the doubtful ones are set apart under “Possible to-dos”, where one click adds a right one (a few seconds per to-do).")
+        case .strict: return i18n("Only the to-dos the check is sure of: the doubtful ones are left out.")
         }
     }
 }

@@ -155,6 +155,24 @@ static class Meetings
         File.WriteAllText(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     }
 
+    /// A possible to-do (one the check doubted): added at the end of the to-do list (the ticks keep their
+    /// places), or dropped. The model's own notes are kept once, as for any edit (notes.original.json).
+    public static void MovePossible(string folder, int index, bool accept)
+    {
+        if (Read(folder, "notes.json") is not JsonObject notes || notes["possible"] is not JsonArray possible || index >= possible.Count) return;
+        var path = Path.Combine(folder, "notes.json");
+        var original = Path.Combine(folder, "notes.original.json");
+        if (!File.Exists(original)) File.Copy(path, original);
+        var item = possible[index]!.DeepClone();
+        possible.RemoveAt(index);
+        if (accept)
+        {
+            if (notes["actions"] is not JsonArray actions) notes["actions"] = actions = new JsonArray();
+            actions.Add(item);
+        }
+        File.WriteAllText(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+    }
+
     /// Removes one to-do; the ticks of the ones after it move up with them.
     public static void DeleteTodo(string folder, int index)
     {

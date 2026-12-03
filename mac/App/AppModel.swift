@@ -1423,6 +1423,26 @@ final class AppModel: ObservableObject {
         try? JSONEncoder().encode(Array(done).sorted()).write(to: m.url("todo.json"))
     }
 
+    /// A possible to-do (one the check doubted) that is one after all: moved to the end of the to-do list.
+    func acceptPossible(_ id: Meeting.ID, _ index: Int) {
+        editNotes(id) { json in
+            guard var possible = json["possible"] as? [Any], index < possible.count else { return }
+            var actions = json["actions"] as? [Any] ?? []
+            actions.append(possible.remove(at: index))  // at the end: the done flags keep their places
+            json["actions"] = actions
+            json["possible"] = possible
+        }
+    }
+
+    /// A possible to-do that isn't one: gone from the list.
+    func dismissPossible(_ id: Meeting.ID, _ index: Int) {
+        editNotes(id) { json in
+            guard var possible = json["possible"] as? [Any], index < possible.count else { return }
+            possible.remove(at: index)
+            json["possible"] = possible
+        }
+    }
+
     // MARK: - Editing notes
 
     /// Changes notes.json, then lets the engine rebuild notes.md and the due dates.

@@ -348,7 +348,7 @@ def save_notes(session: Path, notes: dict) -> None:
 
     notes["version"] = 2  # has due dates; the app upgrades older notes once via `render`
     meeting_day = datetime.fromisoformat(notes["date"]).date()
-    for a in notes.get("actions", []):
+    for a in notes.get("actions", []) + notes.get("possible", []):
         d = parse_due(a.get("due", ""), meeting_day)
         a["due_date"] = d.isoformat() if d else None
     (session / "notes.json").write_text(json.dumps(notes, indent=1, ensure_ascii=False))

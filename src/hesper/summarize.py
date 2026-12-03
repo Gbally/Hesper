@@ -767,20 +767,31 @@ def judge_context(lines: list[str], n: int | None, quote: str, before: int = 3, 
                      for k in range(max(0, n - before), min(len(lines), n + after + 1)))
 
 
-def judge_actions(llm, transcript: str, actions: list[dict], level: str = "standard") -> list[dict]:
-    """The to-dos the judge doesn't reject (all of them when it's off or can't tell)."""
+def sort_actions(llm, transcript: str, actions: list[dict], level: str = "standard") -> tuple[list[dict], list[dict]]:
+    """The to-dos the judge is sure of, and the doubtful ones it doesn't reject: with "standard", those between
+    its threshold and "strict"'s, listed apart as possible to-dos (14 real work meetings, 2026-12: a third of
+    them are real, two thirds not). "strict" drops them; "off" (or no answer) keeps everything as sure."""
     levels = JUDGE_LEVELS_LLAMA if getattr(getattr(llm, "cfg", None), "llm_backend", "") == "llama" else JUDGE_LEVELS
-    threshold = levels.get(level)
-    if threshold is None or not actions:
-        return actions
+    floor = levels.get(level)
+    if floor is None or not actions:
+        return actions, []
+    sure_from = max(floor, levels["strict"])
     lines = [line for line in transcript.splitlines() if SAID.match(line)]  # numbered as _lines does
-    kept = []
+    sure, possible = [], []
     for a in actions:
         odds = llm.yes_odds(JUDGE_PROMPT, JUDGE_QUESTION.format(
             ctx=judge_context(lines, a.get("line"), a.get("quote", "")), owner=a["owner"], task=a["task"]))
-        if odds is None or odds >= threshold:
-            kept.append(a)
-    return kept
+        if odds is None or odds >= sure_from:
+            sure.append(a)
+        elif odds >= floor:
+            possible.append(a)
+    return sure, possible
+
+
+def judge_actions(llm, transcript: str, actions: list[dict], level: str = "standard") -> list[dict]:
+    """The to-dos the judge doesn't reject, sure or possible (all of them when it's off or can't tell)."""
+    sure, possible = sort_actions(llm, transcript, actions, level)
+    return [a for a in actions if any(a is b for b in sure + possible)]
 
 
 def merge_actions(actions: list[dict]) -> list[dict]:
@@ -913,14 +924,14 @@ def _summarize(transcript: str, cfg: Config, language: str, context: str, templa
         checked = check_actions(raw, transcript, meeting)
         progress.update(0.45)
         actions = merge_actions(checked + second_look(llm, lang, transcript, checked, meeting))
-        actions = judge_actions(llm, transcript, actions, cfg.todo_filter)
+        actions, possible = sort_actions(llm, transcript, actions, cfg.todo_filter)
         decisions = finish_decisions(llm, lang, transcript, raw_decisions) if DECISIONS_MODE != "notes" else []
         progress.update(0.5)
         body = llm.chat(NOTES_PROMPT.format(language=lang, style=style, extra_sections=extra,
                                             actions=_actions_context(actions), summary_how=_summary_how(transcript)),
                         transcript=transcript, last=True, max_tokens=max_tokens, prose=True,
                         on_token=lambda n: progress.update(0.5 + 0.5 * min(n / expected, 0.97)))
-        return _with_actions(_with_decisions(body, decisions, actions), actions)
+        return _with_actions(_with_decisions(body, decisions, actions), actions, possible)
 
     # Long meeting: summarize chunks, then write the final notes from the chunk notes.
     chunks, current, size = [], [], 0
@@ -946,13 +957,13 @@ def _summarize(transcript: str, cfg: Config, language: str, context: str, templa
     raw, raw_decisions = _extract(llm, lang, _parts(llm, transcript, EXTRACT_TOKENS))
     checked = check_actions(raw, transcript, meeting)
     actions = merge_actions(checked + second_look(llm, lang, transcript, checked, meeting))
-    actions = judge_actions(llm, transcript, actions, cfg.todo_filter)
+    actions, possible = sort_actions(llm, transcript, actions, cfg.todo_filter)
     decisions = finish_decisions(llm, lang, transcript, raw_decisions) if DECISIONS_MODE != "notes" else []
     body = llm.chat(NOTES_PROMPT.format(language=lang, style=style, extra_sections=extra,
                                         actions=_actions_context(actions), summary_how=_summary_how(transcript)),
                     transcript="\n\n".join(partial), last=True, max_tokens=max_tokens, prose=True,
                     on_token=lambda n: progress.update((len(chunks) + min(n / expected, 0.97)) / (len(chunks) + 1)))
-    return _with_actions(_with_decisions(body, decisions, actions), actions)
+    return _with_actions(_with_decisions(body, decisions, actions), actions, possible)
 
 
 DECISIONS_PROMPT = """List every decision taken in this meeting: what the group agreed or settled. A decision
@@ -1281,10 +1292,12 @@ def _with_decisions(body: str, decisions: list[dict], actions: list[dict] = ()) 
     return body[:m.start()] + section + body[m.start():] if m else body.rstrip() + "\n\n" + section
 
 
-def _with_actions(body: str, actions: list[dict]) -> str:
-    """The notes with the checked action items placed before the open questions."""
+def _with_actions(body: str, actions: list[dict], possible: list[dict] = ()) -> str:
+    """The notes with the checked action items (then the possible ones, if any) placed before the open questions."""
     body = _drop_task_decisions(body, actions)
     table = "## Action items\n" + actions_table(actions) + "\n"
+    if possible:
+        table += "\n## Possible to-dos\n" + actions_table(list(possible)) + "\n"
     m = re.search(r"^#{1,4}\s*open questions", body, re.I | re.M)
     return body[:m.start()] + table + "\n" + body[m.start():] if m else body.rstrip() + "\n\n" + table
 

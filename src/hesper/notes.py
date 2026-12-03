@@ -106,9 +106,9 @@ def parse_notes(md: str) -> dict:
         elif current:
             sections[current].append(line)
 
-    def get(*names):
+    def get(*names, skip="possible"):
         for key, lines in sections.items():
-            if any(n in key for n in names):
+            if any(n in key for n in names) and (not skip or skip not in key):
                 return lines
         return []
 
@@ -118,6 +118,7 @@ def parse_notes(md: str) -> dict:
         "summary": _bullets(get("summary")),
         "decisions": _bullets(get("decision")),
         "actions": _actions(get("action", "to-do", "todo")),
+        "possible": _actions(get("possible", skip="")),  # doubtful to-dos, listed apart
         "questions": _bullets(get("question")),
         "sections": [x for x in extra if x["items"]],
     }
@@ -145,17 +146,24 @@ def render_markdown(notes: dict, duration_text: str) -> str:
     for sec in notes.get("sections", []):
         bullets(sec["title"], sec["items"], "None.")
     bullets("Decisions", notes.get("decisions", []))
-    out += ["## Action items", ""]
-    if notes.get("actions"):
-        out += ["| Owner | Task | Due | Said at |", "|---|---|---|---|"]
-        for a in notes["actions"]:
+    def table(items):
+        out.extend(["| Owner | Task | Due | Said at |", "|---|---|---|---|"])
+        for a in items:
             due = a.get("due") or "—"
             if a.get("due_date") and a["due_date"] not in due:
                 due += f" ({a['due_date']})"
             out.append(f"| {a.get('owner') or '—'} | {a['task']} | {due} | {a.get('at') or '—'} |")
+
+    out += ["## Action items", ""]
+    if notes.get("actions"):
+        table(notes["actions"])
     else:
         out.append("None recorded.")
     out.append("")
+    if notes.get("possible"):  # doubtful to-dos: the app can move one into the list
+        out += ["## Possible to-dos", ""]
+        table(notes["possible"])
+        out.append("")
     bullets("Open questions", notes.get("questions", []), "None.")
     if notes.get("highlights"):
         out += ["## Marked moments", ""]
