@@ -416,6 +416,7 @@ def _action_lines(raw: str) -> list[dict]:
 
 # Resolutions about one's own behaviour, not tasks ("je vais faire attention", "I'll try to be clearer").
 BEHAVIOUR = re.compile(r"^(faire attention|be careful|pay attention|try to|try and|essayer|keep in mind|garder en t[eê]te|"
+                       r"keep (you|them|him|her|us|everyone|everybody)( all)? (posted|updated|informed|in the loop)|keep an eye on|"
                        r"r[ée]fl[ée]chir|think about|be more|[eê]tre plus|take care to|veiller [àa]|"
                        r"(be|stay|keep|get) in touch|rester en contact|"  # "we'll be in touch": a goodbye
                        r"tener cuidado|intentar|ser m[aá]s|mantenerse en contacto|aufpassen|versuchen|darauf achten|"
@@ -433,7 +434,10 @@ AVAILABILITY = re.compile(r"^(be (busy|online|offline|away|off|out|back|availabl
 # Done right now in the meeting ("let me see", "let me try this", "I'll send it to you now") — unless it's for later.
 IMMEDIATE = re.compile(r"\b(let me (see|try|show|share|do that|do it|log|open|find|pull|bring up|read|go back|scroll|zoom|think|"
                        r"ask you|start|quickly|just|reset|check)|let's (see|have a look|try)|\b(right )?now\b|je (vous |te )?montre|"
-                       r"laisse[zr]?-moi (voir|regarder|essayer|chercher))", re.I)
+                       r"laisse[zr]?-moi (voir|regarder|essayer|chercher)|"
+                       r"\bgo ahead and\b|\bin a (second|sec|moment)\b|"
+                       r"\b(i'm|i am|we're|we are) (just )?(sending|forwarding|sharing|adding|ordering|uploading|downloading|typing|"
+                       r"writing|creating|booking) (it|this|that|them|you|the)\b)", re.I)
 LATER = re.compile(r"\b(after|later|afterwards|tomorrow|tonight|next|by|before|come back|get back|follow up|apr[eè]s|demain|"
                    r"plus tard|reviens|revenir)\b", re.I)
 # Already done ("I did it this morning"): not a to-do.
@@ -459,11 +463,18 @@ STILL_TO_DO = re.compile(r"\b(will|'ll|going to|gonna|tomorrow|next|later|then i
 MEETING_ITSELF = re.compile(r"^(end|finish|close|wrap up|run|chair|open) (the |this |our )?(meeting|call|session)\b|"
                             r"\bkeep an eye on the (clock|time)\b|\b(on|at) the (white)?board\b|"
                             r"\b(go (to|for)|have|take|at) (the )?lunch\b|^receive\b|"
+                            # running the meeting: the recording, the screen, a break, the talk itself
+                            r"\b(stop|start|pause|end) (the |this |my )?(recording|transcript|transcription)\b|"
+                            r"^record (the |this |our )?(conversation|meeting|call|session)\b|"
+                            r"^make ([a-z]+ ){1,3}(bigger|smaller|larger)$|\bzoom (in|out)\b|"
+                            r"^take a (quick |short |small )?break\b|^hand (it |this )?over to\b|"
+                            r"^(continue|resume|carry on( with)?) (the |my )?(presentation|demo|session|meeting|call)\b|"
+                            r"^(attend|join) (the |this |our )?([a-z]+ ){0,2}(call|meeting|session|deep dive)\b|"
                             r"^(terminer|finir|clore|cl[ôo]turer) (la|cette) (r[ée]union|s[ée]ance)\b|\baller d[ée]jeuner\b", re.I)
 # Done in the meeting while it happens ("present the prototype", "rate the design", "give it a
 # three", "take minutes", "go on to phase two") — unless it's for later ("present it to the board
 # next week").
-DURING = re.compile(r"^(present|show|explain|describe|demonstrate|walk (us|you|them|everyone) through|go (on|back|over|through|for)\b|"
+DURING = re.compile(r"^(click|scroll|present|show|explain|describe|demonstrate|walk (us|you|them|everyone) through|go (on|back|over|through|for)\b|"
                     r"move on|recap|review (the )?(minutes|points)|talk about|rate|rank|give it (a|an|one|two|three)\b|hold|exit|"
                     r"close (the|my) (laptop|window|file|presentation)|leave the room|take (a )?notes?\b|take (the )?minutes|"
                     r"catch up|clean up|pr[ée]senter|montrer|expliquer|d[ée]crire|passer [àa]|r[ée]capituler|"
@@ -539,7 +550,7 @@ def check_actions(raw: str, transcript: str, meeting) -> list[dict]:
             # "I'll send two dates by Friday", said by Nadia, is hers whoever the model named — unless
             # that person is in the sentence other than spoken to ("I'll ask Sarah to prepare it").
             first = (_norm_words(owner) or [""])[0]
-            if not (first and re.search(rf"\b{re.escape(first)}\b(?! [,?])", tokens)):
+            if not (first and re.search(rf"\b{re.escape(first)}\b(?! [,?]| and [a-z]+ [,?])", tokens)):
                 owner = speaker
         due = str(item.get("due", "")).strip()
         if not due and meeting:
@@ -748,7 +759,7 @@ To-do: {owner}: {task}
 Is this a real to-do, to be done after the meeting? Answer yes or no."""
 
 
-def judge_context(lines: list[str], n: int | None, quote: str, before: int = 3, after: int = 1, width: int = 220) -> str:
+def judge_context(lines: list[str], n: int | None, quote: str, before: int = 3, after: int = 2, width: int = 220) -> str:
     """The to-do's line (>>) with a few lines around it, cut short."""
     if n is None or not 0 <= n < len(lines):
         return ">> " + quote
@@ -824,7 +835,23 @@ def merge_actions(actions: list[dict]) -> list[dict]:
             out.append(dict(a))
     # Left alone after merging, a task that doesn't say what ("do something", "send it", "put
     # them there") is no use on a to-do list.
-    return [a for a in out if _content(a["task"]) - VAGUE]
+    out = [a for a in out if _content(a["task"]) - VAGUE and not EMPTY_TASK.search(a["task"])]
+    kept: list[dict] = []
+    for a in out:  # "Guillaume: speak to Theo" and "Nora: speak to Theo", 13 s apart: one task, the first owner…
+        words = _content(a["task"])
+        twin = next((b for b in kept if b["owner"].lower() != a["owner"].lower() and words and _content(b["task"]) == words
+                     and abs(_seconds(a["at"]) - _seconds(b["at"])) <= 60), None)
+        if twin is None:
+            kept.append(a)
+        elif a.get("line") is not None and twin.get("line") is not None and a["line"] - twin["line"] == 1:
+            kept[kept.index(twin)] = a  # …unless it's the answer ("Send me the details." — "I'll send them next week")
+    return kept
+
+
+# Tasks that don't say what to do: "see what I can do", "remember how he has done it", "jump on it".
+EMPTY_TASK = re.compile(r"^(see|look at|check|find out) what (i |we |he |she |they |you )?(can|could) do\b|^see what can do\b|"
+                        r"^remember how\b|^look (a (little )?bit )?(more )?(in|into) (more )?details?( on| at| about)?( what (we|i) can do)?$|"
+                        r"^jump on it$|^leave (this|that|the) message$|^(do|handle|take care of|deal with) (it|this|that)$", re.I)
 
 
 VAGUE = {"something", "thing", "stuff", "there", "here", "chose", "quelque", "algo", "etwas", "qualcosa", "algum", "alguma"}

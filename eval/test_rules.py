@@ -286,6 +286,36 @@ def test_not_now_not_done_not_availability():
     assert names.guess_names(u, [], "Guillaume") == {"Speaker 1": "Erik"}  # no calendar: the person greeted by name
 
 
+def test_running_the_meeting_and_empty_tasks():
+    """Real work meetings (2026-11): the recording, the screen, a break, the talk itself, done while the others
+    wait, "keep you posted", tasks that say nothing, and the same task noted for two people."""
+    for task in ["stop the recording", "record the conversation", "make the screen bigger", "make first milestone bigger",
+                 "take a quick break", "continue the presentation", "hand over to Mia", "attend deep dive with the vendor team"]:
+        assert sm.MEETING_ITSELF.search(task), task
+    for task in ["send the recording to Ana", "attend to the customer's complaint", "take the bigger room for the workshop"]:
+        assert not sm.MEETING_ITSELF.search(task), task
+    for text in ["Let's quickly go ahead and order that new laptop.", "This one I'm sending it to you on chat.",
+                 "Cool. I will send that in a second."]:
+        assert sm.IMMEDIATE.search(text), text
+    assert sm.LATER.search("I'll go ahead and order it next week.")  # for later: kept
+    for task in ["see what I can do", "see what can do", "remember how he has done it", "jump on it", "leave this message"]:
+        assert sm.EMPTY_TASK.search(task), task
+    assert not sm.EMPTY_TASK.search("see what the client can do about the parking")
+    assert sm.BEHAVIOUR.match("keep you posted") and sm.BEHAVIOUR.match("keep an eye on it")
+    assert sm.DURING.match("click apply to see everything from September")
+    # "…Lucas and Malik, we will organize another call": both are spoken to, the speaker does it
+    tr = "[00:54:17] Nora: And once we get the information, Lucas and Malik, we will organize another call to update both of you."
+    raw = '{"owner": "Lucas", "task": "organize another call", "due": "", "at": "00:54:17", "quote": "we will organize another call to update"}'
+    assert [a["owner"] for a in sm.check_actions(raw, tr, D)] == ["Nora"]
+    # the same task for two people a moment apart: one, the first — unless the second answers the first
+    acts = sm.merge_actions([A("Guillaume", "speak to Theo", "00:10:53", line=40), A("Nora", "speak to Theo", "00:11:06", line=42)])
+    assert [a["owner"] for a in acts] == ["Guillaume"], acts
+    acts = sm.merge_actions([A("Peter", "send details for the trade show", "00:07:40", line=25),
+                             A("Zoe", "send details for the trade show", "00:07:45", line=26)])
+    assert [a["owner"] for a in acts] == ["Zoe"], acts
+    assert sm.judge_context([f"line {i}" for i in range(10)], 5, "").count("\n") == 5  # 3 before, the line, 2 after
+
+
 def test_leaving_showing_asking_done_since():
     """Leaving the call, showing something, a plain question, a promise already kept, "I just sent":
     not to-dos. Asking someone, offering, and later tasks still are."""
