@@ -290,7 +290,7 @@ def test_running_the_meeting_and_empty_tasks():
     """Real work meetings (2026-11): the recording, the screen, a break, the talk itself, done while the others
     wait, "keep you posted", tasks that say nothing, and the same task noted for two people."""
     for task in ["stop the recording", "record the conversation", "make the screen bigger", "make first milestone bigger",
-                 "take a quick break", "continue the presentation", "hand over to Mia", "attend deep dive with the vendor team"]:
+                 "take a quick break", "continue the presentation", "hand over to Mia", "attend the deep dive with the vendor team"]:
         assert sm.MEETING_ITSELF.search(task), task
     for task in ["send the recording to Ana", "attend to the customer's complaint", "take the bigger room for the workshop"]:
         assert not sm.MEETING_ITSELF.search(task), task
@@ -303,13 +303,13 @@ def test_running_the_meeting_and_empty_tasks():
     assert not sm.EMPTY_TASK.search("see what the client can do about the parking")
     assert sm.BEHAVIOUR.match("keep you posted") and sm.BEHAVIOUR.match("keep an eye on it")
     assert sm.DURING.match("click apply to see everything from September")
-    # "…Lucas and Malik, we will organize another call": both are spoken to, the speaker does it
-    tr = "[00:54:17] Nora: And once we get the information, Lucas and Malik, we will organize another call to update both of you."
+    # "…Lucas and Mia, we will organize another call": both are spoken to, the speaker does it
+    tr = "[00:54:17] Nora: And once we get the information, Lucas and Mia, we will organize another call to update both of you."
     raw = '{"owner": "Lucas", "task": "organize another call", "due": "", "at": "00:54:17", "quote": "we will organize another call to update"}'
     assert [a["owner"] for a in sm.check_actions(raw, tr, D)] == ["Nora"]
     # the same task for two people a moment apart: one, the first — unless the second answers the first
-    acts = sm.merge_actions([A("Guillaume", "speak to Theo", "00:10:53", line=40), A("Nora", "speak to Theo", "00:11:06", line=42)])
-    assert [a["owner"] for a in acts] == ["Guillaume"], acts
+    acts = sm.merge_actions([A("Tom", "speak to Sam", "00:10:53", line=40), A("Nora", "speak to Sam", "00:11:06", line=42)])
+    assert [a["owner"] for a in acts] == ["Tom"], acts
     acts = sm.merge_actions([A("Peter", "send details for the trade show", "00:07:40", line=25),
                              A("Zoe", "send details for the trade show", "00:07:45", line=26)])
     assert [a["owner"] for a in acts] == ["Zoe"], acts
@@ -419,12 +419,121 @@ def test_faint_mic():
 def test_caption_names():
     """Full names Whisper invents at the start of a sentence go; greetings and real names stay."""
     from hesper.transcript import drop_caption_names
-    u = [U("Theo", "Theo Leibrand, So all of the parts are here.", 0), U("Karim", "Karim Farrant- Absolutely. We will.", 3),
+    u = [U("Theo", "Theo Leibrand, So all of the parts are here.", 0), U("Sami", "Sami Farrant- Absolutely. We will.", 3),
          U("Lisa", "Thanks Lisa, Emma from IT joins us too.", 6), U("Aisha", "Hi Lucas, I'm Aisha.", 9),
-         U("Ben", "Hive AI, I think the AI part is the key.", 12), U("Sami", "Jurgen Lerner,", 15)]
+         U("Ben", "Hive AI, I think the AI part is the key.", 12), U("Omar", "Jurgen Lerner,", 15)]
     assert [x.text for x in drop_caption_names(u)] == [
         "So all of the parts are here.", "Absolutely. We will.", "Thanks Lisa, Emma from IT joins us too.",
         "Hi Lucas, I'm Aisha.", "Hive AI, I think the AI part is the key."]
+
+
+def test_speaker_echo():
+    """Your mic hearing the meeting from the speakers (a copy of its loudness, far quieter) goes, whatever words
+    Whisper made of it; your own voice stays, also when you speak softly while someone else talks."""
+    import numpy as np
+    from hesper.transcript import drop_speaker_echo
+    sr, rng = 16000, np.random.default_rng(1)
+    meeting, mic = np.zeros(sr * 32, dtype=np.float32), np.zeros(sr * 32, dtype=np.float32)
+
+    def voice(start, end, amp, seed):
+        t = np.arange(int((end - start) * sr)) / sr
+        r = np.random.default_rng(seed)
+        return (amp * r.normal(size=len(t)) * (0.55 + 0.45 * np.sin(2 * np.pi * (2.3 + 0.7 * seed) * t))).astype(np.float32)
+
+    for s, e, seed in [(2, 6, 1), (14, 18, 2)]:  # the others talk
+        meeting[s * sr: e * sr] = voice(s, e, 0.3, seed)
+    mic[2 * sr + 800: 6 * sr + 800] = 0.02 * meeting[2 * sr: 6 * sr]  # their echo, 50 ms late, ~34 dB down
+    for s, e, seed in [(8, 12, 3), (20, 23, 4), (25, 28, 5), (29, 31, 6)]:  # you, alone
+        mic[s * sr: e * sr] = voice(s, e, 0.25, seed)
+    mic[14 * sr: 18 * sr] += voice(14, 18, 0.12, 7)  # you, softly, while someone talks
+    W = lambda s, e, text: [Word(s + k * (e - s) / len(text.split()), s + (k + 1) * (e - s) / len(text.split()), " " + x)
+                            for k, x in enumerate(text.split())]
+    words = (W(2.2, 5.8, "seven and suggest a hat") + W(8.2, 11.8, "I will send the deck") + W(14.2, 17.8, "yeah I'll book the room")
+             + W(20.2, 22.8, "okay sounds good") + W(25.2, 27.8, "see you Monday") + W(29.2, 30.8, "bye everyone"))
+    heard = W(2, 6, "the server suggests the site survey") + W(14, 18, "no book some time next week")
+    kept = " ".join(w.text.strip() for w in drop_speaker_echo(words, mic, meeting, heard))
+    assert kept == "I will send the deck yeah I'll book the room okay sounds good see you Monday bye everyone", kept
+    assert drop_speaker_echo(words, mic, None, heard) == words  # no meeting track: nothing to compare with
+
+
+def test_mic_language():
+    """The mic leans to the meeting's language: a short stretch that sounds a bit French stays English
+    (Whisper would translate it); a clear, long one switches."""
+    import numpy as np
+    from hesper import transcribe as T
+    sr = 16000
+    audio = np.zeros(sr * 40, dtype=np.float32)
+    for s, e in [(1, 9), (11, 19), (21, 29), (31, 39)]:
+        audio[s * sr: e * sr] = 0.2 * np.sin(np.arange((e - s) * sr) * 0.05)
+    said = {1: {"en": 0.9, "fr": 0.1}, 11: {"en": 0.2, "fr": 0.8}, 21: {"en": 0.9, "fr": 0.1}, 31: {"en": 0.03, "fr": 0.97}}
+    real = T._language_probs
+    try:
+        windows = iter([said[1], said[11], said[21], said[31]] * 4)
+        T._language_probs = lambda model: (lambda clip: next(windows))
+        free = [lang for lang, _, _ in T.language_runs(audio, "m", ["en", "fr"])]
+        windows = iter([said[1], said[11], said[21], said[31]] * 4)
+        leaning = [lang for lang, _, _ in T.language_runs(audio, "m", ["en", "fr"], prefer="en")]
+    finally:
+        T._language_probs = real
+    assert free == ["en", "fr", "en", "fr"], free
+    assert leaning == ["en", "fr"], leaning  # 0.8 for 8 s isn't enough to leave English; 0.97 is
+
+
+def test_split_caption_names():
+    """A caption name cut in two by the speaker turns goes too; a stutter ("So- so") and a real name stay."""
+    from hesper.transcript import drop_caption_names
+    u = [U("Theo", "I'll call you back later. Theo", 0), U("Nora", "Brannigan- Yeah,", 1.2),
+         U("Theo", "Well, it's so good. Theo Brannigan", 3), U("Nora", "-", 4.1), U("Ana", "We met with Theo", 6), U("Ben", "So- so we agreed.", 7.1)]
+    assert [x.text for x in drop_caption_names(u)] == ["I'll call you back later.", "Yeah,", "Well, it's so good.",
+                                                       "We met with Theo", "So- so we agreed."]
+
+
+def test_todo_tuning():
+    """What you did with earlier to-dos moves the check's thresholds: the possible ones you add, drop; the listed
+    ones you tick, delete, reword. Nothing moves until there are enough choices; never more than 0.5."""
+    import tempfile
+    from hesper import tuning
+    from hesper.summarize import sort_actions
+
+    def meeting(root, name, before, now, done=()):
+        d = Path(root) / name
+        d.mkdir()
+        (d / "notes.original.json").write_text(json.dumps(before))
+        (d / "notes.json").write_text(json.dumps(now))
+        (d / "todo.json").write_text(json.dumps(list(done)))
+        return d
+
+    T = lambda owner, task, odds=None: dict(owner=owner, task=task, **({} if odds is None else {"odds": odds}))
+    with tempfile.TemporaryDirectory() as root:
+        before = {"actions": [T("Ana", "send the deck", 1.2), T("Ben", "call the vendor", 0.8), T("Ana", "book the room", 2.0),
+                              T("Me", "typed by hand")],
+                  "possible": [T("Ana", "share her screen", -1.8), T("Ben", "look into the flaky test", -1.7), T("Ben", "fix CI", -1.6)]}
+        now = {"actions": [T("Ana", "send the slide deck"), T("Ana", "book the room"), T("Me", "typed by hand"), T("Ben", "look into the flaky test")],
+               "possible": [T("Ben", "fix CI", -1.6)]}
+        mine = meeting(root, "2026-12-01_100000", before, now, done=[1])
+        got = sorted(tuning.choices(Path(root)))
+        # added (+), dropped (×), ticked; "send the deck" reworded (not deleted); "call the vendor" deleted; "fix CI" undecided
+        assert got == [(-1.8, 0, "possible"), (-1.7, 1, "possible"), (0.8, 0, "sure"), (2.0, 1, "sure")], got
+        assert tuning.choices(Path(root), skip=mine) == []  # the meeting being written isn't counted
+        assert tuning.shifts(Path(root)) == (0.0, 0.0)  # too few choices yet
+        for k in range(8):  # eight meetings where you added most possible ones
+            meeting(root, f"2026-11-{10 + k}_100000", {"actions": [], "possible": [T("A", f"task {k}", -1.7), T("A", f"other {k}", -1.9)]},
+                    {"actions": [T("A", f"task {k}")], "possible": []} if k % 4 else {"actions": [T("A", f"task {k}"), T("A", f"other {k}")], "possible": []})
+        assert tuning.shifts(Path(root)) == (-0.25, 0.0), tuning.shifts(Path(root))
+    assert tuning.shifts(Path("/nonexistent")) == (0.0, 0.0)
+
+    class Fake:  # the check's odds, as sort_actions asks
+        def __init__(self, odds, shift=(0.0, 0.0)):
+            self.odds, self.cfg = list(odds), type("Cfg", (), {"llm_backend": "mlx", "todo_shift": shift})()
+
+        def yes_odds(self, head, question):
+            return self.odds.pop(0)
+
+    todos = [{"owner": "Ana", "task": t, "line": None, "quote": t} for t in ("a1", "a2", "a3")]
+    assert sort_actions(Fake([-1.4, -1.6, -2.1]), "", todos) == (todos[:1], todos[1:2])
+    assert sort_actions(Fake([-1.4, -1.6, -2.1], (-0.25, 0.0)), "", todos) == (todos[:2], [])  # more listed as sure
+    assert sort_actions(Fake([-1.4, -1.6, -1.9], (0.0, 0.25)), "", todos) == (todos[:1], todos[1:2])  # fewer shown
+    assert sort_actions(Fake([-1.4, -1.6, -2.1], (0.5, 0.0)), "", todos, "strict") == ([], [])  # strict: no possible ones
 
 
 def test_crumb_speakers():

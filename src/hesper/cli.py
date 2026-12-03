@@ -8,7 +8,9 @@
 """
 
 import argparse
+import dataclasses
 import json
+from collections import Counter
 import re
 import subprocess
 import sys
@@ -76,7 +78,8 @@ def process_session(session: Path, cfg: Config, title: str, room: bool, speakers
     from .audio import is_silent, load_audio
     from .diarize import speakers as diarized_speakers
     from .transcribe import transcribe
-    from .transcript import drop_caption_names, drop_echo, drop_faint, group_words, merge, save_json, speaker_for
+    from .transcript import (drop_caption_names, drop_echo, drop_faint, drop_speaker_echo, group_words, merge, save_json,
+                             speaker_for)
 
     from .voices import embed, enroll, identify, save_session_prints, speaker_prints
 
@@ -197,9 +200,15 @@ def process_session(session: Path, cfg: Config, title: str, room: bool, speakers
             else:
                 step("Your microphone: transcribing (%@ min)", f"{len(audio) / 16000 / 60:.0f}")
                 progress.start("mic")
-                words, lang = transcribe(audio, cfg.whisper_model, cfg.language, vocabulary, own_mic=True)
+                # Your English with an accent can sound French to the language check, and Whisper then
+                # translates it: the mic leans to the meeting's language (switching needs a clear, long stretch).
+                spoken = Counter(w.lang for w in system_words if w.lang).most_common(1)
+                words, lang = transcribe(audio, cfg.whisper_model, cfg.language, vocabulary, own_mic=True,
+                                         prefer=spoken[0][0] if spoken else "")
                 languages.add(lang)
                 own = drop_echo(words, system_words)
+                if sys_audio is not None:
+                    own = drop_speaker_echo(own, audio, sys_audio, system_words)
                 heard = drop_faint(own, audio)
                 print(f"   {len(heard)} words ({len(words) - len(own)} dropped as speaker echo, "
                       f"{len(own) - len(heard)} as background)")
@@ -322,6 +331,13 @@ def write_notes(session: Path, cfg: Config, template: str = ""):
     progress.ensure("notes")
     t0 = time.time()
     created = datetime.fromisoformat(meta["created"]) if "created" in meta else datetime.now()
+    from .summarize import LAST_ODDS, _odds_key
+    from .tuning import shifts
+
+    shift = shifts(cfg.notes_path, skip=session)  # what you did with earlier to-dos
+    if shift != (0.0, 0.0):
+        print(f"   to-do check tuned to your choices: sure {shift[0]:+.2f}, possible {shift[1]:+.2f}")
+    cfg = dataclasses.replace(cfg, todo_shift=shift)
     ai_title, body = split_title(summarize(to_plain(utterances), cfg, language, context, template, created.date()))
     title = meta.get("title") or ai_title or f"Meeting {created:%Y-%m-%d %H:%M}"
     if meeting_info(session).get("label"):  # a copy made to compare models: "Weekly sync (Qwen3.5 9B)"
@@ -329,6 +345,9 @@ def write_notes(session: Path, cfg: Config, template: str = ""):
     notes = {"title": title, "date": created.isoformat(timespec="seconds"), "duration": meta["duration"],
              "participants": list(dict.fromkeys(u.speaker for u in utterances)), "tracks": meta.get("tracks", []),
              "template": template, "guessed_names": meta.get("guessed_names", []), **parse_notes(body)}
+    for a in notes["actions"] + notes["possible"]:
+        if _odds_key(a) in LAST_ODDS:
+            a["odds"] = LAST_ODDS[_odds_key(a)]  # the check's, for tuning.py
     info = meeting_info(session)
     if (info.get("my_notes") or "").strip():
         notes["my_notes"] = info["my_notes"].strip()
@@ -541,7 +560,7 @@ def cmd_rename(args, cfg: Config):
     for old in mapping:
         if old not in known:
             sys.exit(f"No speaker called '{old}'. Speakers: {', '.join(sorted(known))}")
-    # "jesper" typed for someone already called Erik: the same person, spelled as before.
+    # "erik" typed for someone already called Erik: the same person, spelled as before.
     spelled = {sp.lower(): sp for sp in known if sp not in mapping}
     mapping = {old: spelled.get(new.lower(), new) for old, new in mapping.items()}
     for u in utterances:

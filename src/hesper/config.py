@@ -51,6 +51,9 @@ class Config:
     # To-dos the model found, checked once more one by one ("is it a real to-do?"): "standard",
     # "strict" (drops more noise, and a few more real ones) or "off".
     todo_filter: str = "standard"
+    # How far that check's two thresholds move (sure, floor): worked out from your choices before each
+    # meeting's notes (tuning.py), not set by hand.
+    todo_shift: tuple = (0.0, 0.0)
     # How much detail: "detailed" (long, full context), "standard", or "brief" (bullets only).
     summary_style: str = "standard"
     # Default meeting type: general, one_on_one, standup, client, interview, workshop.

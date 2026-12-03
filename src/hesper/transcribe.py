@@ -35,19 +35,20 @@ def parse_languages(setting: str) -> list[str]:
 
 
 def transcribe(audio: np.ndarray, model: str, language: str = "", vocabulary: str = "",
-               own_mic: bool = False) -> tuple[list[Word], str]:
+               own_mic: bool = False, prefer: str = "") -> tuple[list[Word], str]:
     """Returns the words and the main language code. Only the stretches with speech go through
     Whisper: in a call, each track is silent while the others talk (often two thirds of the
     time), so they are cut out first and the word timings put back on the original timeline.
     `own_mic`: the track is your microphone, where your voice is by far the loudest — the
-    meeting's voices leaking from the speakers can be cut out too."""
+    meeting's voices leaking from the speakers can be cut out too. `prefer`: the language to stay in
+    unless a stretch clearly is another one (the mic: the meeting's language)."""
     pieces = speech_pieces(audio, relative=0.12 if own_mic else 0.04)
     kept = sum(e - s for s, e in pieces)
     if not pieces or kept > 0.85 * len(audio) / SR:
-        return _transcribe_all(audio, model, language, vocabulary)
+        return _transcribe_all(audio, model, language, vocabulary, prefer)
     print(f"   {kept / 60:.1f} of {len(audio) / SR / 60:.1f} min have speech", flush=True)
     short, original = condense(audio, pieces)
-    words, lang = _transcribe_all(short, model, language, vocabulary)
+    words, lang = _transcribe_all(short, model, language, vocabulary, prefer)
     for w in words:
         w.start, w.end = original(w.start, w.end)
     return words, lang
@@ -67,7 +68,8 @@ def speech_pieces(audio: np.ndarray, relative: float = 0.04) -> list[tuple[float
     return [(s, e) for s, e in out]
 
 
-def _transcribe_all(audio: np.ndarray, model: str, language: str, vocabulary: str) -> tuple[list[Word], str]:
+def _transcribe_all(audio: np.ndarray, model: str, language: str, vocabulary: str,
+                    prefer: str = "") -> tuple[list[Word], str]:
     langs = parse_languages(language)
     if len(langs) <= 1:
         return _transcribe(audio, model, langs[0] if langs else None, vocabulary)
@@ -75,7 +77,7 @@ def _transcribe_all(audio: np.ndarray, model: str, language: str, vocabulary: st
     from . import progress
 
     progress.whisper_span(0.0, 1.0)
-    runs = language_runs(audio, model, langs)  # reports 0–10 % of the stage
+    runs = language_runs(audio, model, langs, prefer)  # reports 0–10 % of the stage
     used = {lang for lang, _, _ in runs}
     if len(used) <= 1:  # the whole track is in one language: one plain pass
         return _transcribe(audio, model, next(iter(used), langs[0]), vocabulary)
@@ -275,8 +277,9 @@ def _language_probs(model_path: str):
     return probs
 
 
-def language_runs(audio: np.ndarray, model_path: str, allowed: list[str]) -> list[tuple[str, float, float]]:
-    """Split the audio into stretches of one language: [(lang, start, end)]."""
+def language_runs(audio: np.ndarray, model_path: str, allowed: list[str], prefer: str = "") -> list[tuple[str, float, float]]:
+    """Split the audio into stretches of one language: [(lang, start, end)]. With `prefer`, leaving that
+    language takes a clearer, longer stretch (accented English heard as French gets translated by Whisper)."""
     detect = _language_probs(model_path)
 
     # Group speech into windows of ~4–20 s (short bits are too short to identify reliably).
@@ -293,7 +296,7 @@ def language_runs(audio: np.ndarray, model_path: str, allowed: list[str]) -> lis
     from . import progress
 
     runs: list[list] = []
-    previous = None
+    previous = prefer if prefer in allowed else None
     for k, (s, e) in enumerate(windows):
         progress.update(0.1 * k / max(len(windows), 1))
         clip = audio[int(s * SR): int(e * SR)]
@@ -302,7 +305,8 @@ def language_runs(audio: np.ndarray, model_path: str, allowed: list[str]) -> lis
         total = sum(scores.values()) or 1
         lang = max(scores, key=scores.get)
         # Hysteresis: only switch language on a confident, long-enough window.
-        if previous and lang != previous and (scores[lang] / total < 0.75 or e - s < 2):
+        sure, long = (0.9, 4) if previous == prefer else (0.75, 2)
+        if previous and lang != previous and (scores[lang] / total < sure or e - s < long):
             lang = previous
         previous = lang
         if runs and runs[-1][0] == lang:

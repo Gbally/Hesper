@@ -1522,8 +1522,8 @@ final class AppModel: ObservableObject {
                 var a: [String: Any] = ["task": d.task.trimmingCharacters(in: .whitespaces),
                                         "owner": d.owner.trimmingCharacters(in: .whitespaces),
                                         "due": d.due.trimmingCharacters(in: .whitespaces)]
-                if let i = d.originalIndex, i < old.count {  // where it was said, and whether it was typed
-                    for key in ["at", "typed"] { if let v = old[i][key] { a[key] = v } }
+                if let i = d.originalIndex, i < old.count {  // where it was said, whether it was typed, the check's odds
+                    for key in ["at", "typed", "odds"] { if let v = old[i][key] { a[key] = v } }
                 }
                 return a
             }

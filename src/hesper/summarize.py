@@ -771,21 +771,36 @@ def sort_actions(llm, transcript: str, actions: list[dict], level: str = "standa
     """The to-dos the judge is sure of, and the doubtful ones it doesn't reject: with "standard", those between
     its threshold and "strict"'s, listed apart as possible to-dos (14 real work meetings, 2026-12: a third of
     them are real, two thirds not). "strict" drops them; "off" (or no answer) keeps everything as sure."""
-    levels = JUDGE_LEVELS_LLAMA if getattr(getattr(llm, "cfg", None), "llm_backend", "") == "llama" else JUDGE_LEVELS
-    floor = levels.get(level)
-    if floor is None or not actions:
+    cfg = getattr(llm, "cfg", None)
+    levels = JUDGE_LEVELS_LLAMA if getattr(cfg, "llm_backend", "") == "llama" else JUDGE_LEVELS
+    if levels.get(level) is None or not actions:
         return actions, []
-    sure_from = max(floor, levels["strict"])
+    move_sure, move_floor = tuple(getattr(cfg, "todo_shift", None) or (0.0, 0.0))  # tuned to you (tuning.py)
+    sure_from = levels["strict"] + move_sure
+    floor = sure_from if level == "strict" else min(levels[level] + move_floor, sure_from)
     lines = [line for line in transcript.splitlines() if SAID.match(line)]  # numbered as _lines does
     sure, possible = [], []
+    LAST_ODDS.clear()
     for a in actions:
         odds = llm.yes_odds(JUDGE_PROMPT, JUDGE_QUESTION.format(
             ctx=judge_context(lines, a.get("line"), a.get("quote", "")), owner=a["owner"], task=a["task"]))
+        if odds is not None:
+            LAST_ODDS[_odds_key(a)] = round(float(odds), 2)
         if odds is None or odds >= sure_from:
             sure.append(a)
         elif odds >= floor:
             possible.append(a)
     return sure, possible
+
+
+# The check's odds of the last meeting's to-dos, by (owner, task): kept in notes.json with each to-do (the
+# notes go through Markdown, which doesn't carry them), so tuning.py can learn from what you do with them.
+LAST_ODDS: dict[tuple[str, str], float] = {}
+
+
+def _odds_key(a: dict) -> tuple[str, str]:
+    owner = (a.get("owner") or "").strip()
+    return ("" if owner in ("—", "-") else owner.lower()), " ".join((a.get("task") or "").lower().split())
 
 
 def judge_actions(llm, transcript: str, actions: list[dict], level: str = "standard") -> list[dict]:
@@ -848,7 +863,7 @@ def merge_actions(actions: list[dict]) -> list[dict]:
     # them there") is no use on a to-do list.
     out = [a for a in out if _content(a["task"]) - VAGUE and not EMPTY_TASK.search(a["task"])]
     kept: list[dict] = []
-    for a in out:  # "Guillaume: speak to Theo" and "Nora: speak to Theo", 13 s apart: one task, the first owner…
+    for a in out:  # "Tom: speak to Sam" and "Nora: speak to Sam", 13 s apart: one task, the first owner…
         words = _content(a["task"])
         twin = next((b for b in kept if b["owner"].lower() != a["owner"].lower() and words and _content(b["task"]) == words
                      and abs(_seconds(a["at"]) - _seconds(b["at"])) <= 60), None)

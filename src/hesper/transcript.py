@@ -116,6 +116,77 @@ def drop_echo(mic: list[Word], system: list[Word], window: float = 1.0) -> list[
     return kept
 
 
+def _loudness(audio: np.ndarray, sr: int = 16_000) -> np.ndarray:
+    """Loudness in dB per 10 ms."""
+    hop = sr // 100
+    frames = audio[: len(audio) // hop * hop].reshape(-1, hop).astype(np.float64)
+    return 20 * np.log10(np.sqrt((frames ** 2).mean(1)) + 1e-6)
+
+
+def _follows(mic: np.ndarray, meeting: np.ndarray, a: int, b: int, max_lag: int = 30) -> float:
+    """How closely the mic's loudness copies the meeting's, the mic up to 300 ms behind (the speakers, heard)."""
+    m, best = mic[a:b], -1.0
+    for lag in range(0, max_lag + 1):
+        if a - lag < 0:
+            break
+        y = meeting[a - lag:b - lag]
+        if len(y) == len(m) and y.std() > 1e-3 and m.std() > 1e-3:
+            best = max(best, float(np.corrcoef(m, y)[0, 1]))
+    return best
+
+
+SMALL_WORDS = set("""yeah yes okay right well just like know mean really sure think going want there here that this
+with have what about would could from they them their then than also some very much""".split())
+
+
+def drop_speaker_echo(words: list[Word], mic: np.ndarray, meeting: np.ndarray, meeting_words: list[Word],
+                      sr: int = 16_000) -> list[Word]:
+    """Without headphones, or with the mic muted in the call while Hesper still records it, your mic hears the
+    meeting from the speakers, and Whisper makes words of it — mostly not the meeting's words ("seven and
+    suggested that"), so `drop_echo` can't match them. Three clues, per stretch of words: the meeting much
+    louder than the mic (20 dB: never your own voice); or 10 dB louder while the mic is far under your usual
+    voice; or the mic's loudness copying the meeting's. In between, only when the meeting said the same words
+    then. 9 real meetings (2026-11): 227 of 524 mic lines dropped, none of them yours."""
+    if not words or meeting is None or len(meeting) == 0:
+        return words
+    me, se = _loudness(mic, sr), _loudness(meeting, sr)
+    n = min(len(me), len(se))
+    me, se = me[:n], se[:n]
+    runs: list[list[Word]] = []
+    for w in words:
+        if runs and w.start - runs[-1][-1].end < 1.0:
+            runs[-1].append(w)
+        else:
+            runs.append([w])
+    content = lambda ws: {t for t in (re.sub(r"[^\w']", "", w.text.lower()) for w in ws) if len(t) > 2 and t not in SMALL_WORDS}
+    rows = []
+    for run in runs:
+        a = min(int(run[0].start * 100), max(n - 20, 0))
+        b = min(max(int(run[-1].end * 100), a + 20), n)
+        if b - a < 5:
+            rows.append(None)
+            continue
+        level = float(np.percentile(me[a:b], 90))
+        gap = level - float(np.percentile(se[a:b], 90))
+        near = [w for w in meeting_words if run[0].start - 3 <= w.start <= run[-1].end + 3]
+        rows.append((level, gap, a, b, len(content(run) & content(near))))
+    alone = [r[0] for r in rows if r and r[1] > 20]  # said while the meeting was silent: your voice
+    levels = [r[0] for r in rows if r]
+    if not levels:
+        return words
+    usual = float(np.median(alone)) if len(alone) >= 3 else float(np.percentile(levels, 75))
+    kept = []
+    for run, row in zip(runs, rows):
+        if row:
+            level, gap, a, b, shared = row
+            below = level - usual
+            if gap < -20 or (gap < -10 and below < -12) or (gap < -10 and below < -6 and shared >= 2) \
+                    or (gap < 3 and below < -3 and _follows(me, se, a, b) >= 0.85):
+                continue
+        kept.extend(run)
+    return kept
+
+
 def drop_faint(words: list[Word], audio: np.ndarray, below: float = 16.0, sr: int = 16_000) -> list[Word]:
     """The mic also catches the room: people talking nearby, the call from the speakers, a car.
     Whisper makes fragments of it ("I have a good I have a good", "they're out of dog") that the
@@ -149,7 +220,7 @@ CAPTION_NAME = re.compile(r"(?:^|(?<=[.?!] ))([A-ZÀ-Ý][\w'’]+) ([A-ZÀ-Ý][\
 
 def drop_caption_names(utterances: list[Utterance]) -> list[Utterance]:
     """Whisper, trained on captioned videos, sometimes starts a sentence with an invented full
-    name, as captions do ("Theo Leibrand, So all of the parts", "Karim Farrant- Absolutely").
+    name, as captions do ("Theo Leibrand, So all of the parts", "Sami Farrant- Absolutely").
     A name ending in "-" goes; one ending in "," only when its second word is said nowhere else
     in the meeting ("Hi Lucas, I'm Aisha" and "Hive AI, I think" stay)."""
     words: dict[str, int] = {}
@@ -170,6 +241,20 @@ def drop_caption_names(utterances: list[Utterance]) -> list[Utterance]:
 
     for u in utterances:
         u.text = CAPTION_NAME.sub(lambda m: "" if invented(m) else m[0], u.text).strip()
+    # The same, cut in two by the speaker turns: "…call you back later. Theo" | "Brannigan- Yeah,", or
+    # "…so good. Theo Brannigan" | "-". Not a word also said in lower case ("…with Theo" | "So- so we").
+    lower = {w for u in utterances for w in re.findall(r"\b[a-zà-ÿ][\w'’]*", u.text)}
+    people |= lower
+    for u, v in zip(utterances, utterances[1:]):
+        if v.start - u.end >= 1.5:
+            continue
+        first = re.search(r"(?:^|\s)([A-ZÀ-Ý][\w'’]+)$", u.text)
+        second = re.match(r"^([A-ZÀ-Ý][\w'’]+)-(?:\s+|$)", v.text)
+        both = re.search(r"(?:^|\s)([A-ZÀ-Ý][\w'’]+) ([A-ZÀ-Ý][\w'’]+)$", u.text)
+        if first and second and first[1].lower() not in GREETINGS and second[1].lower() not in people:
+            u.text, v.text = u.text[:first.start()].strip(), v.text[second.end():].strip()
+        elif both and re.match(r"^-(?:\s+|$)", v.text) and both[1].lower() not in GREETINGS and both[2].lower() not in people:
+            u.text, v.text = u.text[:both.start()].strip(), v.text[1:].strip()
     return [u for u in utterances if u.text]
 
 
