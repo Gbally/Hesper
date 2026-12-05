@@ -1,7 +1,7 @@
 {
- "version": "0.7.3",
- "build": 164,
- "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.3/Hesper-0.7.3.dmg",
- "sha256": "606e8efc5be78181c5a66403e042a77872146c5d93843616b19a1267a5e85c24",
- "notes": "Notes are written faster for meetings longer than about 12 minutes: the start of the meeting is read once. The app now carries the license texts of the software it includes."
+ "version": "0.7.4",
+ "build": 181,
+ "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.4/Hesper-0.7.4.dmg",
+ "sha256": "e01db0613f4391ab5881e29a7684342c1cb8dacd3238bfff580be475e5453224",
+ "notes": "- To-dos: the doubtful ones are set apart under “Possible to-dos”; one click adds a right one\n- Fewer to-dos that aren't tasks; the check learns from what you add or drop\n- Cleaner transcripts: no echo of the meeting from your speakers, accented English no longer turned into French\n- Optional recording bar over other windows (Settings → Recording)"
 }
