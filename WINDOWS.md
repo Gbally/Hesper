@@ -271,6 +271,32 @@ does**:
 Worth porting back to Windows one day: after an update the new Hesper.exe may start while the old one
 still holds the single-instance mutex and quit at once (Linux waits for it: `--after-update`).
 
+### Next: 0.7.4 on all three platforms (asked 2026-12-05)
+
+Version 0.7.4 (pyproject, both csproj, uv.lock). The history of `main` was rewritten on 2026-12-04 (invented
+names in tests and comments): **a clone made before that must be re-synced** — `git fetch origin` then
+`git reset --hard origin/main`, after saving any local work.
+
+What changed for Windows (and Linux, same shared code):
+- **Setup race fixed** (AppModel.cs): after a first launch, the AI models can be changed without a restart.
+- **Possible to-dos**: the engine sets the doubtful to-dos apart (`notes.json` "possible", `notes.md`
+  "## Possible to-dos"); the meeting page shows them folded under the to-dos, "+" adds one to the list, "×"
+  drops it (app.js; C# command `possibleTodo` → `Meetings.MovePossible`). **Not compiled yet**: build it.
+  With llama.cpp the band is the judge's −2.25…−1.75 (strict = −1.75 and up, as before).
+- **Engine**: fewer to-dos that aren't tasks; your mic's echo of the meeting dropped (drop_speaker_echo);
+  the mic leans to the meeting's language (no more translated English); caption names cut in two
+  dropped; the to-do check learns from what you do with the to-dos (tuning.py, after 8 choices).
+- Settings → Notes → "Check the to-dos": new help texts.
+
+Test on the PC, then release:
+1. Build (`build-cache/dn.sh build …` or the usual), 0 errors.
+2. Fresh setup (or the setup screen): once "Ready", change an AI model **without restarting**.
+3. A real meeting end to end (mic and the others): notes with to-dos; if "Possible to-dos (N)" shows,
+   "+" moves one into the list and "×" drops it; notes.md follows (hesper render).
+4. Settings → Notes: the to-do check texts.
+5. Release: `.\scripts\release_windows.ps1 "What's new"`, then `-Publish` (adds the exe to v0.7.4).
+6. Store: `scripts\store_windows.ps1` → MSIX **0.7.4.0**, then a Partner Center update (new package only).
+
 ### Next: 0.7.3 on all three platforms (asked 2026-11-25, Mac side done)
 
 Prepared on the Mac. Everything builds there (`build-cache/dn.sh build …`), but **the Windows app
