@@ -1,7 +1,7 @@
 {
-    "version": "0.7.3",
-    "build": 2,
-    "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.3/Hesper-0.7.3-x86_64.AppImage",
-    "sha256": "984fae8e564a3714d26951517701c250f8cbc4810d284c04005af09da53900af",
-    "notes": "Moves to .NET 10, which keeps receiving security fixes. A fixed audio decoder for imported files. Settings \u2192 About \u2192 Third-party licenses opens the license texts of the software the app includes."
+    "version": "0.7.4",
+    "build": 3,
+    "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.4/Hesper-0.7.4-x86_64.AppImage",
+    "sha256": "2c1afa2505237087b57879c62668d15473cb951c52b2ddd67bb0bdb4db19765f",
+    "notes": "- To-dos: the doubtful ones are set apart under \u201cPossible to-dos\u201d; one click adds a right one\n- Fewer to-dos that aren't tasks; the check learns from what you add or drop\n- Cleaner transcripts: no echo of the meeting from your speakers, accented English no longer turned into French\n- AI models can be changed right after the first setup"
 }
