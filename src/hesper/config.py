@@ -69,7 +69,7 @@ class Config:
 def load_config() -> Config:
     cfg = Config()
     if CONFIG_FILE.exists():
-        data = tomllib.loads(CONFIG_FILE.read_text())
+        data = tomllib.loads(CONFIG_FILE.read_text(encoding="utf-8"))
         known = {f.name for f in fields(Config)}
         for key, value in data.items():
             if key not in known:

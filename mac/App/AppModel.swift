@@ -446,7 +446,13 @@ final class AppModel: ObservableObject {
         notices = []
         let stamp = DateFormatter()
         stamp.dateFormat = "yyyy-MM-dd_HHmmss"
-        let folder = Self.workDir.appendingPathComponent(stamp.string(from: Date()))
+        let base = stamp.string(from: Date())
+        var folder = Self.workDir.appendingPathComponent(base)
+        var n = 2  // stopped and started again within the same second: the last one is still being written
+        while FileManager.default.fileExists(atPath: folder.path) {
+            folder = Self.workDir.appendingPathComponent("\(base)-\(n)")
+            n += 1
+        }
         let rec = MeetingRecorder(folder: folder)
         rec.onNotice = { [weak self] note in
             DispatchQueue.main.async { self?.notices.append(note) }

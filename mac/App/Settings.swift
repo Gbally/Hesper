@@ -86,7 +86,7 @@ struct AppSettings: Codable, Equatable {
     var dueReminders = true      // notification the day before a to-do of mine is due
     var weeklyRecap = true       // Friday afternoon: the week's meetings and to-dos
     var calendarLink = ""        // a calendar's ICS / webcal link (Google, the new Outlook…), besides the Mac's calendar
-    var allowLinks = true        // hesper:// links (Shortcuts, Raycast, Stream Deck…) can start, stop, pause, mark
+    var allowLinks = false       // hesper:// links (Shortcuts, Raycast, Stream Deck…) can start, stop, pause, mark
     var autoRecord = false       // start when a call starts, stop when it ends
     var recordingBar = false     // a small bar over every window while recording (RecordingBar.swift)
     var defaultTemplate = "general"

@@ -101,7 +101,14 @@ static partial class Updater
         var old = exe + ".old";
         File.Delete(old);
         File.Move(exe, old);   // a running exe can be renamed, not overwritten
-        File.Move(tmp, exe);
+        try { File.Move(tmp, exe); }
+        catch
+        {
+            // An antivirus scanning the new file can hold it: put the running exe back, or Hesper is gone.
+            try { File.Move(old, exe); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            try { File.Delete(tmp); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            throw;
+        }
         Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, ArgumentList = { "--after-update" } });
     }
 

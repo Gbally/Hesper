@@ -149,6 +149,14 @@ class LLM:
             return server(self.cfg).count_tokens(text)  # exact: the transcript is cut as on the Mac
         return len(text) // 4  # rough estimate for remote servers
 
+    def count_lines(self, lines: list[str]) -> list[int]:
+        """`count_tokens` of each line (on llama.cpp in a single request)."""
+        if self.cfg.llm_backend == "llama":
+            from .llama_server import server
+
+            return server(self.cfg).count_lines(lines)
+        return [self.count_tokens(x) for x in lines]
+
     def _load(self):
         if self._model is None:
             from mlx_lm import load
@@ -543,7 +551,7 @@ def check_actions(raw: str, transcript: str, meeting) -> list[dict]:
         tokens = " ".join(re.findall(r"[a-z0-9]+|[,?]", _plain_text(ask)))  # "sarah , can you"
         if owner.lower() == speaker.lower():
             asked = [sp for sp in speakers if sp.lower() != speaker.lower() and _norm_words(sp)[:1]
-                     and re.search(rf"\b{_norm_words(sp)[0]} [,?]", tokens)]
+                     and re.search(rf"\b{re.escape(_norm_words(sp)[0])} [,?]", tokens)]
             if len(asked) == 1 and REQUEST.search(ask):
                 owner = asked[0]
         elif best >= 0.7 and FIRST_PERSON.search(ask) and not REQUEST.search(ask):
@@ -729,7 +737,7 @@ def _days_apart(due_a: str, due_b: str) -> int | None:
 
     from .dates import parse_due
 
-    a, b = (parse_due(d, date.today()) if d else None for d in (due_a, due_b))
+    a, b = (parse_due(d, date.today()) if d else None for d in (due_a, due_b))  # the same day for both: only the gap counts
     return abs((a - b).days) if a and b else None
 
 
@@ -951,8 +959,8 @@ def _summarize(transcript: str, cfg: Config, language: str, context: str, templa
     # Long meeting: summarize chunks, then write the final notes from the chunk notes.
     chunks, current, size = [], [], 0
     budget = cfg.max_context_tokens // 2
-    for line in transcript.splitlines():
-        n = llm.count_tokens(line)
+    lines = transcript.splitlines()
+    for line, n in zip(lines, llm.count_lines(lines)):
         if current and size + n > budget:
             chunks.append("\n".join(current))
             current, size = [], 0
@@ -1168,11 +1176,12 @@ def _parts(llm, transcript: str, budget: int) -> list[str]:
     if llm.count_tokens(transcript) <= budget * 1.35:
         return [transcript]
     parts, current, size = [], [], 0
-    for line in transcript.splitlines():
-        n = llm.count_tokens(line)
+    lines = transcript.splitlines()
+    counts = llm.count_lines(lines)
+    for k, (line, n) in enumerate(zip(lines, counts)):
         if current and size + n > budget:
             parts.append("\n".join(current))
-            current, size = current[-2:], sum(llm.count_tokens(x) for x in current[-2:])
+            current, size = current[-2:], sum(counts[k - len(current[-2:]):k])
         current.append(line)
         size += n
     if current:

@@ -81,6 +81,7 @@ enum Export {
         else { return false }
         var c = URLComponents(string: "things:///add-json")!
         c.queryItems = [URLQueryItem(name: "data", value: json), URLQueryItem(name: "reveal", value: "true")]
+        c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")  // else read as a space
         guard let url = c.url else { return false }
         return NSWorkspace.shared.open(url)
     }

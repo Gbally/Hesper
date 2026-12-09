@@ -22,6 +22,9 @@ static class Meetings
     public static List<int> Done(string folder) =>
         Read(folder, "todo.json")?.AsArray().Select(n => n?.GetValue<int>() ?? -1).Where(i => i >= 0).ToList() ?? [];
 
+    /// When the meeting took place (not the folder's date: a move to another drive resets that).
+    public static DateTime When(string folder) => Date(folder, Read(folder, "meeting.json"), Read(folder, "notes.json"));
+
     static DateTime Date(string folder, JsonNode? info, JsonNode? notes)
     {
         foreach (var s in new[] { info?["started"]?.GetValue<string>(), notes?["date"]?.GetValue<string>() })

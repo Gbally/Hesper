@@ -50,6 +50,9 @@ def model_gb(model: str) -> float:
     return max(sizes) / 1e9 if sizes else MODEL_GB
 
 
+LOG_LIMIT = 5_000_000  # bytes
+
+
 def _free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -65,7 +68,7 @@ class LlamaServer:
         # it answers only to the engine, which made up this key (in the environment, not the command line)
         self.key = secrets.token_hex(16)
 
-    def start(self) -> str:
+    def start(self, retry: bool = True) -> str:
         if self.proc and self.proc.poll() is None:
             return self.url
         port = _free_port()
@@ -76,9 +79,12 @@ class LlamaServer:
                "--jinja", "--parallel", "1", "--n-gpu-layers", str(layers),
                "--no-mmproj"]  # -hf also fetches the vision part (~0.7 GB on the GPU): text only here
         env = {**os.environ, "LLAMA_CACHE": str(MODELS_DIR / "gguf"), "LLAMA_API_KEY": self.key}
-        log = open(MODELS_DIR.parent / "llama-server.log", "ab")
+        path = MODELS_DIR.parent / "llama-server.log"
+        if path.exists() and path.stat().st_size > LOG_LIMIT:
+            path.unlink(missing_ok=True)  # it only helps with the last few runs: don't let it grow forever
         flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
-        self.proc = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, creationflags=flags)
+        with open(path, "ab") as log:  # the server keeps its own copy of the handle
+            self.proc = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, creationflags=flags)
         self.url = f"http://127.0.0.1:{port}"
         atexit.register(self.stop)
         print(f"   notes model: llama.cpp on {'the GPU' if layers else 'the CPU'} ({device().name or 'no NVIDIA GPU'})",
@@ -86,7 +92,10 @@ class LlamaServer:
         deadline = time.monotonic() + 1800  # the first start downloads the model
         while time.monotonic() < deadline:
             if self.proc.poll() is not None:
-                raise SystemExit(f"llama-server stopped (exit {self.proc.returncode}): see {log.name}")
+                if retry and "bind" in path.read_text(errors="ignore")[-2000:].lower():
+                    self.proc = None  # the free port was taken in between: another one
+                    return self.start(retry=False)
+                raise SystemExit(f"llama-server stopped (exit {self.proc.returncode}): see {path}")
             try:
                 with urllib.request.urlopen(self.url + "/health", timeout=5) as r:
                     if r.status == 200:
@@ -117,6 +126,23 @@ class LlamaServer:
 
     def count_tokens(self, text: str) -> int:
         return len(self.post("/tokenize", {"content": text, "add_special": False})["tokens"])
+
+    def count_lines(self, lines: list[str]) -> list[int]:
+        """Tokens of each line, in one request (one per line took thousands on a long meeting)."""
+        if not lines:
+            return []
+        tokens = self.post("/tokenize", {"content": "\n".join(lines), "add_special": False, "with_pieces": True})["tokens"]
+        counts, i = [0] * len(lines), 0
+        for t in tokens:
+            piece = t.get("piece") if isinstance(t, dict) else None
+            if piece is None:  # a server without pieces: count line by line
+                return [self.count_tokens(x) for x in lines]
+            if isinstance(piece, list):  # bytes that aren't text on their own
+                piece = bytes(piece).decode(errors="ignore")
+            if piece.strip("\n") or "\n" not in piece:
+                counts[min(i, len(lines) - 1)] += 1
+            i += piece.count("\n")
+        return counts
 
     def yes_odds(self, messages: list[dict], yes, no) -> float | None:
         """log P(yes) − log P(no) for the answer's first token, from the server's top log-probabilities

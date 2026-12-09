@@ -4,6 +4,7 @@ transcript import.   .venv/bin/python eval/test_rules.py"""
 
 import json
 import os
+import re
 import sys
 import tempfile
 import zipfile
@@ -832,13 +833,37 @@ def test_follow_up_first_person():
                                                  "- Je vais préparer l'atelier.\nBest,\nAlex Martin"), sm.first_person(t, "Alex Martin")
 
 
+def test_count_lines_in_one_request():
+    """llama.cpp: the tokens of each line come from one /tokenize with pieces, and the transcript is
+    cut in the same parts as when counting line by line."""
+    from hesper.llama_server import LlamaServer
+
+    srv = LlamaServer.__new__(LlamaServer)
+    calls = []
+
+    def post(path, body, stream=False):
+        calls.append(body)
+        pieces = re.findall(r"\n|[^\s]+ ?|\s", body["content"])
+        return {"tokens": [{"id": 0, "piece": p} if body.get("with_pieces") else 0 for p in pieces]}
+
+    srv.post = post
+    lines = ["Ana: hello there", "Ben: the budget doubles next year", "", "Ana: ok"]
+    assert srv.count_lines(lines) == [srv.count_tokens(x) for x in lines] and len(calls) == 1 + len(lines), calls
+    llm = type("L", (), {"count_tokens": lambda self, t: len(t.split()),
+                         "count_lines": lambda self, ls: [len(x.split()) for x in ls]})()
+    text = "\n".join(f"Ana: line {i} about the plan" for i in range(40))
+    parts = sm._parts(llm, text, 30)
+    assert len(parts) > 3 and all(len(p.split()) <= 30 + 12 for p in parts), [len(p.split()) for p in parts]
+    assert parts[1].splitlines()[:2] == parts[0].splitlines()[-2:], parts[:2]
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith("test_") and callable(f)):
         try:
             fn()
             print(f"ok    {name}")
-        except AssertionError as e:
+        except Exception as e:  # noqa: BLE001 — a crash in one test mustn't hide the others
             failed += 1
-            print(f"FAIL  {name}: {e}")
+            print(f"FAIL  {name}: {type(e).__name__ if not isinstance(e, AssertionError) else ''} {e}")
     sys.exit(1 if failed else 0)

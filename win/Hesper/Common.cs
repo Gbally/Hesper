@@ -189,7 +189,7 @@ static class Retention
         foreach (var dir in Directory.GetDirectories(notesFolder))
         {
             if (busy.Contains(dir) || !File.Exists(Path.Combine(dir, "notes.json")) || !Meetings.HasAudio(dir)) continue;
-            if (Directory.GetCreationTime(dir) > limit) continue;
+            if (Meetings.When(dir) > limit) continue;
             DeleteAudio(dir);
             n++;
         }
