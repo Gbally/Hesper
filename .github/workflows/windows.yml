@@ -1,0 +1,61 @@
+# Windows: the app built on a real Windows (linux.yml only cross-builds it) and the engine's tests
+# there. Checks only: nothing is signed, uploaded or published — releases stay scripts/release_windows.ps1.
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "win/**"
+      - "src/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "mac/Localization/**"
+      - "eval/test_rules.py"
+      - ".github/workflows/windows.yml"
+  pull_request:
+    paths:
+      - "win/**"
+      - "src/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "mac/Localization/**"
+      - "eval/test_rules.py"
+      - ".github/workflows/windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: The exe, as release_windows.ps1 builds it (kept here, not published)
+        run: >
+          dotnet publish win\Hesper -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none
+          -o "$env:RUNNER_TEMP\bin" -nologo -v q
+
+      - name: The engine's tests, on Windows
+        run: |
+          $zip = "$env:RUNNER_TEMP\uv.zip"
+          Invoke-WebRequest https://github.com/astral-sh/uv/releases/download/0.13.6/uv-x86_64-pc-windows-msvc.zip -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "a2a8820d5eea32f08ef467ef3b7f66883a9b076d5737a2fc2fbb5f458d1bb50f") { throw "uv: wrong checksum" }
+          Expand-Archive $zip "$env:RUNNER_TEMP\uv"
+          & "$env:RUNNER_TEMP\uv\uv.exe" sync --frozen --python 3.12 --quiet
+          if ($LASTEXITCODE -ne 0) { throw "uv sync failed" }
+          .venv\Scripts\python.exe eval\test_rules.py
+          if ($LASTEXITCODE -ne 0) { throw "tests failed" }
