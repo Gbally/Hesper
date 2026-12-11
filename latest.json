@@ -1,7 +1,7 @@
 {
- "version": "0.7.4",
- "build": 181,
- "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.4/Hesper-0.7.4.dmg",
- "sha256": "e01db0613f4391ab5881e29a7684342c1cb8dacd3238bfff580be475e5453224",
- "notes": "- To-dos: the doubtful ones are set apart under “Possible to-dos”; one click adds a right one\n- Fewer to-dos that aren't tasks; the check learns from what you add or drop\n- Cleaner transcripts: no echo of the meeting from your speakers, accented English no longer turned into French\n- Optional recording bar over other windows (Settings → Recording)"
+ "version": "0.7.5",
+ "build": 192,
+ "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.5/Hesper-0.7.5.dmg",
+ "sha256": "a43ab81858b2784c58f3f0ea8a9a10ad7f1db425002a8bab27c294acb81623b8",
+ "notes": "- Notepad: take notes without recording (a client visit, a call on another phone\u2026), then one click puts them in order: topics, decisions, open questions and to-dos. What you typed is kept as typed.\n- Follow-up e-mail: shown in Hesper first (edit it, copy it, open it in your mail app); if the mail app can't open it, it is copied to the clipboard and Hesper says why\n- Small fixes: a recording started in the same second gets its own folder, \u201c+\u201d kept in Things, a steadier notes engine"
 }
