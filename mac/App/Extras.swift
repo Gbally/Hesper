@@ -129,6 +129,8 @@ extension AppModel {
         case "pause": if isRecording && !isPaused { togglePause() }
         case "resume": if isPaused { togglePause() }
         case "mark": markMoment()
+        case "mic-off": if isRecording && !micIgnored { toggleMicIgnore() }
+        case "mic-on": if micIgnored { toggleMicIgnore() }
         case "note":
             let text = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "text" }?.value ?? ""
             guard isRecording, !text.isEmpty else { return }

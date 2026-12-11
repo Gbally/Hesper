@@ -26,6 +26,18 @@ struct RecordingTools: View {
                   ?? tr("Mark this moment as important"))
         }
         .controlSize(.regular)
+        Button { model.toggleMicIgnore() } label: {
+            Label(model.micIgnored ? tr("Use my mic again") : tr("Ignore my mic"),
+                  systemImage: model.micIgnored ? "mic.fill" : "mic.slash")
+                .frame(maxWidth: .infinity)
+        }
+        .tint(model.micIgnored ? .orange : nil)
+        .help(model.micIgnored ? tr("Your voice goes back into the transcript")
+              : tr("For a phone call during the meeting: your mic is still recorded but left out of the notes. You can include it again afterwards."))
+        if model.micIgnored {
+            Label("Your mic is ignored", systemImage: "mic.slash.fill")
+                .font(.caption).foregroundColor(.orange)
+        }
         VStack(alignment: .leading, spacing: 4) {
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $model.liveNotes)

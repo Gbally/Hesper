@@ -99,6 +99,14 @@ Your recordings, transcripts and notes are plain files in a folder you choose.
   it, with a smaller one to choose), can receive test versions (Settings → About), and removes itself cleanly
   (Settings → Privacy and storage → Remove Hesper).
 
+### Experimental (branch `experimental/mic-ignore`)
+
+- **Ignore my mic** — for a phone call during a meeting: one click (recording card, floating bar,
+  `hesper://mic-off` / `mic-on`) and your mic is left out of the transcript. It is still recorded,
+  so nothing is lost if you forget to switch back: Hesper reminds you when it hears you talk over a
+  quiet meeting, and the meeting offers **Include it again** afterwards (while the audio is kept).
+  Mac only for now; Windows and Linux would follow if people find it useful.
+
 ## Install
 
 ### Mac

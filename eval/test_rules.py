@@ -857,6 +857,20 @@ def test_count_lines_in_one_request():
     assert parts[1].splitlines()[:2] == parts[0].splitlines()[-2:], parts[:2]
 
 
+def test_ignored_mic():
+    """"Ignore my mic": those stretches are made silent before Whisper, and no word said in them is kept."""
+    import numpy as np
+
+    from hesper.transcribe import Word
+    from hesper.transcript import outside, silence
+
+    audio = np.ones(16_000 * 10, dtype=np.float32)
+    quiet = silence(audio, [[2.0, 4.5]])
+    assert quiet[:32_000].all() and not quiet[32_000:72_000].any() and quiet[72_000:].all() and audio.all()
+    words = [Word(a, a + 0.4, t) for t, a in (("before", 1.0), ("during", 3.0), ("edge", 4.4), ("after", 5.0))]
+    assert [w.text for w in outside(words, [[2.0, 4.5]])] == ["before", "edge", "after"]
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith("test_") and callable(f)):

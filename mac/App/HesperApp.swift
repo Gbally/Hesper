@@ -149,7 +149,7 @@ struct MenuBarLabel: View {
     var body: some View {
         if model.isRecording {
             // Not a template image: the red dot means the mic is on, it must stay red.
-            Text("\(Image(nsImage: MenuBarIcon.recording)) \(model.isPaused ? "⏸ " : "")\(formatDuration(model.elapsed))")
+            Text("\(Image(nsImage: MenuBarIcon.recording)) \(model.isPaused ? "⏸ " : "")\(model.micIgnored && !model.isPaused ? Text("\(Image(systemName: "mic.slash")) ") : Text(""))\(formatDuration(model.elapsed))")
                 .monospacedDigit()
         } else if model.currentJob != nil {
             if let p = model.jobProgress {

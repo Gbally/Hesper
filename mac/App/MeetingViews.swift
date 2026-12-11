@@ -122,6 +122,19 @@ struct MeetingView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(meta(m)).font(.caption).foregroundColor(.secondary)
 
+            if let spans = m.info?.micIgnored, !spans.isEmpty, m.hasAudio, !model.isBusy(id) {
+                let minutes = max(1, Int((spans.reduce(0) { $0 + $1[1] - $1[0] } / 60).rounded()))
+                HStack(spacing: 8) {
+                    Image(systemName: "mic.slash").foregroundColor(.orange)
+                    Text(tr("Your mic was ignored for %@ min.", "\(minutes)")).font(.callout)
+                    Spacer()
+                    Button("Include it again") { model.includeIgnoredMic(id) }
+                        .help("Transcribe the meeting again with your mic all along (the notes are made again)")
+                }
+                .padding(8)
+                .background(RoundedRectangle(cornerRadius: 6).fill(Color.orange.opacity(0.08)))
+            }
+
             if model.isBusy(id) {
                 Card {
                     if model.currentJob.map(\.meetingID) == id {

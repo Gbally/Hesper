@@ -75,6 +75,8 @@ private struct RecordingBarView: View {
                 HStack(spacing: 6) {
                     if model.isPaused {
                         Image(systemName: "pause.circle.fill").foregroundColor(.orange)
+                    } else if model.micIgnored {
+                        Image(systemName: "mic.slash.fill").foregroundColor(.orange)
                     } else {
                         Circle().fill(Brand.recording).frame(width: 9, height: 9)
                     }
@@ -88,6 +90,11 @@ private struct RecordingBarView: View {
                     Image(systemName: model.isPaused ? "play.fill" : "pause.fill").frame(width: 16)
                 }
                 .help(model.isPaused ? tr("Resume") : tr("Pause"))
+                Button { model.toggleMicIgnore() } label: {
+                    Image(systemName: model.micIgnored ? "mic.slash.fill" : "mic.fill")
+                        .foregroundColor(model.micIgnored ? .orange : .white).frame(width: 16)
+                }
+                .help(model.micIgnored ? tr("Use my mic again") : tr("Ignore my mic"))
                 Button { model.stopRecording() } label: {
                     Image(systemName: "stop.fill").foregroundColor(Brand.recording).frame(width: 16)
                 }

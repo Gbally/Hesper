@@ -145,6 +145,13 @@ final class AppModel: ObservableObject {
     // During a recording: paused or not, the moments marked as important, the notes being typed.
     @Published var isPaused = false
     @Published var marks: [Double] = []
+    /// "Ignore my mic" (experimental): the mic is still recorded, but left out of the transcript —
+    /// for a phone call during a meeting. Can be undone afterwards from the meeting.
+    @Published var micIgnored = false
+    private var ignoredSpans: [[Double]] = []
+    private var ignoreStart: Double?
+    private var talkingTicks = 0
+    private var talkWarned = false
     @Published var liveNotes = "" { didSet { if liveNotes != oldValue { saveLiveNotesSoon() } } }
     private var liveNotesSave: DispatchWorkItem?
     @Published var calendarLinkStatus: CalendarLinkStatus?  // Settings → Calendar link: read or not
@@ -238,6 +245,9 @@ final class AppModel: ObservableObject {
             ], intentIdentifiers: []),
             UNNotificationCategory(identifier: "CALL", actions: [
                 UNNotificationAction(identifier: "RECORD", title: "Record", options: []),
+            ], intentIdentifiers: []),
+            UNNotificationCategory(identifier: "MICIGNORED", actions: [
+                UNNotificationAction(identifier: "USEMIC", title: "Use my mic again", options: []),
             ], intentIdentifiers: []),
             UNNotificationCategory(identifier: "ENDED", actions: [
                 UNNotificationAction(identifier: "STOP", title: "Stop & create notes", options: []),
@@ -474,6 +484,9 @@ final class AppModel: ObservableObject {
                 over = MeetingOverWatch()
                 isPaused = false
                 marks = []
+                micIgnored = false
+                ignoredSpans = []
+                ignoreStart = nil
                 liveNotes = ""
                 HotkeyCenter.shared.register(settings.markHotkey, slot: 2)
                 recorder = rec
@@ -503,8 +516,12 @@ final class AppModel: ObservableObject {
         liveNotesSave?.cancel()
         HotkeyCenter.shared.unregister(slot: 2)
         let marked = marks.filter { $0 <= duration }
+        let ignored = ignoredSoFar(upTo: duration)
         let typed = liveNotes.trimmingCharacters(in: .whitespacesAndNewlines)
         isPaused = false
+        micIgnored = false
+        ignoredSpans = []
+        ignoreStart = nil
         Task {
             await rec.stop()
             if let trimTo, !discard { rec.trim(to: trimTo) }
@@ -519,6 +536,7 @@ final class AppModel: ObservableObject {
                     info.duration = duration
                     info.marks = marked.isEmpty ? nil : marked
                     info.myNotes = typed.isEmpty ? nil : typed
+                    info.micIgnored = ignored.isEmpty ? nil : ignored
                     writeInfo(rec.folder, info)
                 }
                 enqueue(.process(id))
@@ -533,6 +551,51 @@ final class AppModel: ObservableObject {
         if rec.isPaused { rec.resume() } else { rec.pause() }
         isPaused = rec.isPaused
         elapsed = rec.elapsed
+    }
+
+    /// "Ignore my mic" on / off. The audio goes on being recorded: only the transcript leaves it out.
+    func toggleMicIgnore() {
+        guard let rec = recorder else { return }
+        let now = (rec.elapsed * 10).rounded() / 10
+        if let start = ignoreStart {
+            if now - start >= 1 { ignoredSpans.append([start, now]) }
+            ignoreStart = nil
+            micIgnored = false
+            show(tr("Hesper uses your mic again"))
+        } else {
+            ignoreStart = now
+            micIgnored = true
+            talkingTicks = 0
+            talkWarned = false
+            show(tr("Your mic is ignored — still recorded, so you can include it again after the meeting"))
+        }
+        saveRecordingInfo()
+    }
+
+    /// The ignored stretches, the current one closed at `end`.
+    private func ignoredSoFar(upTo end: Double) -> [[Double]] {
+        var spans = ignoredSpans.compactMap { s -> [Double]? in s[0] < end ? [s[0], min(s[1], end)] : nil }
+        if let start = ignoreStart, end - start >= 1 { spans.append([start, (end * 10).rounded() / 10]) }
+        return spans
+    }
+
+    /// After the meeting: the ignored stretches go back into the transcript (it's made again).
+    func includeIgnoredMic(_ id: Meeting.ID) {
+        guard let m = meeting(id), var info = readInfo(m.folder) else { return }
+        info.micIgnored = nil
+        writeInfo(m.folder, info)
+        enqueue(.process(id))
+    }
+
+    /// While the mic is ignored: you speak and the meeting is quiet — maybe you forgot. Said once each time.
+    private func checkTalkingWhileIgnored(mic: Float, meeting: Float) {
+        guard micIgnored, !talkWarned else { return }
+        talkingTicks = mic > 0.08 && meeting < 0.01 ? talkingTicks + 1 : max(talkingTicks - 1, 0)
+        guard talkingTicks >= 15 else { return }  // ~3 s of your voice over a quiet meeting
+        talkWarned = true
+        notify(title: tr("You're talking — Hesper ignores your mic"),
+               body: tr("If it's for the meeting, use your mic again. Nothing is lost: it's still recorded."),
+               category: "MICIGNORED")
     }
 
     /// "This matters": the notes cover what was said in the minute before.
@@ -558,6 +621,8 @@ final class AppModel: ObservableObject {
         let typed = liveNotes.trimmingCharacters(in: .whitespacesAndNewlines)
         info.marks = marks.isEmpty ? nil : marks
         info.myNotes = typed.isEmpty ? nil : typed
+        let ignored = ignoredSoFar(upTo: rec.elapsed)
+        info.micIgnored = ignored.isEmpty ? nil : ignored
         writeInfo(rec.folder, info)
     }
 
@@ -588,8 +653,10 @@ final class AppModel: ObservableObject {
         }
         checkMeetingOver(rec)
         // Smooth the meters so they don't flicker.
-        micLevel = max(rec.mic?.writer.takePeak() ?? 0, micLevel * 0.6)
-        systemLevel = max(rec.system?.writer.takePeak() ?? 0, systemLevel * 0.6)
+        let micPeak = rec.mic?.writer.takePeak() ?? 0, systemPeak = rec.system?.writer.takePeak() ?? 0
+        micLevel = max(micPeak, micLevel * 0.6)
+        systemLevel = max(systemPeak, systemLevel * 0.6)
+        checkTalkingWhileIgnored(mic: micPeak, meeting: systemPeak)
     }
 
     private func readInfo(_ folder: URL) -> MeetingInfo? {
@@ -1186,6 +1253,7 @@ final class AppModel: ObservableObject {
         case "RECORD": startRecording(title: "")
         case "STOP": stopRecording()
         case "KEEP": keepRecording()
+        case "USEMIC": if micIgnored { toggleMicIgnore() }
         case "DISCARD": stopRecording(discard: true)
         default:
             if meeting == "week" {

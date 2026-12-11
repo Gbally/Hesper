@@ -187,6 +187,19 @@ def drop_speaker_echo(words: list[Word], mic: np.ndarray, meeting: np.ndarray, m
     return kept
 
 
+def silence(audio: np.ndarray, spans: list, sr: int = 16_000) -> np.ndarray:
+    """The audio with these [start, end] stretches (seconds) made silent: "Ignore my mic" while recording."""
+    out = audio.copy()
+    for s, e in spans:
+        out[max(int(s * sr), 0): max(int(e * sr), 0)] = 0
+    return out
+
+
+def outside(words: list[Word], spans: list) -> list[Word]:
+    """The words not said inside these [start, end] stretches."""
+    return [w for w in words if not any(s <= (w.start + w.end) / 2 <= e for s, e in spans)]
+
+
 def drop_faint(words: list[Word], audio: np.ndarray, below: float = 16.0, sr: int = 16_000) -> list[Word]:
     """The mic also catches the room: people talking nearby, the call from the speakers, a car.
     Whisper makes fragments of it ("I have a good I have a good", "they're out of dog") that the

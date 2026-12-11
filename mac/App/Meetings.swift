@@ -78,8 +78,11 @@ struct MeetingInfo: Codable {
     var label: String?  // a copy's name ("Qwen3.5 9B"), added to its title
     var marks: [Double]?    // moments marked as important while recording (seconds of audio)
     var myNotes: String?    // notes typed in the app while recording
+    var micIgnored: [[Double]]?  // [start, end] of "Ignore my mic" (seconds of audio): recorded, not transcribed
 
-    enum CodingKeys: String, CodingKey { case title, started, duration, calendar, template, label, marks, myNotes = "my_notes" }
+    enum CodingKeys: String, CodingKey {
+        case title, started, duration, calendar, template, label, marks, myNotes = "my_notes", micIgnored = "mic_ignored"
+    }
 }
 
 extension JSONDecoder {

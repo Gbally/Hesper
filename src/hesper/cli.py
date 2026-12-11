@@ -78,8 +78,8 @@ def process_session(session: Path, cfg: Config, title: str, room: bool, speakers
     from .audio import is_silent, load_audio
     from .diarize import speakers as diarized_speakers
     from .transcribe import transcribe
-    from .transcript import (drop_caption_names, drop_echo, drop_faint, drop_speaker_echo, group_words, merge, save_json,
-                             speaker_for)
+    from .transcript import (drop_caption_names, drop_echo, drop_faint, drop_speaker_echo, group_words, merge, outside,
+                             save_json, silence, speaker_for)
 
     from .voices import embed, enroll, identify, save_session_prints, speaker_prints
 
@@ -146,6 +146,10 @@ def process_session(session: Path, cfg: Config, title: str, room: bool, speakers
                 sys_audio = None
         if has_audio(mic_file):
             mic_audio = load_audio(mic_file)
+            ignored = meeting_info(session).get("mic_ignored") or []
+            if ignored:  # "Ignore my mic" while recording: kept in the file, never transcribed
+                mic_audio = silence(mic_audio, ignored)
+                print(f"   your mic was ignored for {sum(e - s for s, e in ignored) / 60:.1f} min")
         if sys_audio is None and mic_audio is not None and not room:
             # No meeting audio (permission missing, or an in-person meeting): everyone is on
             # the mic, so separate the voices instead of labelling them all as you.
@@ -209,7 +213,7 @@ def process_session(session: Path, cfg: Config, title: str, room: bool, speakers
                 own = drop_echo(words, system_words)
                 if sys_audio is not None:
                     own = drop_speaker_echo(own, audio, sys_audio, system_words)
-                heard = drop_faint(own, audio)
+                heard = outside(drop_faint(own, audio), meeting_info(session).get("mic_ignored") or [])
                 print(f"   {len(heard)} words ({len(words) - len(own)} dropped as speaker echo, "
                       f"{len(own) - len(heard)} as background)")
                 own = heard
