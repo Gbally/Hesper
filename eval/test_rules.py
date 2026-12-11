@@ -857,6 +857,36 @@ def test_count_lines_in_one_request():
     assert parts[1].splitlines()[:2] == parts[0].splitlines()[-2:], parts[:2]
 
 
+def test_notepad_rules():
+    """Notes typed without a recording: the to-dos keep the person typed with them and come from a
+    line of the notes, nothing typed gets lost, and what the notes don't say is marked."""
+    from hesper.notepad import _bulleted, flag_unsupported, guess_language, left_out, tasks, unsupported
+
+    notes = ("RDV Verdane - Lisa + Tom\n- Tom envoie logs SSO vendredi\n- -> envoyer doc SSO à Tom\n"
+             "[ ] devis 3 ans à Lisa avant 15/02\n- budget gelé jusqu'en mars\n- volumes 1200 → 1500")
+    raw = "\n".join([
+        '{"owner": "Alex", "task": "envoyer logs SSO", "due": "vendredi", "line": "Tom envoie logs SSO vendredi"}',
+        '{"owner": "Lisa", "task": "envoyer devis 3 ans", "due": "15/02", "line": "[ ] devis 3 ans à Lisa avant 15/02"}',
+        '{"owner": "Alex", "task": "envoyer doc SSO à Tom", "due": "", "line": "-> envoyer doc SSO à Tom"}',
+        '{"owner": "Alex", "task": "organiser un séminaire", "due": "", "line": "séminaire à Lisbonne"}',
+        '{"owner": "Alex", "task": "suivre le budget", "due": "", "line": "budget gelé jusqu\'en mars"}',
+        '{"owner": "Alex", "task": "appeler Lisa", "due": "", "line": "RDV Verdane - Lisa + Tom"}'])
+    got = {t["task"]: (t["owner"], t["possible"]) for t in tasks(raw, notes, "Alex")}
+    assert got == {"envoyer logs SSO": ("Tom", False), "envoyer devis 3 ans": ("Alex", False),
+                   "envoyer doc SSO à Tom": ("Alex", False), "suivre le budget": ("Alex", True)}, got
+    assert unsupported("- call du 12 mai avec Marc\n- report to Ben by Friday", "call du 12\nreport to Ben by Fri") \
+        == ["12 mai", "mai", "Marc"]
+    assert flag_unsupported("## X\n- call du 12 mai\n- 1200 licences", "call du 12\n1200 lic") == \
+        "## X\n- call du 12 mai (?)\n- 1200 licences"
+    body = "## Volumes\n- de 1200 à 1500 licences\n## Budget\n- trois sites gelés jusqu'en mars"
+    assert left_out(body, notes + "\n3 sites", []) == ["RDV Verdane - Lisa + Tom", "Tom envoie logs SSO vendredi",
+                                                       "-> envoyer doc SSO à Tom", "[ ] devis 3 ans à Lisa avant 15/02"]
+    assert _bulleted("## Décisions\nOn garde le support.\n- déjà une puce\nNone.") == \
+        "## Décisions\n- On garde le support.\n- déjà une puce\nNone."
+    assert (guess_language(notes), guess_language("send the deck to Ben by Friday and check the budget with them")) \
+        == ("fr", "en")
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith("test_") and callable(f)):

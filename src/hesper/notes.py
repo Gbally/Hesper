@@ -95,6 +95,7 @@ def parse_notes(md: str) -> dict:
     import unicodedata
 
     sections: dict[str, list[str]] = {}
+    shown: dict[str, str] = {}  # each section's heading as written ("API limits", not "Api limits")
     current = None
     for line in md.splitlines():
         m = re.match(r"^#{1,4}\s+(.*)$", line)
@@ -103,6 +104,7 @@ def parse_notes(md: str) -> dict:
         if m or plain in LABELS:
             current = _section_key(m[1] if m else label[1])
             sections[current] = []
+            shown[current] = (m[1] if m else label[1]).strip().strip("*").strip()
         elif current:
             sections[current].append(line)
 
@@ -112,7 +114,7 @@ def parse_notes(md: str) -> dict:
                 return lines
         return []
 
-    extra = [{"title": title_case(k), "items": _table_rows(v) + _bullets(v)} for k, v in sections.items()
+    extra = [{"title": title_case(shown.get(k) or k), "items": _table_rows(v) + _bullets(v)} for k, v in sections.items()
              if not any(n in k for n in BASE_SECTIONS)]
     return {
         "summary": _bullets(get("summary")),
@@ -133,11 +135,12 @@ def render_markdown(notes: dict, duration_text: str) -> str:
     from datetime import datetime
 
     created = datetime.fromisoformat(notes["date"])
-    out = [f"# {notes['title']}", "",
-           f"- **Date:** {created:%Y-%m-%d %H:%M}",
-           f"- **Duration:** {duration_text}",
-           f"- **Participants:** {', '.join(notes.get('participants', []))}",
-           "- **Full transcript:** [transcript.md](transcript.md)", ""]
+    typed = notes.get("kind") == "notepad"  # notes typed without a recording: no duration, no transcript
+    out = [f"# {notes['title']}", "", f"- **Date:** {created:%Y-%m-%d %H:%M}"]
+    if not typed:
+        out.append(f"- **Duration:** {duration_text}")
+    out.append(f"- **Participants:** {', '.join(notes.get('participants', []))}")
+    out += ["- **From:** the notes typed (below, as typed)", ""] if typed else ["- **Full transcript:** [transcript.md](transcript.md)", ""]
 
     def bullets(title, items, empty="None recorded."):
         out.extend([f"## {title}", ""] + ([f"- {i}" for i in items] or [empty]) + [""])

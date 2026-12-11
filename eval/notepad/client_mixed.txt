@@ -1,0 +1,11 @@
+call Nordhaus - Ana (PM côté client), Dev lead = Kai
+timeline: go-live prévu 3 juin, Ana veut avancer au 20 mai
+API rate limits: 500 req/min trop bas pour eux
+data migration - 2 TB, script ok côté nous
+timeline : Kai dit 20 mai impossible sans renfort
+rate limits -> check with product if 1000 ok
+migration: dry run semaine pro
+Ana: contract amendment needed for extra users (+50)
+timeline -> décision reportée au call du 12
+todo: amendment draft to legal
+Kai sends test env credentials tmrw

@@ -1,0 +1,15 @@
+RDV Verdane - Lisa Moreau (achats) + Tom (IT)
+- contexte : renouvellement contrat fin mars
+- volumes : 1200 licences auj, veulent passer à 1500 en avril
+- prix : Lisa trouve v2 trop cher, compare avec concurrent
+- Tom : pb SSO avec Azure depuis maj de nov
+- -> envoyer doc SSO à Tom
+- retour prix : si engagement 3 ans, remise possible ? à valider avec Paul
+- formation : ils veulent 2 sessions pour nouveaux arrivants
+- Tom : pb SSO touche ~40 users, ticket ouvert #4471
+- Lisa : besoin devis avant le 15/02 pour comité
+- volumes : peut-être 1800 si filiale Lyon suit (pas sûr)
+- formation en présentiel ou visio ?? à voir
+- décidé : on garde le support premium
+[ ] devis 3 ans à Lisa avant 15/02
+- Tom envoie logs SSO vendredi

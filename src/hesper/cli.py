@@ -469,7 +469,7 @@ def cmd_followup(args, cfg: Config):
 
     session = Path(args.folder).expanduser().resolve()
     notes = json.loads((session / "notes.json").read_text())
-    spoken = ""
+    spoken = notes.get("language", "")  # notes typed without a recording
     if (session / "transcript.json").exists():
         utterances, meta = load_json(session / "transcript.json")
         spoken = main_language(utterances) or (meta.get("languages") or [""])[0]
@@ -477,6 +477,38 @@ def cmd_followup(args, cfg: Config):
     text = follow_up(cfg, notes, notes_language(cfg, spoken), calendar_context(session))
     (session / "followup.txt").write_text(text + "\n")
     print("@@result " + json.dumps({"text": text}, ensure_ascii=False), flush=True)
+
+
+def cmd_organize(args, cfg: Config):
+    """Notes typed without a recording (meeting.json "my_notes") put in order → notes.json / notes.md.
+    The typed notes are kept with them, as typed."""
+    from .notepad import guess_language, organize
+    from .notes import parse_notes, split_title
+
+    session = Path(args.folder).expanduser().resolve()
+    info = meeting_info(session)
+    typed = (info.get("my_notes") or "").strip()
+    if not typed:
+        raise SystemExit("No notes to organise (meeting.json has no my_notes).")
+    code = guess_language(typed)
+    language = notes_language(cfg, code)
+    step("Organising your notes (%@)", language)
+    t0 = time.time()
+    written, todos = organize(typed, cfg, language, calendar_context(session))
+    ai_title, body = split_title(written)
+    created = datetime.fromisoformat(info["started"]) if info.get("started") else datetime.now()
+    cal = info.get("calendar") or {}
+    notes = {"title": info.get("title") or ai_title or f"Notes {created:%Y-%m-%d %H:%M}",
+             "date": created.isoformat(timespec="seconds"), "duration": 0, "kind": "notepad", "language": code,
+             "participants": [a.get("name") or a.get("email", "") for a in cal.get("attendees", [])],
+             "tracks": [], "template": info.get("template") or "general", **parse_notes(body)}
+    notes["actions"] = [t for t in todos if not t.pop("possible")]
+    notes["possible"] = [t for t in todos if t not in notes["actions"]]
+    typed_lines = {t["line"] for t in todos}
+    notes["actions"] += [t for t in typed_todos(typed, cfg.me) if not any(t["task"] in x for x in typed_lines)]
+    notes["my_notes"] = typed
+    save_notes(session, notes)
+    print(f"   notes ready in {time.time() - t0:.0f}s")
 
 
 def cmd_calendar(args, cfg: Config):
@@ -724,6 +756,10 @@ def main():
     fu = sub.add_parser("followup", help="write a follow-up e-mail from a meeting's notes")
     fu.add_argument("folder")
     fu.set_defaults(func=cmd_followup)
+
+    og = sub.add_parser("organize", help="put notes typed without a recording (meeting.json my_notes) in order")
+    og.add_argument("folder")
+    og.set_defaults(func=cmd_organize)
 
     ca = sub.add_parser("calendar", help="events from a calendar link (ICS), as JSON")
     ca.add_argument("url")
