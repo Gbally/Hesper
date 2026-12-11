@@ -195,7 +195,8 @@ struct Meeting: Identifiable, Equatable {
                         hasTranscript: hasTranscript, done: done)
         var text = [m.title] + (notes?.participants ?? []) + (notes?.summary ?? []) + (notes?.decisions ?? [])
         text += (notes?.actions ?? []).map { "\($0.owner) \($0.task)" } + (notes?.questions ?? [])
-        text += (notes?.sections ?? []).flatMap(\.items) + [info?.myNotes ?? notes?.myNotes ?? ""]
+        text += (notes?.sections ?? []).flatMap(\.items)
+        text.append(m.typedNotes)  // apart: in one expression, slower compilers give up on its types
         if let t = try? String(contentsOf: folder.appendingPathComponent("transcript.md")) { text.append(t) }
         m.searchText = text.joined(separator: "\n").lowercased()
         m.later = LaterNotes.read(folder)
