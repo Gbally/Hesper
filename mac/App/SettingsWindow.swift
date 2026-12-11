@@ -74,6 +74,25 @@ enum Windows {
         present(others[key]!)
     }
 
+    /// The follow-up e-mail once written: read it, change it, copy it or open it in the mail app.
+    static func showFollowUp(_ id: Meeting.ID, model: AppModel) {
+        guard let draft = model.followUpDraft(id) else {
+            model.show(tr("Couldn't write the e-mail."))
+            return
+        }
+        let key = "followup-\(id)"
+        others[key]?.close()
+        let close: () -> Void = { Windows.others[key]?.close() }
+        let w = make(title: tr("Follow-up e-mail"), size: NSSize(width: 560, height: 520),
+                     view: FollowUpWindow(id: id, subject: draft.subject, text: draft.body, close: close).environmentObject(model),
+                     autosave: nil)
+        NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { _ in
+            Task { @MainActor in Windows.others[key] = nil }
+        }
+        others[key] = w
+        present(w)
+    }
+
     /// First launch: the guided setup. Closing it (any way) counts as done.
     static func showWelcome(_ model: AppModel, step: Int = 0) {
         if others["welcome"] == nil {

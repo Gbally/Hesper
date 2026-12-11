@@ -236,7 +236,11 @@ struct EmailSection: View {
     var body: some View {
         Section("Email") {
             Picker("Write emails with", selection: $model.settings.emailApp) {
-                ForEach(EmailApp.allCases, id: \.self) { Text(tr($0.label)).tag($0) }
+                ForEach(EmailApp.allCases, id: \.self) { app in
+                    // "Default mail app (Mail)": an unset-up Mail was why nothing opened on a Mac with Outlook
+                    let name = app == .systemDefault ? EmailApp.systemDefaultName : nil
+                    Text(tr(app.label) + (name.map { " (\($0))" } ?? "")).tag(app)
+                }
             }
             if model.settings.emailApp == .gmail {
                 TextField("Gmail address (optional, if you use several)", text: $model.settings.gmailAccount)

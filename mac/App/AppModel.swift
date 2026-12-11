@@ -681,7 +681,7 @@ final class AppModel: ObservableObject {
             if case .ask = job {
                 if !result.ok { askError = failure ?? (result.errorTail.isEmpty ? tr("Something went wrong.") : result.errorTail) }
             } else if case .followUp(let id) = job {
-                if result.ok { emailFollowUp(id) } else { show(failure ?? tr("Couldn't write the e-mail.")) }
+                if result.ok { Windows.showFollowUp(id, model: self) } else { show(failure ?? tr("Couldn't write the e-mail.")) }
             } else {
                 // New meetings only: a regenerated one would overwrite what was edited in the notes app.
                 if result.ok, job.isNewMeeting { autoExport(finalFolder ?? lastDoneFolder) }
@@ -1263,9 +1263,12 @@ final class AppModel: ObservableObject {
     // MARK: - Sharing
 
     /// Opens an email draft to the calendar attendees with the notes, in the chosen app.
-    /// The follow-up e-mail (followup.txt, written by the engine) as a draft to the attendees.
-    func emailFollowUp(_ id: Meeting.ID) {
-        guard let m = meeting(id), var text = try? String(contentsOf: m.url("followup.txt")) else { return }
+    /// The follow-up e-mail (followup.txt, written by the engine): its subject and text, or nil.
+    func followUpDraft(_ id: Meeting.ID) -> (subject: String, body: String)? {
+        guard let m = meeting(id), var text = try? String(contentsOf: m.url("followup.txt"), encoding: .utf8) else {
+            Engine.log("follow-up: no followup.txt for \(id)")
+            return nil
+        }
         var subject = tr("Follow-up: %@", m.title)
         if let first = text.components(separatedBy: "\n").first,
            let r = first.range(of: #"^\s*(subject|objet|asunto|assunto|betreff|oggetto|件名|主题)\s*[:：]\s*"#,
@@ -1273,7 +1276,13 @@ final class AppModel: ObservableObject {
             subject = String(first[r.upperBound...]).trimmingCharacters(in: .whitespaces)
             text = text.components(separatedBy: "\n").dropFirst().joined(separator: "\n")
         }
-        emailNotes(id, subject: subject, body: text.trimmingCharacters(in: .whitespacesAndNewlines))
+        return (subject, text.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// An e-mail into the clipboard, for when no mail app shows it.
+    func copyEmail(subject: String, body: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(subject + "\n\n" + body, forType: .string)
     }
 
     func writeFollowUp(_ id: Meeting.ID) {
@@ -1293,12 +1302,25 @@ final class AppModel: ObservableObject {
             // URLComponents leaves "+" as is, which web apps read as a space.
             guard var c = url.flatMap({ URLComponents(url: $0, resolvingAgainstBaseURL: false) }) else { return }
             c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
-            guard let url = c.url else { return }
-            if let bundleID, let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
-                NSWorkspace.shared.open([url], withApplicationAt: appURL, configuration: NSWorkspace.OpenConfiguration())
-            } else {
-                NSWorkspace.shared.open(url)
+            guard let url = c.url else { return failed("no URL") }
+            let done: (Error?) -> Void = { error in
+                guard let error else { return }
+                Task { @MainActor in failed(error.localizedDescription) }
             }
+            if let bundleID, let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
+                NSWorkspace.shared.open([url], withApplicationAt: appURL, configuration: NSWorkspace.OpenConfiguration()) { _, e in done(e) }
+            } else if let appURL = NSWorkspace.shared.urlForApplication(toOpen: url) {
+                NSWorkspace.shared.open([url], withApplicationAt: appURL, configuration: NSWorkspace.OpenConfiguration()) { _, e in done(e) }
+            } else {
+                failed("no app opens \(url.scheme ?? "") links")
+            }
+        }
+
+        // Never silent: the e-mail goes to the clipboard and the reason is said (and logged).
+        func failed(_ why: String) {
+            Engine.log("e-mail (\(app.rawValue)) didn't open: \(why)")
+            copyEmail(subject: subject, body: body)
+            show(tr("The mail app didn't open (%@). The e-mail is in your clipboard — or pick another app in Settings → Email.", why))
         }
 
         switch app {

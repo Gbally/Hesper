@@ -21,6 +21,12 @@ enum EmailApp: String, Codable, CaseIterable {
     }
 
     var isWeb: Bool { self == .gmail || self == .outlookWeb }
+
+    /// The app macOS opens e-mail links with ("Mail", "Microsoft Outlook"), if any.
+    static var systemDefaultName: String? {
+        guard let url = NSWorkspace.shared.urlForApplication(toOpen: URL(string: "mailto:someone@example.com")!) else { return nil }
+        return FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
+    }
 }
 
 enum SummaryStyle: String, Codable, CaseIterable {

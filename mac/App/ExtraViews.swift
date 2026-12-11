@@ -353,3 +353,47 @@ struct LinksSection: View {
         }
     }
 }
+
+
+// MARK: - The follow-up e-mail
+
+/// The e-mail written from the notes, shown before it goes anywhere: if the mail app doesn't open,
+/// it's still here to copy.
+struct FollowUpWindow: View {
+    @EnvironmentObject var model: AppModel
+    let id: Meeting.ID
+    @State var subject: String
+    @State var text: String
+    let close: () -> Void
+    @State private var copied = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            TextField("Subject", text: $subject).textFieldStyle(.roundedBorder).font(.callout.weight(.medium))
+            TextEditor(text: $text)
+                .font(.callout)
+                .scrollContentBackground(.hidden)
+                .padding(4)
+                .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.05)))
+            HStack {
+                Button {
+                    model.copyEmail(subject: subject, body: text)
+                    copied = true
+                } label: { Label(copied ? tr("Copied") : tr("Copy"), systemImage: copied ? "checkmark" : "doc.on.doc") }
+                Spacer()
+                Button {
+                    model.emailNotes(id, subject: subject, body: text)  // the window stays: nothing lost if no draft shows
+                } label: { Label(tr("Open in %@", mailAppName), systemImage: "envelope") }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(14)
+        .frame(minWidth: 420, minHeight: 320)
+        .environment(\.locale, AppLanguage.locale)
+    }
+
+    private var mailAppName: String {
+        let app = model.settings.emailApp
+        return app == .systemDefault ? (EmailApp.systemDefaultName ?? tr(app.label)) : tr(app.label)
+    }
+}
