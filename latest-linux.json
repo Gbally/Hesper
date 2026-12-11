@@ -1,7 +1,7 @@
 {
-    "version": "0.7.4",
-    "build": 3,
-    "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.4/Hesper-0.7.4-x86_64.AppImage",
-    "sha256": "2c1afa2505237087b57879c62668d15473cb951c52b2ddd67bb0bdb4db19765f",
-    "notes": "- To-dos: the doubtful ones are set apart under \u201cPossible to-dos\u201d; one click adds a right one\n- Fewer to-dos that aren't tasks; the check learns from what you add or drop\n- Cleaner transcripts: no echo of the meeting from your speakers, accented English no longer turned into French\n- AI models can be changed right after the first setup"
+    "version": "0.7.5",
+    "build": 4,
+    "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.5/Hesper-0.7.5-x86_64.AppImage",
+    "sha256": "94fdda6e46aadc362cd575d58b8f9fa7bcea2579572dcbc26055a29e5e5bc0e7",
+    "notes": "- Notepad: take notes without recording (a client visit, a call on another phone\u2026), then one click puts them in order: topics, decisions, open questions and to-dos. What you typed is kept as typed.\n- Old audio is deleted by the meeting's date, as set in Settings\n- Small fixes to the notes engine"
 }
