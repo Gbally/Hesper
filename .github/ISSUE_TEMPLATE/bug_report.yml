@@ -15,7 +15,7 @@ body:
     attributes:
       label: Hesper version
       description: Settings → About.
-      placeholder: "0.7.4"
+      placeholder: "0.7.5"
     validations:
       required: true
   - type: dropdown

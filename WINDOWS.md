@@ -271,6 +271,41 @@ does**:
 Worth porting back to Windows one day: after an update the new Hesper.exe may start while the old one
 still holds the single-instance mutex and quit at once (Linux waits for it: `--after-update`).
 
+### Next: 0.7.5 on all three platforms (asked 2026-12-11)
+
+Version 0.7.5 (pyproject, both csproj, uv.lock). New: the **notepad**, notes typed without recording (a
+client visit, a call on another phone…), put in order by the engine (`hesper organize FOLDER`: topics,
+decisions, open questions, to-dos; what was typed is kept as typed).
+
+What changed for Windows (and Linux, same shared code) — **written on the Mac, not compiled there**:
+- **Notepad** (AppModel.cs, Meetings.cs, app.js, app.css): a "Notes" button next to Record and "Take notes
+  without recording…" in the ⋯ menu → command `newNotepad` makes a folder in the notes folder (meeting.json
+  `notepad: true`, the calendar's meeting if one is on) and opens its meeting window on the "Notepad" view.
+  The text is saved as it is typed (`saveNotepad` → meeting.json `my_notes` + `title`). "Organise my notes"
+  (Ctrl+Enter) → job `organize` → the "Notes" view. A notepad left empty isn't listed; its folder goes at
+  the next start (`Meetings.DropEmptyNotepads`). Organised notes show "What you typed" at the bottom; ⋯ →
+  "Open in the notepad" / "Organise again".
+- Linux CI captures a notepad page (invented notes, `HESPER_DEMO=1`).
+- Already on main since 0.7.4: Windows update swap puts the old exe back if the new one can't move in;
+  audio retention by the meeting's date; engine fixes (UTF-8 config, llama-server log capped, retry on a
+  taken port).
+
+Test on the PC, then release:
+1. Build, 0 errors (the C# was only checked by CI).
+2. Notes button → type a few lines (abbreviations, a `[ ] to-do`) → close the window → it is in the list
+   (pencil icon) → open it, go on typing → Organise my notes → progress, then the notes with "What you
+   typed". Change a word in the notepad, back to Notes: notes.md follows. Open the notepad and close it
+   without typing: not listed, gone after a restart.
+3. A recorded meeting still works end to end.
+4. Release: `.\scripts\release_windows.ps1 "What's new"`, then `-Publish` (adds the exe to v0.7.5). What's new:
+   ```
+   - Notepad: take notes without recording (a client visit, a call on another phone…), then one click puts them in order: topics, decisions, open questions and to-dos. What you typed is kept as typed.
+   - Safer updates: if the new version can't be put in place, the previous one stays
+   - Old audio is deleted by the meeting's date, as set in Settings
+   - Small fixes to the notes engine
+   ```
+5. Store: `scripts\store_windows.ps1` → MSIX **0.7.5.0**, then a Partner Center update (new package only).
+
 ### Next: 0.7.4 on all three platforms (asked 2026-12-05)
 
 Version 0.7.4 (pyproject, both csproj, uv.lock). The history of `main` was rewritten on 2026-12-04 (invented
