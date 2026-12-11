@@ -51,10 +51,11 @@ struct MeetingNotes: Codable {
     var guessedNames: [String]?   // speaker names taken from the calendar invitations, not yet confirmed
     var highlights: [Highlight]?  // the moments marked during the recording, with what was said before
     var myNotes: String?          // typed in the app during the recording
+    var kind: String?             // "notepad": organised from typed notes, nothing recorded
 
     enum CodingKeys: String, CodingKey {
         case title, date, duration, participants, summary, decisions, actions, possible, questions, tracks, template,
-             sections, version, highlights, guessedNames = "guessed_names", myNotes = "my_notes"
+             sections, version, highlights, kind, guessedNames = "guessed_names", myNotes = "my_notes"
     }
 
     struct Highlight: Codable, Hashable {
@@ -77,9 +78,10 @@ struct MeetingInfo: Codable {
     var template: String?
     var label: String?  // a copy's name ("Qwen3.5 9B"), added to its title
     var marks: [Double]?    // moments marked as important while recording (seconds of audio)
-    var myNotes: String?    // notes typed in the app while recording
+    var myNotes: String?    // notes typed in the app while recording (or in the notepad)
+    var notepad: Bool?      // notes typed in the notepad, nothing recorded
 
-    enum CodingKeys: String, CodingKey { case title, started, duration, calendar, template, label, marks, myNotes = "my_notes" }
+    enum CodingKeys: String, CodingKey { case title, started, duration, calendar, template, label, marks, notepad, myNotes = "my_notes" }
 }
 
 extension JSONDecoder {
@@ -148,8 +150,18 @@ struct Meeting: Identifiable, Equatable {
     var title: String {
         if let t = notes?.title, !t.isEmpty { return t }
         if let t = info?.title, !t.isEmpty { return t }
-        return tr("Meeting")
+        if isNotepad, let first = typedNotes.split(separator: "\n").first {  // not organised yet: its first line
+            let line = first.trimmingCharacters(in: .whitespaces)
+            return line.count > 60 ? String(line.prefix(60)) + "…" : line
+        }
+        return tr(isNotepad ? "Notes" : "Meeting")
     }
+
+    /// Notes typed in the notepad: nothing was recorded, they're organised from what was typed.
+    var isNotepad: Bool { info?.notepad == true || notes?.kind == "notepad" }
+
+    /// What was typed (in the notepad, or while recording), as typed.
+    var typedNotes: String { info?.myNotes ?? notes?.myNotes ?? "" }
 
     var date: Date {
         for s in [info?.started, notes?.date].compactMap({ $0 }) {
@@ -158,7 +170,7 @@ struct Meeting: Identifiable, Equatable {
         return (try? folder.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? .distantPast
     }
 
-    var duration: Double? { notes?.duration ?? info?.duration }
+    var duration: Double? { isNotepad ? nil : notes?.duration ?? info?.duration }
 
     /// Recorded but never transcribed (e.g. the app quit while processing).
     var needsProcessing: Bool { hasAudio && !hasTranscript && error == nil }
@@ -183,7 +195,7 @@ struct Meeting: Identifiable, Equatable {
                         hasTranscript: hasTranscript, done: done)
         var text = [m.title] + (notes?.participants ?? []) + (notes?.summary ?? []) + (notes?.decisions ?? [])
         text += (notes?.actions ?? []).map { "\($0.owner) \($0.task)" } + (notes?.questions ?? [])
-        text += (notes?.sections ?? []).flatMap(\.items)
+        text += (notes?.sections ?? []).flatMap(\.items) + [info?.myNotes ?? notes?.myNotes ?? ""]
         if let t = try? String(contentsOf: folder.appendingPathComponent("transcript.md")) { text.append(t) }
         m.searchText = text.joined(separator: "\n").lowercased()
         m.later = LaterNotes.read(folder)

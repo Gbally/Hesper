@@ -12,10 +12,11 @@ enum Job: Equatable {
     case resummarize(Meeting.ID)
     case ask(String)
     case followUp(Meeting.ID)  // a follow-up e-mail written from the notes
+    case organize(Meeting.ID)  // notes typed in the notepad, put in order
 
     var meetingID: Meeting.ID? {
         switch self {
-        case .process(let id), .rename(let id, _), .resummarize(let id), .followUp(let id): return id
+        case .process(let id), .rename(let id, _), .resummarize(let id), .followUp(let id), .organize(let id): return id
         case .processFile, .ask: return nil
         }
     }
@@ -24,7 +25,7 @@ enum Job: Equatable {
     var isNewMeeting: Bool {
         switch self {
         case .process, .processFile: return true
-        case .rename, .resummarize, .ask, .followUp: return false
+        case .rename, .resummarize, .ask, .followUp, .organize: return false
         }
     }
 }
@@ -615,7 +616,7 @@ final class AppModel: ObservableObject {
     func isBusy(_ id: Meeting.ID) -> Bool {
         func matches(_ job: Job?) -> Bool {
             switch job {
-            case .process(let j), .rename(let j, _), .resummarize(let j): return j == id
+            case .process(let j), .rename(let j, _), .resummarize(let j), .organize(let j): return j == id
             default: return false
             }
         }
@@ -634,6 +635,7 @@ final class AppModel: ObservableObject {
         jobTranscribing = false
         var config = settings
         if let id = job.meetingID, let repo = notesModelFor.removeValue(forKey: id) { config.llmModel = repo }
+        let firstNotes = job.meetingID.flatMap { meeting($0) }.map { $0.notes == nil } ?? false
         Engine.writeConfig(config)
 
         // Writing notes must not stop because the Mac idles into sleep (e.g. a lunch break).
@@ -682,6 +684,9 @@ final class AppModel: ObservableObject {
                 if !result.ok { askError = failure ?? (result.errorTail.isEmpty ? tr("Something went wrong.") : result.errorTail) }
             } else if case .followUp(let id) = job {
                 if result.ok { Windows.showFollowUp(id, model: self) } else { show(failure ?? tr("Couldn't write the e-mail.")) }
+            } else if case .organize = job {
+                if result.ok, firstNotes { autoExport(finalFolder) }  // later: it would overwrite edits made in the notes app
+                notify(job: job, ok: result.ok, folder: finalFolder, memory: failure)
             } else {
                 // New meetings only: a regenerated one would overwrite what was edited in the notes app.
                 if result.ok, job.isNewMeeting { autoExport(finalFolder ?? lastDoneFolder) }
@@ -724,6 +729,8 @@ final class AppModel: ObservableObject {
             return (["ask", "--json", question], nil)
         case .followUp(let id):
             return (["followup", folder(id).path], nil)  // no folder: a failure doesn't mark the meeting as failed
+        case .organize(let id):
+            return (["organize", folder(id).path], folder(id))
         }
     }
 
@@ -1603,6 +1610,65 @@ final class AppModel: ObservableObject {
         notesModelFor[copy.lastPathComponent] = repo
         reload()
         enqueue(.resummarize(copy.lastPathComponent))
+    }
+
+    // MARK: - Notepad (notes typed without recording)
+
+    /// A new notepad's folder, in the notes folder, at its first typed line. With the calendar on,
+    /// the meeting happening now gives its name and attendees (as for a recording).
+    func createNotepad(title: String, event: CalendarEvent?) -> Meeting.ID? {
+        let stamp = DateFormatter()
+        stamp.dateFormat = "yyyy-MM-dd_HHmmss"
+        let base = stamp.string(from: Date())
+        var folder = settings.notesFolder.appendingPathComponent(base)
+        var n = 2
+        while FileManager.default.fileExists(atPath: folder.path) {
+            folder = settings.notesFolder.appendingPathComponent("\(base)-\(n)")
+            n += 1
+        }
+        do { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) } catch {
+            show(tr("Couldn't save your notes: %@", error.localizedDescription))
+            return nil
+        }
+        var info = MeetingInfo(title: title, started: ISO8601DateFormatter.local.string(from: Date()), calendar: event,
+                               template: settings.defaultTemplate)
+        info.notepad = true
+        writeInfo(folder, info)
+        reload()
+        return folder.lastPathComponent
+    }
+
+    /// The notepad's title and text, as typed, in meeting.json (and in the notes, once organised).
+    func saveNotepad(_ id: Meeting.ID, title: String, text: String, final: Bool = false) {
+        guard let folder = meeting(id)?.folder ?? notepadFolder(id), var info = readInfo(folder) else { return }
+        let typed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = title.trimmingCharacters(in: .whitespaces)
+        guard info.myNotes ?? "" != typed || info.title != name else { return }
+        info.myNotes = typed.isEmpty ? nil : typed
+        info.title = name
+        writeInfo(folder, info)
+        if final, meeting(id)?.notes != nil {  // already organised: keep the notes' copy in step
+            editNotes(id) { json in
+                json["my_notes"] = typed.isEmpty ? nil : typed
+                if !name.isEmpty { json["title"] = name }
+            }
+        } else if final {
+            reload()
+        }
+    }
+
+    /// A notepad closed with nothing typed leaves nothing behind.
+    func dropEmptyNotepad(_ id: Meeting.ID) {
+        guard let folder = meeting(id)?.folder ?? notepadFolder(id),
+              let info = readInfo(folder), info.notepad == true, (info.myNotes ?? "").isEmpty,
+              !FileManager.default.fileExists(atPath: folder.appendingPathComponent("notes.json").path) else { return }
+        try? FileManager.default.removeItem(at: folder)
+        reload()
+    }
+
+    private func notepadFolder(_ id: Meeting.ID) -> URL? {
+        let f = settings.notesFolder.appendingPathComponent(id)
+        return FileManager.default.fileExists(atPath: f.appendingPathComponent("meeting.json").path) ? f : nil
     }
 
     func delete(_ id: Meeting.ID) {

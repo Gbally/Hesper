@@ -31,7 +31,8 @@ sealed class AppModel
     public event Action<bool>? KeepOnTopChanged;
 
     /// Kind: process, import, summarize, later (notes when the PC is free), copy (notes with another
-    /// model, in a copy), rename, render, ask, model, check. Model: the notes model for this job only.
+    /// model, in a copy), rename, render, organize (notes typed without recording, put in order), ask,
+    /// model, check. Model: the notes model for this job only.
     record Job(string Kind, string Folder, string[] Args, bool NewMeeting = false, string? Model = null);
     readonly Queue<Job> queue = new();
     Job? current;
@@ -87,7 +88,7 @@ sealed class AppModel
         PinModels();
         Player.Changed += Emit;
         var first = new UiTimer { Interval = 5000 };
-        first.Tick += (_, _) => { first.Dispose(); ResumeUnprocessed(); EveryMinute(); _ = RefreshCalendarLink(force: true); };
+        first.Tick += (_, _) => { first.Dispose(); Meetings.DropEmptyNotepads(Settings.NotesFolder); ResumeUnprocessed(); EveryMinute(); _ = RefreshCalendarLink(force: true); };
         first.Start();
     }
 
@@ -294,6 +295,12 @@ sealed class AppModel
             case "mark": MarkMoment(); return null;
             case "liveNotes": SetLiveNotes(S("text")); return null;
             case "followup": if (Folder() is { } fu) Enqueue(new("followup", fu, ["followup", fu])); return null;
+            case "newNotepad": return NewNotepad();
+            case "saveNotepad": SaveNotepad(Folder(), S("title").Trim(), S("text"), B("final")); return null;
+            case "organize":
+                if (Folder() is { } og)
+                    Enqueue(new("organize", og, ["organize", og], NewMeeting: !File.Exists(Path.Combine(og, "notes.json"))));
+                return null;
             case "playMoment":
                 if (Folder() is { } pm) Player.Toggle(S("key"), pm, a["from"]?.GetValue<double>() ?? 0, a["length"]?.GetValue<double>() ?? 25);
                 return null;
@@ -863,7 +870,8 @@ sealed class AppModel
             if (item is not { Polish: true }) AutoExport(folder);  // the first notes of a meeting waiting for them
         }
         if (job.Kind == "process" && job.NewMeeting && r.Ok) NewMeetingDone(folder);
-        var announce = job.Kind is "later" or "copy" || (job.Kind == "process" && job.NewMeeting && Settings.NotesTiming != "later");
+        if (job.Kind == "organize" && job.NewMeeting && r.Ok) AutoExport(folder);  // a notepad's first notes
+        var announce = job.Kind is "later" or "copy" or "organize" || (job.Kind == "process" && job.NewMeeting && Settings.NotesTiming != "later");
         if (announce || memoryFailure != null) Announce(folder, r.Ok, memoryFailure);
     }
 
@@ -893,6 +901,44 @@ sealed class AppModel
     string MemoryMessage(MemoryWarning w) => w.Speech
         ? T("Not enough memory to transcribe on this Mac. Close other apps, or choose a smaller speech model in Settings → AI models, then try again.")
         : T("Not enough memory for %@ on this Mac. Choose a smaller notes model in Settings → AI models, then try again.", ModelName(w.Model));
+
+    // MARK: the notepad (notes typed without recording, as mac/App/Notepad.swift)
+
+    /// A new notepad: its folder in the notes folder (meeting.json "notepad", the calendar's meeting
+    /// if one is on), then its window. Left empty, it isn't listed and goes at the next start.
+    string NewNotepad()
+    {
+        var ev = Settings.UseCalendar ? calendar.Current() : null;
+        var folder = Paths.NewSession(Settings.NotesFolder, DateTime.Now, ev?.Title ?? "");
+        var info = new JsonObject
+        {
+            ["notepad"] = true, ["title"] = ev?.Title ?? "", ["started"] = DateTime.Now.ToString("s"), ["template"] = Settings.Template,
+        };
+        if (ev != null) info["calendar"] = ev.ToJson();
+        File.WriteAllText(Path.Combine(folder, "meeting.json"), info.ToJsonString());
+        MeetingsChanged();
+        var id = Path.GetFileName(folder);
+        OpenMeetingWindow?.Invoke(id);
+        return id;
+    }
+
+    /// What is typed in a notepad (saved as it is typed: meeting.json "my_notes" and "title"). Final
+    /// (leaving the notepad for its notes): organised notes get the same text and name, notes.md again.
+    void SaveNotepad(string? folder, string title, string text, bool final)
+    {
+        if (folder == null) return;
+        var listed = (Meetings.TitleOf(folder), Meetings.HasTyped(folder));
+        Meetings.SetInfo(folder, "my_notes", text);
+        Meetings.SetInfo(folder, "title", title);
+        if (final && File.Exists(Path.Combine(folder, "notes.json")) && !IsBusy(folder))
+        {
+            var edited = new JsonObject { ["my_notes"] = text.Trim() };
+            if (title.Length > 0) edited["title"] = title;
+            Meetings.SaveNotes(folder, edited);
+            Enqueue(new("render", folder, ["render", folder]));
+        }
+        if (listed != (Meetings.TitleOf(folder), Meetings.HasTyped(folder))) Emit();  // the list shows it differently
+    }
 
     /// A processed recording leaves Hesper's folder for the notes folder (maybe synced). Returns
     /// where the meeting is now.

@@ -121,6 +121,10 @@ html.linux .check input:disabled, html.linux .todo input:disabled { opacity: .45
               display: flex; align-items: center; justify-content: center; flex: none; transition: transform .1s; }
 .record-btn:hover:not(:disabled) { transform: scale(1.04); }
 .record-btn svg { width: 28px; height: 28px; }
+.notepad-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: none; width: 46px; padding: 5px 0;
+               border-radius: 8px; color: var(--secondary); font-size: 11px; }
+.notepad-btn:hover { color: var(--accent); background: var(--hover); }
+.notepad-btn svg { width: 20px; height: 20px; }
 .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--recording); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .45; } }
 .meter { display: flex; align-items: center; gap: 8px; }
@@ -249,3 +253,7 @@ textarea.live-notes { resize: none; font-size: 12.5px; }
 .icon-btn.on { color: var(--accent); background: var(--hover); }
 .links { line-height: 1.6; }
 .links.off { opacity: .45; }
+/* the notepad (notes typed without recording) */
+.pad { display: flex; flex-direction: column; gap: 10px; }
+.pad-title { font-size: 15px; font-weight: 600; }
+textarea.pad-text { resize: none; min-height: max(320px, calc(100vh - 250px)); font-size: 14px; line-height: 1.55; }

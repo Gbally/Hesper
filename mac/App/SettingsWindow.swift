@@ -93,6 +93,34 @@ enum Windows {
         present(w)
     }
 
+    /// The notepad: a new one (`id` nil), or the notes typed for that meeting. One window per
+    /// meeting; a new notepad is brought forward if one is already open.
+    static func showNotepad(_ model: AppModel, id: Meeting.ID? = nil) {
+        let key = "notepad-" + (id ?? "new")
+        if let id, notepads["notepad-new"]?.id == id, let open = others["notepad-new"] {
+            present(open)  // the new notepad already holds that meeting
+            return
+        }
+        if others[key] == nil {
+            let draft = NotepadDraft(model: model, id: id)
+            let close: () -> Void = { Windows.others[key]?.close() }
+            let w = make(title: tr("Notepad"), size: NSSize(width: 560, height: 620),
+                         view: NotepadWindow(draft: draft, close: close).environmentObject(model), autosave: "Notepad")
+            NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { _ in
+                Task { @MainActor in
+                    Windows.notepads[key]?.finish()
+                    Windows.notepads[key] = nil
+                    Windows.others[key] = nil
+                }
+            }
+            notepads[key] = draft
+            others[key] = w
+        }
+        present(others[key]!)
+    }
+
+    private static var notepads: [String: NotepadDraft] = [:]
+
     /// First launch: the guided setup. Closing it (any way) counts as done.
     static func showWelcome(_ model: AppModel, step: Int = 0) {
         if others["welcome"] == nil {
@@ -176,6 +204,7 @@ enum Windows {
     static func languageChanged(_ model: AppModel) {
         settings?.title = tr("Hesper Settings")
         others["welcome"]?.title = tr("Welcome to Hesper")
+        for (k, w) in others where k.hasPrefix("notepad-") { w.title = tr("Notepad") }
         for (id, w) in meetings { w.title = model.meeting(id)?.title ?? tr("Meeting") }
     }
 

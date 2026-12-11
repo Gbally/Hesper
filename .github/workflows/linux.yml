@@ -102,6 +102,20 @@ jobs:
           xvfb-run -a dbus-run-session -- build-cache/linux-x86_64/Hesper.AppDir/AppRun --capture "$RUNNER_TEMP/screens"
           xvfb-run -a dbus-run-session -- build-cache/linux-x86_64/Hesper.AppDir/AppRun --capture "$RUNNER_TEMP/screens" fr
 
+      - name: The notepad and the home page set up, with invented notes
+        env:
+          HESPER_HOME: ${{ runner.temp }}/demo
+          HESPER_DEMO: "1"
+          XDG_CONFIG_HOME: ${{ runner.temp }}/demo-config
+          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+        run: |
+          docs="$RUNNER_TEMP/demo-docs"
+          mkdir -p "$XDG_CONFIG_HOME" "$docs/MeetingNotes/2026-12-11_1000"
+          echo "XDG_DOCUMENTS_DIR=\"$docs\"" > "$XDG_CONFIG_HOME/user-dirs.dirs"
+          printf '%s' '{"notepad": true, "title": "", "started": "2026-12-11T10:00:00", "my_notes": "Visit Verdane - J. Marlow\n- new site opens in March\n[ ] send the price list"}' \
+            > "$docs/MeetingNotes/2026-12-11_1000/meeting.json"
+          xvfb-run -a dbus-run-session -- build-cache/linux-x86_64/Hesper.AppDir/AppRun --capture "$RUNNER_TEMP/screens/demo"
+
       - name: Recording, from a silent sound server
         env:
           HESPER_HOME: ${{ runner.temp }}/home

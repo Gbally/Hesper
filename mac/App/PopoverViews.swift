@@ -276,6 +276,8 @@ struct HomeView: View {
             Button { Windows.showSettings(model) } label: { Image(systemName: "gearshape") }
                 .buttonStyle(.borderless).tint(.secondary).help("Settings")
             Menu {
+                Button("Take notes without recording…") { Windows.showNotepad(model) }
+                Divider()
                 Button("Transcribe an audio file…") { model.chooseAudioFile() }.disabled(model.phase != .ready)
                 Button("Import a transcript…") { model.chooseTranscriptFile() }.disabled(model.phase != .ready)
                 Button("Open notes folder") { NSWorkspace.shared.open(model.settings.notesFolder) }
@@ -382,6 +384,17 @@ struct HomeView: View {
                     }
                 }
                 Spacer(minLength: 0)
+                Button { Windows.showNotepad(model) } label: {
+                    VStack(spacing: 2) {
+                        Image(systemName: "square.and.pencil").font(.title3)
+                        Text("Notes").font(.caption2)
+                    }
+                    .frame(width: 46, height: 42)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .tint(.secondary)
+                .help("Take notes without recording (a client visit, a call on another phone…): Hesper puts them in order afterwards")
             }
             if let err = model.startError {
                 Label(err, systemImage: "exclamationmark.triangle").font(.caption).foregroundColor(.red)
@@ -604,6 +617,7 @@ struct HomeView: View {
         case .process(let id): return tr("Processing “%@”", model.meeting(id)?.title ?? tr("meeting"))
         case .processFile(let url): return tr("Processing %@", url.lastPathComponent)
         case .rename(let id, _), .resummarize(let id): return tr("Updating “%@”", model.meeting(id)?.title ?? tr("meeting"))
+        case .organize(let id): return tr("Organising “%@”", model.meeting(id)?.title ?? tr("notes"))
         case .ask(let q): return tr("Answering “%@”", q)
         case .followUp(let id): return tr("E-mail for “%@”", model.meeting(id)?.title ?? tr("meeting"))
         }
@@ -648,7 +662,9 @@ struct MeetingRow: View {
         } else if meeting.error != nil {
             Image(systemName: "exclamationmark.triangle.fill").foregroundColor(.orange)
         } else if meeting.notes != nil {
-            Image(systemName: "doc.text.fill").foregroundColor(Brand.accent)
+            Image(systemName: meeting.isNotepad ? "square.and.pencil" : "doc.text.fill").foregroundColor(Brand.accent)
+        } else if meeting.isNotepad {
+            Image(systemName: "square.and.pencil").foregroundColor(.secondary)
         } else {
             Image(systemName: "waveform").foregroundColor(.secondary)
         }

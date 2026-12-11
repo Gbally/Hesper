@@ -38,7 +38,7 @@ struct MeetingView: View {
                         }
                         Divider()
                         Group {
-                            Button("Name the speakers…") { route = .speakers(id) }.disabled(m.notes == nil)
+                            Button("Name the speakers…") { route = .speakers(id) }.disabled(m.notes == nil || !m.hasTranscript)
                             Button("Email the notes…") { model.emailNotes(id) }.disabled(m.notes == nil)
                             Button("Write a follow-up e-mail…") { model.writeFollowUp(id) }.disabled(m.notes == nil || model.isBusy(id))
                             Button("Add my to-dos to Reminders") { model.addToReminders(id, mineOnly: true) }.disabled(m.notes == nil)
@@ -55,7 +55,13 @@ struct MeetingView: View {
                         }
                         Divider()
                         Group {
-                            Button("Regenerate notes") { model.enqueue(.resummarize(id)) }.disabled(!m.hasTranscript)
+                            if m.isNotepad {
+                                Button("Open in the notepad") { Windows.showNotepad(model, id: id) }.disabled(model.isBusy(id))
+                                Button(m.notes == nil ? tr("Organise my notes") : tr("Organise again")) { model.enqueue(.organize(id)) }
+                                    .disabled(m.typedNotes.isEmpty || model.isBusy(id))
+                            } else {
+                                Button("Regenerate notes") { model.enqueue(.resummarize(id)) }.disabled(!m.hasTranscript)
+                            }
                             Menu("Regenerate as…") {
                                 ForEach(meetingTemplates, id: \.id) { t in
                                     Button(tr(t.name) + (t.id == (m.notes?.template ?? "general") ? " ✓" : "")) {
@@ -93,7 +99,9 @@ struct MeetingView: View {
                 if m.notes != nil {
                     Divider()
                     HStack {
-                        Button { openFile(m.url("transcript.md")) } label: { Label("Transcript", systemImage: "text.alignleft") }
+                        if m.hasTranscript {
+                            Button { openFile(m.url("transcript.md")) } label: { Label("Transcript", systemImage: "text.alignleft") }
+                        }
                         Button { openFile(m.url("notes.md")) } label: { Label("Notes", systemImage: "doc.text") }
                         Spacer()
                         Menu {
@@ -142,6 +150,18 @@ struct MeetingView: View {
                           : tr("The notes will be written when you're not using the Mac."), systemImage: "moon.zzz").font(.callout)
                     Button("Write now") { model.writeLaterNotes(now: true) }.disabled(model.currentJob != nil || model.isRecording)
                 }
+            } else if m.notes == nil && m.isNotepad {
+                Card {
+                    Label("Typed in the notepad, not organised yet", systemImage: "square.and.pencil").font(.callout)
+                    HStack {
+                        Button { model.enqueue(.organize(id)) } label: { Label("Organise my notes", systemImage: "sparkles") }
+                            .buttonStyle(.borderedProminent)
+                            .disabled(m.typedNotes.isEmpty || model.phase != .ready)
+                        Button("Go on typing") { Windows.showNotepad(model, id: id) }
+                    }
+                    .controlSize(.small)
+                }
+                if !m.typedNotes.isEmpty { MyNotesSection(text: m.typedNotes, typedOnly: true) }
             } else if m.notes == nil && m.hasAudio && !m.hasTranscript {
                 Card {
                     Text("This recording hasn't been processed yet.").font(.callout)
@@ -225,7 +245,7 @@ struct MeetingView: View {
                 bullets("Decisions", n.decisions)
                 bullets("Open questions", n.questions)
                 HighlightsSection(meeting: m, highlights: n.highlights ?? [])
-                if let typed = n.myNotes, !typed.isEmpty { MyNotesSection(text: typed) }
+                if let typed = n.myNotes, !typed.isEmpty { MyNotesSection(text: typed, typedOnly: m.isNotepad) }
                 TalkTimeSection(meeting: m)
             }
         }

@@ -62,7 +62,7 @@ function fmtDuration(sec) {
 const fmtDate = iso => new Date(iso).toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const fmtTime = sec => { sec = Math.floor(sec); return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; };
 const isToday = iso => new Date(iso).toDateString() === new Date().toDateString();
-const meetingTitle = m => m.title || tr("Meeting");
+const meetingTitle = m => m.title || tr(m.notepad ? "Notes" : "Meeting");
 
 // Icons: the brand glyph (star over a horizon line, 18-unit box) and a few line icons
 const STAR = "M9 2Q9 7 14 7Q9 7 9 12Q9 7 4 7Q9 7 9 2Z";
@@ -194,6 +194,8 @@ function renderHome() {
   $("#detach") && ($("#detach").onclick = () => call("detach"));
   $("#pin") && ($("#pin").onclick = async () => { await call("keepOnTop", { on: !onTop }); await refresh(); renderHome(); });
   $("#more").onclick = e => { e.stopPropagation(); openMenu($("#more"), [
+    { label: tr("Take notes without recording…"), action: () => call("newNotepad") },
+    "-",
     { label: tr("Transcribe an audio file…"), action: () => call("importFile", { transcript: false, title: tr("Choose a meeting recording to transcribe") }), disabled: !state.ready },
     { label: tr("Import a transcript…"), action: () => call("importFile", { transcript: true, title: tr("Import a transcript…") }), disabled: !state.ready },
     { label: tr("Open notes folder"), action: () => call("openFolder") },
@@ -356,6 +358,7 @@ function hero() {
         ${brief ? `<button class="plain" data-brief="${esc(ev.id ?? ev.title)}">${esc(open === 0 ? tr("Notes from last time ›") : open === 1 ? tr("1 open to-do from last time ›") : tr("%@ open to-dos from last time ›", open))}</button>`
           : state.settings.AutoRecord ? `<div class="caption">${L("Records calls automatically")}</div>` : ""}
       </div>
+      <button class="notepad-btn" data-act="notepad" title="${L("Take notes without recording (a client visit, a call on another phone…): Hesper puts them in order afterwards")}">${icon("pencil")}<span>${L("Notes")}</span></button>
     </div>`;
 }
 
@@ -407,7 +410,8 @@ function jobCard(job) {
   const m = state.meetings.find(x => x.id === job.id);
   const name = m ? meetingTitle(m) : tr("meeting");
   const title = job.kind === "import" ? tr("Processing %@", job.file) : job.kind === "process" ? tr("Processing “%@”", name)
-    : job.kind === "followup" ? tr("E-mail for “%@”", name) : tr("Updating “%@”", name);
+    : job.kind === "followup" ? tr("E-mail for “%@”", name) : job.kind === "organize" ? tr("Organising “%@”", m ? meetingTitle(m) : tr("notes"))
+    : tr("Updating “%@”", name);
   const left = job.remaining == null ? "" : job.remaining < 60 ? tr("less than a minute left") : tr("about %@ min left", Math.round(job.remaining / 60));
   return `<div class="card"><div class="row"><div class="grow ellipsis" style="font-weight:500">${esc(title)}</div>
     ${job.waiting ? `<span class="caption2">${esc(tr("+%@ waiting", job.waiting))}</span>` : ""}</div>
@@ -431,6 +435,7 @@ function meetingRow(m) {
   const busy = state.busy.includes(m.id) || state.recording?.id === m.id;
   const status = busy ? `<div class="spinner"></div>`
     : m.error ? `<span style="color:var(--warn)">${icon("warn")}</span>`
+    : m.notepad ? `<span class="${m.hasNotes ? "" : "secondary"}" style="${m.hasNotes ? "color:var(--accent)" : ""}">${icon("pencil")}</span>`
     : m.hasNotes ? `<span style="color:var(--accent)">${icon("doc")}</span>`
     : `<span class="secondary">${icon("wave")}</span>`;
   const open = openTodos(m).length;
@@ -542,6 +547,7 @@ async function onContentClick(e) {
   const brief = e.target.closest("[data-brief]")?.dataset.brief;
   if (brief) { homeView = "brief/" + brief; renderHome(); return; }
   if (act === "record") { call("record", { template: template ?? "" }); template = null; }
+  else if (act === "notepad") call("newNotepad");
   else if (act === "stop") stopFromPage(false);
   else if (act === "discard") { if (await ask(tr("Discard this recording?"), "", tr("Discard"), true)) stopFromPage(true); }
   else if (act === "clearAnswer") call("clearAnswer");
@@ -592,8 +598,12 @@ let meeting = null, view = "notes", speakers = null, editing = null, drawnAt = "
 let possibleOpen = false;  // the "Possible to-dos" fold
 
 async function loadMeeting(id) {
+  const first = meeting?.id !== id;
   meeting = await call("meeting", { id });
   document.title = meeting ? meetingTitle(meeting) : "Hesper";
+  // A notepad opens on its text until it is organised, then on its notes
+  if (first && meeting?.notepad) view = meeting.hasNotes || state?.busy?.includes(id) ? "notes" : "notepad";
+  if (view === "notepad" && pad.id === id && $("#pad-text")) { drawPadStatus(); return; }  // being typed in: left as it is
   if (!editing) renderMeeting();
 }
 
@@ -611,16 +621,21 @@ function renderMeeting() {
     <div class="meeting-head">
       <div class="row"><div class="title2 grow ellipsis selectable">${esc(meetingTitle(m))}</div>
         ${editing ? "" : `<div class="segmented">
-          <button class="${view === "notes" ? "on" : ""}" data-view="notes">${L("Notes")}</button>
-          <button class="${view === "transcript" ? "on" : ""}" data-view="transcript" ${m.transcript.length ? "" : "disabled"}>${L("Transcript")}</button>
+          ${m.notepad ? `<button class="${view === "notepad" ? "on" : ""}" data-view="notepad">${L("Notepad")}</button>` : ""}
+          <button class="${view === "notes" ? "on" : ""}" data-view="notes" ${m.notepad && !n && !busy && !m.error ? "disabled" : ""}>${L("Notes")}</button>
+          ${m.notepad && !m.transcript.length ? "" : `<button class="${view === "transcript" ? "on" : ""}" data-view="transcript" ${m.transcript.length ? "" : "disabled"}>${L("Transcript")}</button>`}
         </div>
-        <button class="btn small" id="edit" ${n && !busy ? "" : "disabled"}>${L("Edit")}</button>
+        ${view === "notepad" ? "" : `<button class="btn small" id="edit" ${n && !busy ? "" : "disabled"}>${L("Edit")}</button>`}
         <button class="icon-btn" id="more">${icon("more")}</button>`}</div>
       <div class="caption">${esc(sub)}</div>
     </div>
     <div class="scroll grow"><div class="meeting-body selectable" id="body"></div></div>
   </div>`;
-  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { stopClip(); view = b.dataset.view; speakers = null; renderMeeting(); });
+  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+    stopClip();
+    if (view === "notepad" && b.dataset.view !== "notepad") leavePad();
+    view = b.dataset.view; speakers = null; renderMeeting();
+  });
   $("#edit") && ($("#edit").onclick = () => {
     editing = JSON.parse(JSON.stringify(n));
     editing.actions = (editing.actions ?? []).map((a, i) => ({ ...a, was: i }));  // so the ticks follow their to-dos
@@ -631,12 +646,16 @@ function renderMeeting() {
     { label: tr("Open transcript"), action: () => call("openFile", { id: m.id, name: "transcript.md" }), disabled: !m.hasTranscript },
     { label: tr(linux() ? "Show in the file manager" : "Show in Explorer"), action: () => call("showInExplorer", { id: m.id }) },
     "-",
-    { label: tr("Name the speakers…"), action: () => { view = "speakers"; renderMeeting(); }, disabled: !n || busy },
+    { label: tr("Name the speakers…"), action: () => { view = "speakers"; renderMeeting(); }, disabled: !n || busy || !m.hasTranscript },
     { label: tr("Email the notes…"), action: () => call("email", { id: m.id, subject: tr("Notes: %@", meetingTitle(m)), labels: shareLabels() }), disabled: !n },
     { label: tr("Write a follow-up e-mail…"), action: () => call("followup", { id: m.id }), disabled: !n || busy || state.job?.kind === "followup" },
     { label: tr("Export folder (Markdown)"), action: () => call("export", { id: m.id, title: tr("Export") }), disabled: !n },
     { label: tr("Copy the notes"), action: () => call("copyNotes", { id: m.id, labels: shareLabels() }), disabled: !n },
     "-",
+    ...(m.notepad ? [
+      { label: tr("Open in the notepad"), action: () => { view = "notepad"; renderMeeting(); } },
+      { label: tr(n ? "Organise again" : "Organise my notes"), action: () => organizeNotepad(m.id), disabled: busy || !state.ready || !(m.typed ?? "").trim() },
+    ] : [
     { label: tr("Regenerate notes"), action: () => call("regenerate", { id: m.id }), disabled: !m.hasTranscript || busy },
     { label: tr("Regenerate as…"), disabled: !m.hasTranscript || busy, action: () => setTimeout(() => openMenu($("#more"),
         TEMPLATES.map(([v, l]) => ({ label: ((m.template ?? "general") === v ? "✓ " : "") + tr(l), action: () => call("regenerate", { id: m.id, template: v }) }))), 0) },
@@ -645,6 +664,7 @@ function renderMeeting() {
         openMenu($("#more"), list.map(x => ({ label: (x.current ? "✓ " : "") + x.name, action: () => call("regenerateInCopy", { id: m.id, repo: x.repo }) })));
       } },
     { label: tr("Transcribe again"), action: () => call("process", { id: m.id }), disabled: !m.hasAudio || busy },
+    ]),
     "-",
     { label: tr("Move to Trash…"), danger: true, disabled: busy, action: async () => {
       if (await ask(tr("Delete “%@”?", meetingTitle(m)), tr("The notes, transcript and audio go to the Trash."), tr("Move to Trash"), true)) {
@@ -656,12 +676,15 @@ function renderMeeting() {
   else if (view === "transcript") body.innerHTML = m.transcript.map(l =>
     `<div class="line"><span class="t caption mono">${fmtTime(l.start)}</span><span><span class="who">${esc(l.speaker)}</span>${esc(l.text)}</span></div>`).join("");
   else if (view === "speakers") drawSpeakers(body);
+  else if (view === "notepad") drawPad(body, m);
   else body.innerHTML = notesHtml(m, busy);
   if (scrolled) $(".scroll").scrollTop = scrolled;
-  if (editing) return;
+  if (editing || view === "notepad") return;
   body.onclick = async e => {
     const act = e.target.closest("[data-act]")?.dataset.act;
     if (act === "process") call("process", { id: m.id });
+    if (act === "organize") organizeNotepad(m.id);
+    if (act === "pad") { view = "notepad"; renderMeeting(); }
     if (act === "speakers") { view = "speakers"; renderMeeting(); }
     if (act === "namesRight") call("confirmNames", { id: m.id });
     if (act === "writeNow") call("writeLaterNow");
@@ -699,12 +722,16 @@ function notesHtml(m, busy) {
   if (busy) out.push(`<div class="card"><div class="row"><div class="spinner"></div><span>${esc(state.job?.id === m.id && state.job.step ? tr(state.job.step) : tr("Waiting for the meeting being processed…"))}</span></div>
     ${state.job?.id === m.id ? progressBar(state.job.progress) : ""}</div>`);
   else if (m.error) out.push(`<div class="card"><div class="row" style="color:var(--warn)">${icon("warn")}<b>${L("Processing failed")}</b></div>
-    <div class="caption">${esc(m.error)}</div>${m.hasAudio ? `<button class="btn" data-act="process">${L("Try again")}</button>` : ""}</div>`);
+    <div class="caption">${esc(m.error)}</div>${m.hasAudio ? `<button class="btn" data-act="process">${L("Try again")}</button>`
+      : m.notepad ? `<button class="btn" data-act="organize">${L("Try again")}</button>` : ""}</div>`);
   else if (m.later && !busy) out.push(`<div class="card"><div class="row"><span class="grow">${esc(n ? pc(tr("Better notes are written when you're not using the Mac.")) : pc(tr("The notes are written when you're not using the Mac.")))}</span>
     <button class="btn small" data-act="writeNow">${L("Write now")}</button></div></div>`);
+  else if (!n && m.notepad) out.push(`<div class="card"><div>${L("Typed in the notepad, not organised yet")}</div>
+    <div class="row"><button class="btn primary" data-act="organize" ${state.ready && (m.typed ?? "").trim() ? "" : "disabled"}>${L("Organise my notes")}</button>
+      <button class="btn" data-act="pad">${L("Go on typing")}</button></div></div>`);
   else if (!n) out.push(`<div class="card"><div>${L("This recording hasn't been processed yet.")}</div>
     ${m.hasAudio ? `<button class="btn primary" data-act="process">${L("Create notes now")}</button>` : ""}</div>`);
-  if (!n) return out.join("");
+  if (!n) return out.join("") + (m.notepad && (m.typed ?? "").trim() ? typedHtml(m.typed, true) : "");
   if (m.roomOnly) out.push(`<div class="card"><div class="row">${icon("speaker")}<b>${L("The meeting audio wasn't recorded")}</b></div>
     <div class="caption">${esc(tr("Only your microphone was captured, so other people's voices were picked up through your speakers — speaker names may be less reliable."))}</div></div>`);
   if (m.guessed?.length) out.push(`<div class="card"><div class="caption">${L("Worked out from who was addressed by name. Check that the right voice got the right name.")}</div>
@@ -735,10 +762,73 @@ function notesHtml(m, busy) {
   for (const s of n.sections ?? []) out.push(bullets(s.title, s.items));
   out.push(bullets("Open questions", n.questions));
   out.push(highlightsHtml(m));
-  if (n.my_notes) out.push(`<section><div class="section-title">${L("My notes")}</div><div class="my-notes">${esc(n.my_notes)}</div></section>`);
+  const mine = m.notepad ? m.typed ?? n.my_notes : n.my_notes;
+  if (mine?.trim()) out.push(typedHtml(mine, m.notepad));
   out.push(talkTimeHtml(m));
   return out.join("");
 }
+
+/// The notes typed: during the recording ("My notes"), or in the notepad ("What you typed", kept as typed).
+function typedHtml(text, notepad) {
+  return `<section><div class="section-title">${notepad ? L("What you typed") : L("My notes")}</div><div class="my-notes">${esc(text)}</div></section>`;
+}
+
+// ---- the notepad: notes typed without recording, put in order by "Organise my notes" (Notepad.swift on the Mac).
+// Saved as they are typed (meeting.json "my_notes"); the window is the meeting's, on its "Notepad" view.
+const pad = { id: null, title: "", text: "", timer: null, saving: false, changed: false };
+function drawPad(body, m) {
+  if (pad.id !== m.id) Object.assign(pad, { id: m.id, title: m.padTitle ?? "", text: m.typed ?? "", changed: false });
+  const hint = ["Type as you go — short lines, abbreviations and arrows are fine.", "Start a line with [ ] for one of your to-dos.",
+                "Nothing is recorded: Hesper only puts what you type in order."].map(k => tr(k)).join("\n");
+  body.innerHTML = `<div class="pad">
+    <input class="field pad-title" id="pad-title" placeholder="${L("Title (optional)")}" value="${esc(pad.title)}" spellcheck="false">
+    ${m.calendar?.title ? `<div class="caption ellipsis">${esc(m.calendar.title)}</div>` : ""}
+    <textarea class="field pad-text" id="pad-text" placeholder="${esc(hint)}">${esc(pad.text)}</textarea>
+    <div class="row"><span class="caption grow" id="pad-status"></span>
+      <button class="btn primary" id="pad-organize">${L(m.hasNotes ? "Organise again" : "Organise my notes")}</button></div>
+    <div class="caption2">${esc(tr("Topics gathered, decisions, open questions and to-dos (⌘↩). What you typed is kept as typed.").replace("⌘↩", "Ctrl+Enter"))}</div>
+  </div>`;
+  const title = $("#pad-title"), text = $("#pad-text");
+  title.oninput = text.oninput = () => {
+    pad.title = title.value; pad.text = text.value; pad.saving = pad.changed = true;
+    clearTimeout(pad.timer);
+    pad.timer = setTimeout(() => savePad(false), 500);
+    drawPadStatus();
+  };
+  title.onkeydown = text.onkeydown = e => { if (e.key === "Enter" && e.ctrlKey) { e.preventDefault(); organizeNotepad(pad.id); } };
+  $("#pad-organize").onclick = () => organizeNotepad(pad.id);
+  drawPadStatus();
+  (pad.text ? text : pad.title ? text : title).focus();
+}
+function drawPadStatus() {
+  const s = $("#pad-status"), b = $("#pad-organize");
+  if (s) s.textContent = pad.saving ? tr("Saving…") : pad.text.trim() ? tr("Saved") : "";
+  if (b) b.disabled = !pad.text.trim() || !state?.ready || !!state?.busy?.includes(pad.id);
+}
+/// Final: leaving the notepad for the notes, which then get the same text and name.
+async function savePad(final) {
+  if (!pad.id) return;
+  clearTimeout(pad.timer); pad.timer = null;
+  const id = pad.id;
+  await call("saveNotepad", { id, title: pad.title, text: pad.text, final });
+  if (final) pad.changed = false;
+  if (pad.id === id && !pad.timer) { pad.saving = false; drawPadStatus(); }
+}
+function leavePad() { if (pad.timer || pad.changed) savePad(true); }
+async function organizeNotepad(id) {
+  if (pad.id === id) {
+    if (!pad.text.trim()) return;
+    await savePad(false);
+    pad.changed = false;  // the organised notes are made from this text
+  }
+  if (!state?.ready || state.busy?.includes(id)) return;
+  await call("organize", { id });
+  view = "notes";
+  loadMeeting(id);
+}
+// The last words typed, when the window closes or loses the focus
+addEventListener("pagehide", () => { if (pad.id && (pad.timer || pad.changed)) savePad(true); });
+addEventListener("blur", () => { if (pad.timer) savePad(false); });
 
 /// "00:12:30" / "12:30" → seconds.
 function secondsOf(stamp) {
@@ -1442,6 +1532,7 @@ handlers.state = async data => {
     const seen = JSON.stringify([state.meetings.find(m => m.id === arg) ?? null, state.busy.includes(arg)]);
     if (seen !== meetingSeen) { meetingSeen = seen; loadMeeting(arg); }
     else if ((state.playing !== playingSeen || state.job?.id === arg) && meeting && !editing && view === "notes") renderMeeting();
+    if (view === "notepad") drawPadStatus();
     playingSeen = state.playing;
   }
   else if (page === "welcome") drawWelcomeStatus();

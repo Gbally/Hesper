@@ -126,11 +126,14 @@ static class Program
         Brand.WriteIcons(Path.Combine(Paths.Home, "icons"));
         var model = new AppModel();
         if (lang.Length > 0) model.Settings.AppLanguage = lang;  // for these pictures only: not saved
-        var latest = Meetings.List(model.Settings.NotesFolder).FirstOrDefault(m => m!["hasNotes"]!.GetValue<bool>())?["id"]?.GetValue<string>();
+        var list = Meetings.List(model.Settings.NotesFolder);
+        var latest = list.FirstOrDefault(m => m!["hasNotes"]!.GetValue<bool>())?["id"]?.GetValue<string>();
+        var notepad = list.FirstOrDefault(m => m!["notepad"]!.GetValue<bool>() && !m["hasNotes"]!.GetValue<bool>())?["id"]?.GetValue<string>();
         (string Page, int W, int H)[] pages =
         [
             ("home/detached", 400, 600), ("welcome", 640, 600),
             .. latest != null ? new[] { ("meeting/" + latest, 760, 760) } : [],
+            .. notepad != null ? new[] { ("meeting/" + notepad, 760, 760) } : [],  // a notepad, on its text
             .. new[] { "general", "recording", "notes", "models", "notifications", "privacy", "voices", "about" }.Select(p => ("settings/" + p, 780, 580)),
         ];
         var failed = 0;

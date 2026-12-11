@@ -38,6 +38,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         if Windows.wasDetached, AppModel.demo == nil, !model.shouldWelcome { Windows.showMain(model) }
         if args.contains("--window") { Windows.showMain(model) }  // testing
         if args.contains("--week") { Windows.showWeek(model) }  // testing
+        if args.contains("--notepad") {  // testing: --notepad [meeting id]
+            let id = value("--notepad").flatMap { $0.hasPrefix("--") ? nil : $0 }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { Windows.showNotepad(self.model, id: id) }
+        }
         // The demo video: a recording in progress (no audio), a question asked in the window.
         if AppModel.demoFlag("--fake-recording") {
             model.demoRecording = true

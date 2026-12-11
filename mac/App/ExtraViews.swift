@@ -257,9 +257,10 @@ struct HighlightsSection: View {
 
 struct MyNotesSection: View {
     var text: String
+    var typedOnly = false  // notepad notes: the organised ones come from this text alone
 
     var body: some View {
-        SectionTitle(text: "My notes")
+        if typedOnly { SectionTitle(text: "What you typed") } else { SectionTitle(text: "My notes") }
         Text(text).font(.callout).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
     }
 }

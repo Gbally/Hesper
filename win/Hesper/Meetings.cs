@@ -36,8 +36,24 @@ static class Meetings
     {
         var t = notes?["title"]?.GetValue<string>();
         if (string.IsNullOrWhiteSpace(t)) t = info?["title"]?.GetValue<string>();
+        if (string.IsNullOrWhiteSpace(t) && IsNotepad(info, notes))  // a notepad not named yet: its first line
+        {
+            t = Typed(info).Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.Length > 0) ?? "";
+            if (t.Length > 60) t = t[..60].TrimEnd() + "…";
+        }
         return string.IsNullOrWhiteSpace(t) ? "" : t;
     }
+
+    /// Notes typed without recording (the notepad): meeting.json "notepad", or notes it organised.
+    static bool IsNotepad(JsonNode? info, JsonNode? notes) =>
+        (info?["notepad"] is JsonValue v && v.TryGetValue(out bool on) && on)
+        || (notes?["kind"] is JsonValue k && k.TryGetValue(out string? kind) && kind == "notepad");
+
+    /// What was typed in the notepad (meeting.json "my_notes").
+    static string Typed(JsonNode? info) => info?["my_notes"] is JsonValue v && v.TryGetValue(out string? s) ? s : "";
+
+    /// Something typed in the notepad (else it isn't listed).
+    public static bool HasTyped(string folder) => Typed(Read(folder, "meeting.json")).Trim().Length > 0;
 
     /// One meeting as the list shows it, with its to-dos (the To-dos tab).
     static JsonObject? Summary(string folder)
@@ -47,13 +63,16 @@ static class Meetings
         var transcript = File.Exists(Path.Combine(folder, "transcript.json"));
         if (info == null && notes == null && !transcript && !HasAudio(folder)) return null;
         var error = File.Exists(Path.Combine(folder, "error.txt")) ? File.ReadAllText(Path.Combine(folder, "error.txt")).Trim() : null;
+        var notepad = IsNotepad(info, notes);
         return new JsonObject
         {
             ["id"] = Path.GetFileName(folder),
             ["title"] = Title(info, notes),
             ["date"] = Date(folder, info, notes).ToString("s"),
-            ["duration"] = notes?["duration"]?.GetValue<double>() ?? info?["duration"]?.GetValue<double>(),
+            ["duration"] = notepad ? null : notes?["duration"]?.GetValue<double>() ?? info?["duration"]?.GetValue<double>(),
             ["hasNotes"] = notes != null,
+            ["notepad"] = notepad,
+            ["hasTyped"] = notepad && Typed(info).Trim().Length > 0,
             ["hasTranscript"] = transcript,
             ["hasAudio"] = HasAudio(folder),
             ["error"] = error,
@@ -80,6 +99,7 @@ static class Meetings
     public static JsonArray List(string root)
     {
         var items = Folders(root).Select(Summary).OfType<JsonObject>()
+            .Where(m => !(m["notepad"]!.GetValue<bool>() && !m["hasNotes"]!.GetValue<bool>() && !m["hasTyped"]!.GetValue<bool>()))  // an empty notepad
             .OrderByDescending(m => m["date"]!.GetValue<string>(), StringComparer.Ordinal);
         return new JsonArray(items.ToArray<JsonNode>());
     }
@@ -105,6 +125,11 @@ static class Meetings
         if (folder == null || Summary(folder) is not { } m) return null;
         m["notes"] = Read(folder, "notes.json");
         m["folder"] = folder;
+        if (m["notepad"]!.GetValue<bool>())  // the notepad's own text and name, as typed
+        {
+            m["typed"] = Typed(Read(folder, "meeting.json"));
+            m["padTitle"] = InfoTitle(folder);
+        }
         var lines = new JsonArray();
         if (Read(folder, "transcript.json")?["utterances"] is JsonArray utts)
             foreach (var u in utts)
@@ -117,6 +142,22 @@ static class Meetings
                 });
         m["transcript"] = lines;
         return m;
+    }
+
+    /// Notepads opened and closed without a word typed (only their meeting.json): at the start, when
+    /// no notepad is open, their folders go.
+    public static void DropEmptyNotepads(string root)
+    {
+        if (!Directory.Exists(root)) return;
+        foreach (var folder in Directory.EnumerateDirectories(root))
+            try
+            {
+                var entries = Directory.GetFileSystemEntries(folder);
+                if (entries.Length != 1 || Path.GetFileName(entries[0]) != "meeting.json") continue;
+                var info = Read(folder, "meeting.json");
+                if (IsNotepad(info, null) && Typed(info).Trim().Length == 0) Directory.Delete(folder, true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
     /// The meeting's folder, only if it really is one of the notes folder or of the recordings not
