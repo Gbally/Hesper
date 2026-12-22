@@ -1,0 +1,123 @@
+{
+ "bench": 1,
+ "date": "2026-12-22",
+ "engine": "whisper-mlx",
+ "tag": "whisper-mlx-no-silence-threshold",
+ "note": "Hesper's Mac path without hallucination_silence_threshold (Hesper sets 2.0): does it bring back the speech it dropped, and does it let Whisper invent text? Timings not comparable: other work ran on the Mac at the same time. First run, made with this script's first version (same engine code); run.json written right after, same Mac, packages and Hesper commit.",
+ "hesper": {
+  "version": "0.7.5",
+  "commit": "69f39ba48f",
+  "modified": false
+ },
+ "model": {
+  "name": "mlx-community/whisper-large-v3-turbo",
+  "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "language_id": {
+   "name": "mlx-community/whisper-base-mlx",
+   "revision": "1e3e249fb8d01c655324bd6841b1deadffd6d04c"
+  }
+ },
+ "settings": {
+  "languages": "the meeting's own + en (en,fr for engine)",
+  "silence_threshold": false
+ },
+ "packages": {
+  "python": "3.12.15",
+  "mlx-whisper": "0.4.3",
+  "mlx": "0.32.4",
+  "sherpa-onnx": "1.13.8",
+  "numpy": "2.5.4"
+ },
+ "machine": {
+  "arch": "arm64",
+  "os": "macOS 27.0.1",
+  "chip": "Apple M2",
+  "ram_gb": 8
+ },
+ "voices_missing": [],
+ "timing": {
+  "load_s": 7.2,
+  "audio_s": 5190.1,
+  "time_s": 1171.7,
+  "x_realtime": 4.4,
+  "peak_rss_gb": 0.88,
+  "mlx_peak_gb": 2.66
+ },
+ "meetings": {
+  "standup": {
+   "audio_s": 185.9,
+   "time_s": 17.9,
+   "audio_sha256": "0acd8a986b84eb44"
+  },
+  "one_on_one": {
+   "audio_s": 189.6,
+   "time_s": 27.7,
+   "audio_sha256": "09e4fabaa36bdb92"
+  },
+  "client": {
+   "audio_s": 237.3,
+   "time_s": 26.9,
+   "audio_sha256": "24028618401d7f0d"
+  },
+  "workshop": {
+   "audio_s": 260.3,
+   "time_s": 60.4,
+   "audio_sha256": "434e73f177ade64e"
+  },
+  "interview": {
+   "audio_s": 663.6,
+   "time_s": 129.4,
+   "audio_sha256": "c2ec44f5c2eac115"
+  },
+  "allhands": {
+   "audio_s": 569.6,
+   "time_s": 113.5,
+   "audio_sha256": "449c0f63c57d7629"
+  },
+  "revue_projet": {
+   "audio_s": 186.7,
+   "time_s": 56.5,
+   "audio_sha256": "7e0b02288a84ddfb"
+  },
+  "client_bilingue": {
+   "audio_s": 186.7,
+   "time_s": 48.9,
+   "audio_sha256": "6a0aad4497d74bdc"
+  },
+  "pipeline": {
+   "audio_s": 182.4,
+   "time_s": 30.6,
+   "audio_sha256": "072354e1693341f4"
+  },
+  "retro": {
+   "audio_s": 174.2,
+   "time_s": 44.0,
+   "audio_sha256": "0d04a4d31fd82ab3"
+  },
+  "proyecto_es": {
+   "audio_s": 149.5,
+   "time_s": 101.4,
+   "audio_sha256": "b5f19feb52b648b2"
+  },
+  "kunde_de": {
+   "audio_s": 141.4,
+   "time_s": 82.4,
+   "audio_sha256": "b34055ae5caac9ce"
+  },
+  "one_on_one_pt": {
+   "audio_s": 129.6,
+   "time_s": 45.5,
+   "audio_sha256": "a4f7b71516bf7e74"
+  },
+  "workshop_it": {
+   "audio_s": 133.3,
+   "time_s": 32.3,
+   "audio_sha256": "6f6f8877934bd93b"
+  },
+  "engine": {
+   "audio_s": 1800.0,
+   "time_s": 354.4,
+   "audio_sha256": "61d65bfbb3a17fed"
+  }
+ }
+}

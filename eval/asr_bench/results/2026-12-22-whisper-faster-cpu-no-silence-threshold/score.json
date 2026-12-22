@@ -1,0 +1,40 @@
+{
+ "scorer": 1,
+ "complete": false,
+ "total": {
+  "ref_words": 3479,
+  "errors": 131,
+  "wer": 0.0377,
+  "wer_fr": 0.0343,
+  "wer_en+fr": 0.038,
+  "names": [
+   14,
+   19
+  ],
+  "timed_right": 0.9991
+ },
+ "meetings": {
+  "revue_projet": {
+   "kind": "fr",
+   "ref_words": 350,
+   "errors": 12,
+   "wer": 0.0343,
+   "names_said": 5,
+   "names_heard": 5,
+   "longest_gap_words": 6,
+   "timed_right": 338,
+   "timed_matched": 338
+  },
+  "engine": {
+   "kind": "en+fr",
+   "ref_words": 3129,
+   "errors": 119,
+   "wer": 0.038,
+   "names_said": 14,
+   "names_heard": 9,
+   "longest_gap_words": 28,
+   "timed_right": 3019,
+   "timed_matched": 3022
+  }
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "scorer": 1,
+ "complete": true,
+ "total": {
+  "ref_words": 9551,
+  "errors": 614,
+  "wer": 0.0643,
+  "wer_en": 0.0307,
+  "wer_fr": 0.0974,
+  "wer_en+fr": 0.091,
+  "wer_other": 0.0492,
+  "names": [
+   67,
+   93
+  ],
+  "timed_right": 0.9999
+ },
+ "meetings": {
+  "standup": {
+   "kind": "en",
+   "ref_words": 325,
+   "errors": 12,
+   "wer": 0.0369,
+   "names_said": 6,
+   "names_heard": 2,
+   "longest_gap_words": 2,
+   "timed_right": 315,
+   "timed_matched": 315
+  },
+  "one_on_one": {
+   "kind": "fr",
+   "ref_words": 369,
+   "errors": 52,
+   "wer": 0.1409,
+   "names_said": 2,
+   "names_heard": 0,
+   "longest_gap_words": 8,
+   "timed_right": 320,
+   "timed_matched": 320
+  },
+  "client": {
+   "kind": "en",
+   "ref_words": 456,
+   "errors": 16,
+   "wer": 0.0351,
+   "names_said": 8,
+   "names_heard": 7,
+   "longest_gap_words": 3,
+   "timed_right": 440,
+   "timed_matched": 440
+  },
+  "workshop": {
+   "kind": "en+fr",
+   "ref_words": 469,
+   "errors": 50,
+   "wer": 0.1066,
+   "names_said": 2,
+   "names_heard": 1,
+   "longest_gap_words": 5,
+   "timed_right": 424,
+   "timed_matched": 424
+  },
+  "interview": {
+   "kind": "en",
+   "ref_words": 1494,
+   "errors": 40,
+   "wer": 0.0268,
+   "names_said": 12,
+   "names_heard": 10,
+   "longest_gap_words": 2,
+   "timed_right": 1461,
+   "timed_matched": 1461
+  },
+  "allhands": {
+   "kind": "en",
+   "ref_words": 1112,
+   "errors": 32,
+   "wer": 0.0288,
+   "names_said": 19,
+   "names_heard": 14,
+   "longest_gap_words": 2,
+   "timed_right": 1086,
+   "timed_matched": 1086
+  },
+  "revue_projet": {
+   "kind": "fr",
+   "ref_words": 350,
+   "errors": 18,
+   "wer": 0.0514,
+   "names_said": 5,
+   "names_heard": 3,
+   "longest_gap_words": 3,
+   "timed_right": 336,
+   "timed_matched": 336
+  },
+  "client_bilingue": {
+   "kind": "en+fr",
+   "ref_words": 343,
+   "errors": 15,
+   "wer": 0.0437,
+   "names_said": 9,
+   "names_heard": 9,
+   "longest_gap_words": 4,
+   "timed_right": 330,
+   "timed_matched": 330
+  },
+  "pipeline": {
+   "kind": "en",
+   "ref_words": 296,
+   "errors": 13,
+   "wer": 0.0439,
+   "names_said": 7,
+   "names_heard": 5,
+   "longest_gap_words": 1,
+   "timed_right": 286,
+   "timed_matched": 286
+  },
+  "retro": {
+   "kind": "en+fr",
+   "ref_words": 314,
+   "errors": 49,
+   "wer": 0.1561,
+   "names_said": 5,
+   "names_heard": 4,
+   "longest_gap_words": 8,
+   "timed_right": 269,
+   "timed_matched": 270
+  },
+  "proyecto_es": {
+   "kind": "other",
+   "ref_words": 272,
+   "errors": 12,
+   "wer": 0.0441,
+   "names_said": 2,
+   "names_heard": 2,
+   "longest_gap_words": 4,
+   "timed_right": 261,
+   "timed_matched": 261
+  },
+  "kunde_de": {
+   "kind": "other",
+   "ref_words": 214,
+   "errors": 6,
+   "wer": 0.028,
+   "names_said": 0,
+   "names_heard": 0,
+   "longest_gap_words": 1,
+   "timed_right": 208,
+   "timed_matched": 208
+  },
+  "one_on_one_pt": {
+   "kind": "other",
+   "ref_words": 193,
+   "errors": 9,
+   "wer": 0.0466,
+   "names_said": 1,
+   "names_heard": 1,
+   "longest_gap_words": 3,
+   "timed_right": 185,
+   "timed_matched": 185
+  },
+  "workshop_it": {
+   "kind": "other",
+   "ref_words": 215,
+   "errors": 17,
+   "wer": 0.0791,
+   "names_said": 1,
+   "names_heard": 1,
+   "longest_gap_words": 9,
+   "timed_right": 199,
+   "timed_matched": 199
+  },
+  "engine": {
+   "kind": "en+fr",
+   "ref_words": 3129,
+   "errors": 273,
+   "wer": 0.0872,
+   "names_said": 14,
+   "names_heard": 8,
+   "longest_gap_words": 6,
+   "timed_right": 2887,
+   "timed_matched": 2887
+  }
+ }
+}

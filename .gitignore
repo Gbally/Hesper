@@ -27,3 +27,6 @@ eval/lora/adapters/
 
 # AMI corpus and its runs (downloaded by eval/ami_bench/fetch.py)
 eval/ami_bench/data/
+
+# Speech-to-text benchmark: meetings' audio and downloaded models (results/ is kept)
+eval/asr_bench/work/

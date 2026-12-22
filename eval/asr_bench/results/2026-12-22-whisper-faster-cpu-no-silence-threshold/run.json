@@ -1,0 +1,60 @@
+{
+ "bench": 1,
+ "date": "2026-12-22",
+ "engine": "whisper-faster",
+ "tag": "whisper-faster-cpu-no-silence-threshold",
+ "note": "Hesper's PC path on the Mac's CPU without hallucination_silence_threshold, on the two meetings where the threshold dropped speech. Timings not comparable: other work ran on the Mac at the same time. First run, made with this script's first version (same engine code); run.json written right after, same Mac, packages and Hesper commit.",
+ "hesper": {
+  "version": "0.7.5",
+  "commit": "69f39ba48f",
+  "modified": false
+ },
+ "model": {
+  "name": "large-v3-turbo",
+  "repo": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+  "revision": null,
+  "language_id": {
+   "name": "base",
+   "repo": "Systran/faster-whisper-base",
+   "revision": null
+  },
+  "device": "cpu/int8"
+ },
+ "settings": {
+  "languages": "the meeting's own + en (en,fr for engine)",
+  "silence_threshold": false
+ },
+ "packages": {
+  "python": "3.12.15",
+  "faster-whisper": "1.2.1",
+  "ctranslate2": "4.9.0",
+  "numpy": "2.5.5"
+ },
+ "machine": {
+  "arch": "arm64",
+  "os": "macOS 27.0.1",
+  "chip": "Apple M2",
+  "ram_gb": 8
+ },
+ "voices_missing": [],
+ "timing": {
+  "load_s": 12.4,
+  "audio_s": 1986.7,
+  "time_s": 796.0,
+  "x_realtime": 2.5,
+  "peak_rss_gb": 2.2,
+  "mlx_peak_gb": null
+ },
+ "meetings": {
+  "revue_projet": {
+   "audio_s": 186.7,
+   "time_s": 84.3,
+   "audio_sha256": "7e0b02288a84ddfb"
+  },
+  "engine": {
+   "audio_s": 1800.0,
+   "time_s": 711.8,
+   "audio_sha256": "61d65bfbb3a17fed"
+  }
+ }
+}
