@@ -151,7 +151,7 @@ final class AppModel: ObservableObject {
     @Published var calendarLinkStatus: CalendarLinkStatus?  // Settings → Calendar link: read or not
     var calendarLinkFetched = Date.distantPast
     private var autoStarted = false
-    private var briefed = Set<String>()
+    private var briefed = Set<String>() // meetings whose brief was shown (a series: each one)
     private var briefTimer: Timer?
     private var lastCleanup = Date.distantPast
     private var reminderSignature = ""
@@ -285,6 +285,7 @@ final class AppModel: ObservableObject {
             let rec = activeRecorder
             Task.detached { await rec?.stop(); sem.signal() }
             _ = sem.wait(timeout: .now() + 3)
+            Engine.stopAll()
         }
     }
 
@@ -599,7 +600,7 @@ final class AppModel: ObservableObject {
     }
 
     private func writeInfo(_ folder: URL, _ info: MeetingInfo) {
-        try? JSONEncoder.hesper.encode(info).write(to: folder.appendingPathComponent("meeting.json"))
+        try? JSONEncoder.hesper.encode(info).write(to: folder.appendingPathComponent("meeting.json"), options: .atomic)
     }
 
     // MARK: - Processing queue
@@ -885,10 +886,11 @@ final class AppModel: ObservableObject {
         guard settings.briefs, settings.useCalendar, phase == .ready else { return }
         for event in CalendarService.shared.upcomingMeetings(within: 6) {
             let key = event.id ?? "\(event.title)\(event.start)"
-            guard !briefed.contains(key) else { continue }
-            briefed.insert(key)
+            let occurrence = "\(key) \(event.start)" // a series has one id for all its meetings
+            guard !briefed.contains(occurrence) else { continue }
             let b = brief(for: event)
             guard !b.isEmpty else { continue }
+            briefed.insert(occurrence)
             briefEvents[key] = event
             let minutes = max(1, Int(event.start.timeIntervalSinceNow / 60))
             var body = b.openTodos.isEmpty ? tr("No open to-dos from last time")
@@ -1442,7 +1444,7 @@ final class AppModel: ObservableObject {
     func toggleDone(_ id: Meeting.ID, _ index: Int) {
         guard let i = meetings.firstIndex(where: { $0.id == id }) else { return }
         if meetings[i].done.contains(index) { meetings[i].done.remove(index) } else { meetings[i].done.insert(index) }
-        try? JSONEncoder().encode(Array(meetings[i].done).sorted()).write(to: meetings[i].url("todo.json"))
+        try? JSONEncoder().encode(Array(meetings[i].done).sorted()).write(to: meetings[i].url("todo.json"), options: .atomic)
     }
 
     /// Removes one action item (e.g. a wrong one) from a meeting's to-do list.
@@ -1455,7 +1457,7 @@ final class AppModel: ObservableObject {
         }
         // Done flags after the removed item shift down by one.
         let done = Set(m.done.compactMap { $0 == index ? nil : ($0 > index ? $0 - 1 : $0) })
-        try? JSONEncoder().encode(Array(done).sorted()).write(to: m.url("todo.json"))
+        try? JSONEncoder().encode(Array(done).sorted()).write(to: m.url("todo.json"), options: .atomic)
     }
 
     /// A possible to-do (one the check doubted) that is one after all: moved to the end of the to-do list.
@@ -1489,7 +1491,7 @@ final class AppModel: ObservableObject {
         // The notes as the model wrote them, kept at the first edit: with the corrected ones, a
         // "what the model wrote → what it should have" pair (for testing and training the models).
         let original = m.url("notes.original.json")
-        if !FileManager.default.fileExists(atPath: original.path) { try? data.write(to: original) }
+        if !FileManager.default.fileExists(atPath: original.path) { try? data.write(to: original, options: .atomic) }
         try? out.write(to: m.url("notes.json"), options: .atomic)
         let folder = m.folder
         reload()
@@ -1564,7 +1566,7 @@ final class AppModel: ObservableObject {
             }
         }
         let done = kept.enumerated().filter { $0.element.done }.map(\.offset)
-        try? JSONEncoder().encode(done).write(to: m.url("todo.json"))
+        try? JSONEncoder().encode(done).write(to: m.url("todo.json"), options: .atomic)
     }
 
     /// Rewrite the notes as another meeting type (1:1, stand-up…).

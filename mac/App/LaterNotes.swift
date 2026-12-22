@@ -48,7 +48,7 @@ struct LaterNotes: Codable {
 
     static func mark(_ folder: URL, polish: Bool) {
         let item = LaterNotes(polish: polish, notesHash: polish ? hash(folder) : nil)
-        try? JSONEncoder().encode(item).write(to: folder.appendingPathComponent(file))
+        try? JSONEncoder().encode(item).write(to: folder.appendingPathComponent(file), options: .atomic)
     }
 
     static func clear(_ folder: URL) { try? FileManager.default.removeItem(at: folder.appendingPathComponent(file)) }

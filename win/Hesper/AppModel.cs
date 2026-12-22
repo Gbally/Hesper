@@ -54,7 +54,7 @@ sealed class AppModel
     readonly OutlookCalendar calendar;
     CalendarEvent? recordingEvent;
     bool endReminderSent;
-    readonly HashSet<string> briefed = [];
+    readonly HashSet<string> briefed = [];  // meetings whose brief was shown (a series: each one)
     JsonArray? meetingsCache;
     DateTime meetingsRead;
     // While recording: the moments marked, the notes typed (meeting.json "marks", "my_notes")
@@ -426,7 +426,11 @@ sealed class AppModel
             case "licenses": Open(LicensesFile()); return null;
             case "showHome": Platform.ShowFolder(Paths.Home); return null;
             case "engineSize": return Uninstall.Size(Paths.Home);
-            case "uninstall": Uninstall.Run(Settings.NotesFolder, B("notes")); QuitRequested?.Invoke(); return null;
+            case "uninstall":
+                if (!SaveRecordings()) return null;
+                Uninstall.Run(Settings.NotesFolder, B("notes"));
+                QuitRequested?.Invoke();
+                return null;
             case "openUrl":
                 if (S("url").StartsWith("https://github.com/Gbally/Hesper")) Share.Open(S("url"));
                 return null;
@@ -775,43 +779,72 @@ sealed class AppModel
         var ui = SynchronizationContext.Current;
         while (queue.Count > 0)
         {
-            current = queue.Dequeue();
-            (jobStep, jobProgress, jobStarted) = ("", null, DateTime.Now);
-            var job = current;
-            if (job.Kind == "model") modelJob = new JsonObject { ["status"] = job.Args[1] == "delete" ? "Deleting…" : "Starting…", ["repo"] = job.Model };
-            MeetingsChanged();
-            KeepAwake();
-            Emit();
-            var otherModel = job.Kind is "later" or "copy" && job.Model != null;
-            if (otherModel) Settings.WriteConfig(job.Model);  // that notes model, for this job only
-            string? result = null, memory = null, done = null;
-            var transcribing = false;
-            var r = await EngineRunner.Hesper(job.Args, line =>
+            var job = current = queue.Dequeue();
+            try { await RunJob(job, ui); }
+            catch (Exception e)
             {
-                if (line.StartsWith("@@result ")) { result = line[9..]; return; }
-                if (line.StartsWith("@@memory ")) { memory = line[9..].Trim(); return; }  // a model ran out of memory: which one
-                if (line.StartsWith("✅ Done") && line.Contains("→ ")) { done = line[(line.IndexOf("→ ", StringComparison.Ordinal) + 2)..].Trim(); return; }
-                var (s, p) = EngineRunner.Parse(line);
-                if (s == null && p == null) return;
-                if (s != null) transcribing = s.Contains("ranscrib");
-                ui?.Post(_ =>
-                {
-                    if (s != null) jobStep = s;
-                    if (p != null) jobProgress = p;
-                    // Not once that job is over: a progress line arriving late would leave the download "running"
-                    if (modelJob != null && job.Kind == "model" && current == job) { modelJob["status"] = jobStep; modelJob["progress"] = jobProgress; }
-                    Emit();
-                }, null);
-            });
-            if (otherModel) Settings.WriteConfig();
-            memory ??= r.OutOfMemory ? (transcribing ? "speech" : "notes") : null;
-            Finished(job, r, result, memory, done);
+                // A meeting's file in use, an answer of the engine that can't be read…: said, and the next
+                // job runs (the queue used to stop here until Hesper was opened again)
+                Paths.WriteLog($"job {job.Kind}: {e}");
+                JobFailed(job, e.Message);
+            }
             current = null;
+            if (EngineRunner.Stopping) return;
             MeetingsChanged();
             KeepAwake();
             Emit();
         }
         _ = WriteLaterNotes(force: false);  // the PC may be free now
+    }
+
+    async Task RunJob(Job job, SynchronizationContext? ui)
+    {
+        (jobStep, jobProgress, jobStarted) = ("", null, DateTime.Now);
+        if (job.Kind == "model") modelJob = new JsonObject { ["status"] = job.Args[1] == "delete" ? "Deleting…" : "Starting…", ["repo"] = job.Model };
+        MeetingsChanged();
+        KeepAwake();
+        Emit();
+        var otherModel = job.Kind is "later" or "copy" && job.Model != null;
+        if (otherModel) Settings.WriteConfig(job.Model);  // that notes model, for this job only
+        string? result = null, memory = null, done = null;
+        var transcribing = false;
+        var r = await EngineRunner.Hesper(job.Args, line =>
+        {
+            if (line.StartsWith("@@result ")) { result = line[9..]; return; }
+            if (line.StartsWith("@@memory ")) { memory = line[9..].Trim(); return; }  // a model ran out of memory: which one
+            if (line.StartsWith("✅ Done") && line.Contains("→ ")) { done = line[(line.IndexOf("→ ", StringComparison.Ordinal) + 2)..].Trim(); return; }
+            var (s, p) = EngineRunner.Parse(line);
+            if (s == null && p == null) return;
+            if (s != null) transcribing = s.Contains("ranscrib");
+            ui?.Post(_ =>
+            {
+                if (s != null) jobStep = s;
+                if (p != null) jobProgress = p;
+                // Not once that job is over: a progress line arriving late would leave the download "running"
+                if (modelJob != null && job.Kind == "model" && current == job) { modelJob["status"] = jobStep; modelJob["progress"] = jobProgress; }
+                Emit();
+            }, null);
+        });
+        if (otherModel) Settings.WriteConfig();
+        if (EngineRunner.Stopping) return;  // stopped because Hesper quits: not a failure
+        memory ??= r.OutOfMemory ? (transcribing ? "speech" : "notes") : null;
+        Finished(job, r, result, memory, done);
+    }
+
+    /// A job that ended in an error of Hesper's own (not the engine's: Finished says those).
+    void JobFailed(Job job, string error)
+    {
+        switch (job.Kind)
+        {
+            case "ask":
+                answer = new JsonObject { ["question"] = job.Args.Last(), ["busy"] = false, ["result"] = null, ["error"] = error };
+                break;
+            case "model" or "check":
+                modelJob = new JsonObject { ["error"] = error, ["repo"] = job.Model, ["speech"] = job.Args.Contains("speech") };
+                pendingModel = null;
+                break;
+            default: Notify?.Invoke(T("Couldn't process the meeting"), error, null); break;
+        }
     }
 
     void Finished(Job job, EngineRunner.Result r, string? result, string? memory, string? done)
@@ -915,7 +948,7 @@ sealed class AppModel
             ["notepad"] = true, ["title"] = ev?.Title ?? "", ["started"] = DateTime.Now.ToString("s"), ["template"] = Settings.Template,
         };
         if (ev != null) info["calendar"] = ev.ToJson();
-        File.WriteAllText(Path.Combine(folder, "meeting.json"), info.ToJsonString());
+        Paths.WriteWhole(Path.Combine(folder, "meeting.json"), info.ToJsonString());
         MeetingsChanged();
         var id = Path.GetFileName(folder);
         OpenMeetingWindow?.Invoke(id);
@@ -928,8 +961,7 @@ sealed class AppModel
     {
         if (folder == null) return;
         var listed = (Meetings.TitleOf(folder), Meetings.HasTyped(folder));
-        Meetings.SetInfo(folder, "my_notes", text);
-        Meetings.SetInfo(folder, "title", title);
+        Meetings.SetInfo(folder, ("my_notes", text), ("title", title));
         if (final && File.Exists(Path.Combine(folder, "notes.json")) && !IsBusy(folder))
         {
             var edited = new JsonObject { ["my_notes"] = text.Trim() };
@@ -959,6 +991,18 @@ sealed class AppModel
             Paths.WriteLog($"couldn't move {name} to the notes folder: {e.Message}");
             return folder;
         }
+    }
+
+    /// Before Hesper is removed: the recordings without notes yet (waiting, or that failed) are in its
+    /// own folder, which goes. They join the notes: kept with them, or in the Trash with them. False (and
+    /// nothing is removed): some couldn't be moved.
+    bool SaveRecordings()
+    {
+        var left = Directory.Exists(Paths.Recordings) ? Directory.GetDirectories(Paths.Recordings).Count(d => MoveToNotes(d) == d) : 0;
+        MeetingsChanged();
+        Emit();
+        if (left > 0) Notify?.Invoke(T("Remove Hesper"), T("%@ meeting(s) couldn't be moved — they're still in %@.", left, Paths.Recordings), null);
+        return left == 0;
     }
 
     /// A finished meeting's notes, copied to the export folder when that's switched on. Never over
@@ -1042,7 +1086,9 @@ sealed class AppModel
         foreach (var e in calendar.Upcoming(6))
         {
             var key = e.Id ?? e.Title;
-            if (!briefed.Add(key) || Brief(e) is not { } b) continue;
+            var occurrence = $"{key} {e.Start:s}";  // a series has one id for all its meetings
+            if (briefed.Contains(occurrence) || Brief(e) is not { } b) continue;
+            briefed.Add(occurrence);
             var n = b["open"]!.AsArray().Count;
             var minutes = Math.Max(1, (int)(e.Start - DateTime.Now).TotalMinutes);
             Notify?.Invoke(T("In %@ min: %@", minutes, e.Title),
@@ -1072,7 +1118,7 @@ sealed class AppModel
         foreach (var folder in PendingLater())
         {
             if (!File.Exists(Path.Combine(folder, "transcript.json"))) continue;
-            var item = LaterNotes.Read(folder)!;
+            if (LaterNotes.Read(folder) is not { } item) continue;  // unreadable, or gone meanwhile: the next one
             if (item.Polish && item.NotesHash != null && item.NotesHash != LaterNotes.Hash(folder))
             {
                 LaterNotes.Clear(folder);  // edited since the quick notes: keep them
@@ -1417,7 +1463,7 @@ sealed class AppModel
         {
             var lib = JsonNode.Parse(File.ReadAllText(VoicesFile))!.AsObject();
             lib.Remove(name);
-            File.WriteAllText(VoicesFile, lib.ToJsonString());
+            Paths.WriteWhole(VoicesFile, lib.ToJsonString());
         }
         catch (Exception e) when (e is IOException or JsonException) { }
         Emit();
@@ -1485,13 +1531,13 @@ sealed class LaterNotes
     }
 
     public static void Mark(string folder, bool polish) =>
-        File.WriteAllText(Path.Combine(folder, FileName), new JsonObject { ["polish"] = polish }.ToJsonString());
+        Paths.WriteWhole(Path.Combine(folder, FileName), new JsonObject { ["polish"] = polish }.ToJsonString());
 
     /// After the quick notes: remember them, so that edits made since aren't replaced.
     public static void Seal(string folder)
     {
         if (Read(folder) is { Polish: true })
-            File.WriteAllText(Path.Combine(folder, FileName), new JsonObject { ["polish"] = true, ["notesHash"] = Hash(folder) }.ToJsonString());
+            Paths.WriteWhole(Path.Combine(folder, FileName), new JsonObject { ["polish"] = true, ["notesHash"] = Hash(folder) }.ToJsonString());
     }
 
     public static void Clear(string folder) => File.Delete(Path.Combine(folder, FileName));

@@ -103,7 +103,7 @@ sealed class AppSettings
     {
         NotesFolder = Hesper.Storage.FolderFor(this);
         Directory.CreateDirectory(Paths.Home);
-        System.IO.File.WriteAllText(File, JsonSerializer.Serialize(this, Json));
+        Paths.WriteWhole(File, JsonSerializer.Serialize(this, Json));
         WriteConfig();
     }
 
@@ -111,7 +111,8 @@ sealed class AppSettings
     /// (the "later" model for notes written when the PC is free).
     public void WriteConfig(string? llm = null)
     {
-        static string Q(string v) => "\"" + v.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+        // A TOML string: a line break pasted in a field, say, is escaped too (the engine couldn't read the file)
+        static string Q(string v) => "\"" + string.Concat(v.Select(c => c is '\\' or '"' ? "\\" + c : char.IsControl(c) ? $"\\u{(int)c:X4}" : c.ToString())) + "\"";
         var catalog = Catalog.Load();
         var notesModel = llm ?? (LlmModel.Length > 0 ? LlmModel : catalog.Recommended(false)?.Repo ?? "unsloth/Qwen3.5-4B-GGUF:Q4_K_M");
         var speechModel = WhisperModel.Length > 0 ? WhisperModel : catalog.Recommended(true)?.Repo ?? "large-v3-turbo";
@@ -127,6 +128,6 @@ sealed class AppSettings
             .AppendLine($"llm_model = {Q(notesModel)}")
             .AppendLine($"whisper_model = {Q(speechModel)}");
         Directory.CreateDirectory(Paths.Home);  // the very first launch: nothing there yet
-        System.IO.File.WriteAllText(Paths.ConfigFile, toml.ToString(), new UTF8Encoding(false));
+        Paths.WriteWhole(Paths.ConfigFile, toml.ToString());
     }
 }

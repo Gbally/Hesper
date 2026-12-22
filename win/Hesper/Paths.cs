@@ -69,6 +69,25 @@ static class Paths
         return path;
     }
 
+    /// Writes a file whole or not at all: beside its place first, then into it. Hesper stopped (or the
+    /// power gone) meanwhile leaves the old file, not half of the new one.
+    public static void WriteWhole(string path, string text)
+    {
+        var tmp = path + ".tmp";
+        using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
+        {
+            f.Write(new UTF8Encoding(false).GetBytes(text));
+            f.Flush(true);  // on the disk before it takes the old one's place
+        }
+        for (var i = 0; i < 5; i++)
+        {
+            try { File.Move(tmp, path, overwrite: true); return; }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Thread.Sleep(20); }  // being read: the engine, a sync client, an antivirus
+        }
+        File.WriteAllText(path, text);  // in place, as a last resort (it says why if it can't either)
+        File.Delete(tmp);
+    }
+
     /// Appends to hesper.log (kept under ~1 MB).
     public static void WriteLog(string message)
     {

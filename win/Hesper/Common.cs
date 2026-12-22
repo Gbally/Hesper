@@ -160,12 +160,16 @@ static partial class Storage
     {
         Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
         if (Path.GetPathRoot(Path.GetFullPath(dir))!.Equals(Path.GetPathRoot(Path.GetFullPath(dest)), StringComparison.OrdinalIgnoreCase))
-            Directory.Move(dir, dest);
-        else
+            try { Directory.Move(dir, dest); return; }
+            // Linux: every drive is under the same root "/", and a folder can't be renamed onto another drive
+            catch (IOException) when (!OperatingSystem.IsWindows() && Directory.Exists(dir) && !Directory.Exists(dest)) { }
+        try { Platform.CopyDirectory(dir, dest); }
+        catch
         {
-            Platform.CopyDirectory(dir, dest);
-            Directory.Delete(dir, true);
+            if (Directory.Exists(dest)) Directory.Delete(dest, true);  // half a copy (the disk is full…): the meeting stays where it was
+            throw;
         }
+        Directory.Delete(dir, true);
     }
 }
 

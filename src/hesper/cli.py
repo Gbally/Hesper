@@ -38,6 +38,7 @@ def new_session_dir(cfg: Config, title: str, when: datetime | None = None) -> Pa
     return path
 
 
+from .files import write_whole  # noqa: E402
 from .progress import step  # noqa: E402  (status lines, translatable by the app)
 
 
@@ -281,11 +282,12 @@ def meeting_info(session: Path) -> dict:
 
 
 def started_at(session: Path) -> datetime:
-    """Recording start: from the app's meeting.json, else the folder's creation time."""
+    """Recording start: from the app's meeting.json, else when the folder was made."""
     try:
         return datetime.fromisoformat(json.loads((session / "meeting.json").read_text())["started"])
     except Exception:
-        return datetime.fromtimestamp(session.stat().st_birthtime)
+        made = session.stat()
+        return datetime.fromtimestamp(getattr(made, "st_birthtime", made.st_mtime))  # Linux gives no creation time
 
 
 def free_whisper():
@@ -300,6 +302,9 @@ def free_whisper():
         import mlx.core as mx
         from mlx_whisper.transcribe import ModelHolder
 
+        from . import transcribe
+
+        transcribe._language_id = None  # the small model that tells the languages apart
         ModelHolder.model = None
         ModelHolder.model_path = None
         mx.clear_cache()
@@ -370,7 +375,7 @@ def save_notes(session: Path, notes: dict) -> None:
     for a in notes.get("actions", []) + notes.get("possible", []):
         d = parse_due(a.get("due", ""), meeting_day)
         a["due_date"] = d.isoformat() if d else None
-    (session / "notes.json").write_text(json.dumps(notes, indent=1, ensure_ascii=False))
+    write_whole(session / "notes.json", json.dumps(notes, indent=1, ensure_ascii=False))
     (session / "notes.md").write_text(render_markdown(notes, fmt_time(notes.get("duration", 0))) + "\n")
     if (session / "transcript.json").exists():
         utterances, _ = load_json(session / "transcript.json")
@@ -624,7 +629,7 @@ def cmd_rename(args, cfg: Config):
         if notes_file.exists():
             notes = json.loads(notes_file.read_text())
             notes["guessed_names"] = meta["guessed_names"]
-            notes_file.write_text(json.dumps(notes, indent=1, ensure_ascii=False))
+            write_whole(notes_file, json.dumps(notes, indent=1, ensure_ascii=False))
         return
     if not args.no_summary:
         write_notes(session, cfg)

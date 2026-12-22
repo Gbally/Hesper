@@ -71,6 +71,24 @@ enum Uninstaller {
         return total
     }
 
+    /// Moves the recordings still in Hesper's folder to the notes folder; returns how many couldn't be.
+    static func saveRecordings(from workDir: URL, to notes: URL) -> Int {
+        let fm = FileManager.default
+        let pending = (try? fm.contentsOfDirectory(at: workDir, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? []
+        guard !pending.isEmpty else { return 0 }
+        try? fm.createDirectory(at: notes, withIntermediateDirectories: true)
+        var left = 0
+        for p in pending {
+            var dest = notes.appendingPathComponent(p.lastPathComponent), n = 2
+            while fm.fileExists(atPath: dest.path) { // another meeting of the same name: beside it
+                dest = notes.appendingPathComponent("\(p.lastPathComponent)-\(n)")
+                n += 1
+            }
+            do { try fm.moveItem(at: p, to: dest) } catch { left += 1 }
+        }
+        return left
+    }
+
     /// Deletes everything, puts the app (and optionally the notes) in the Trash, then quits.
     @MainActor
     static func run(_ model: AppModel, removeNotes: Bool) {
@@ -78,17 +96,18 @@ enum Uninstaller {
         let models = modelFiles(model)
         let notes = model.settings.notesFolder
         Engine.log("uninstall (notes: \(removeNotes))")
+        // Recordings without notes yet (waiting, or that failed) are in the engine folder, which goes. They
+        // join the notes first: kept with them, or in the Trash with them. If some can't, nothing is removed.
+        let left = saveRecordings(from: AppModel.workDir, to: notes)
+        guard left == 0 else {
+            model.show(tr("%@ meeting(s) couldn't be moved — they're still in %@.", "\(left)", AppModel.workDir.path))
+            return
+        }
 
         try? SMAppService.mainApp.unregister()
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         UNUserNotificationCenter.current().removeAllDeliveredNotifications()
         for url in models { try? fm.removeItem(at: url) }
-        // Recordings not processed yet live in the engine folder: keep them if the notes stay.
-        if !removeNotes, let pending = try? fm.contentsOfDirectory(at: AppModel.workDir, includingPropertiesForKeys: nil),
-           !pending.isEmpty {
-            try? fm.createDirectory(at: notes, withIntermediateDirectories: true)
-            for p in pending { try? fm.moveItem(at: p, to: notes.appendingPathComponent(p.lastPathComponent)) }
-        }
         try? fm.removeItem(at: Engine.support)
         if removeNotes { try? fm.trashItem(at: notes, resultingItemURL: nil) }
         if let domain = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: domain) }

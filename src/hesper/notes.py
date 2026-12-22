@@ -175,5 +175,5 @@ def render_markdown(notes: dict, duration_text: str) -> str:
             out += [f"  - {line['speaker']}: {line['text']}" for line in h.get("lines", [])]
         out.append("")
     if notes.get("my_notes"):
-        out += ["## My notes", "", notes["my_notes"], ""]
+        out += ["## What you typed" if typed else "## My notes", "", notes["my_notes"], ""]
     return "\n".join(out)

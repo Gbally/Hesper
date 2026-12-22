@@ -58,6 +58,34 @@ def test_dates():
 
 # ---------------------------------------------------------------- to-dos
 
+def test_numbers_that_look_like_dates():
+    """A phone or ticket number said in a meeting isn't a date (it stopped the notes), and the 29th of
+    February asked for after it has passed is next year's last day of February."""
+    for text in ["0123-45-67", "2026-31-12", "2026-02-30", "in 99999999 days", "12-2026-10-30-4"]:
+        assert parse_due(text, D) is None, (text, parse_due(text, D))
+    assert str(parse_due("2026-10-30", D)) == str(parse_due("by 2026-10-30.", D)) == "2026-10-30"
+    leap = date(2028, 5, 1)
+    for text in ["2月29日", "29/02", "29 February", "29 février"]:
+        assert str(parse_due(text, leap)) == "2029-02-28", (text, parse_due(text, leap))
+    line = "[00:00:05] Ana: I'll call the supplier back on 0123-45-67."
+    raw = json.dumps({"owner": "Ana", "task": "Call the supplier back", "due": "", "at": "00:00:05",
+                      "quote": "I'll call the supplier back on 0123-45-67."})
+    assert [(a["owner"], a["due"]) for a in sm.check_actions(raw, line, D)] == [("Ana", "")]
+
+
+def test_any_text_as_a_date():
+    """Whatever is said, looking for a date in it never fails."""
+    import random
+
+    rng = random.Random(7)
+    pieces = ["0", "00", "29", "31", "99", "2026", "9999", "0000", "/", ".", "-", " ", "月", "日", "mars", "feb", "in", "dans",
+              "days", "mois", "next", "friday", "end of month", "2月", "29日", "30/02", "13/13", "th", "de", "may"]
+    for meeting in (D, date(2028, 2, 29), date(2026, 12, 31), date(2028, 5, 1)):
+        for _ in range(20000):
+            text = "".join(rng.choice(pieces) + rng.choice(["", " "]) for _ in range(rng.randint(1, 6)))
+            parse_due(text, meeting)  # raises: the test fails
+
+
 def test_check_actions_owners():
     tr = """[00:01:54] Guillaume: We can do a remote training in November. Nadia, could you propose two dates to Julia?
 [00:02:03] Nadia: Of course, I'll send two dates by Friday.
@@ -248,6 +276,46 @@ def test_import():
         assert speakers("granola.txt", "Guillaume") == ["Guillaume", "Speaker 1"]
         assert speakers("be.txt") == ["Sarah"]
         assert speakers("teams.docx") == ["Ana Lima"]
+
+
+def test_import_same_speaker_later():
+    """Lines of the same person stay together, unless minutes passed (their time is what the notes
+    give) or the line is getting long: a one-voice transcript came out as a single line."""
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "a.txt"
+        f.write_text("[00:00:05] Ana: First point.\n[00:00:08] Ana: Right after it.\n[00:10:00] Ana: Ten minutes later.\n[00:20:00] Leo: Ok.\n")
+        got = [(u.speaker, u.start, u.text) for u in read_transcript(f)]
+        assert got == [("Ana", 5, "First point. Right after it."), ("Ana", 600, "Ten minutes later."), ("Leo", 1200, "Ok.")], got
+        f.write_text("".join(f"[00:{i // 60:02d}:{i % 60:02d}] We keep talking about the same budget line here.\n" for i in range(0, 1200, 4)))
+        got = read_transcript(f)
+        assert len(got) > 10 and {u.speaker for u in got} == {"Speaker 1"} and max(len(u.text) for u in got) < 1200, len(got)
+        assert all(a.end <= b.start + 1 for a, b in zip(got, got[1:]))
+        f.write_text("Ana: One.\nAna: Two.\nLeo: Three.\n")  # no times: as before
+        assert [u.text for u in read_transcript(f)] == ["One. Two.", "Three."]
+
+
+def test_started_without_creation_time():
+    """An audio file imported on Linux: no meeting.json, and a folder without a creation time."""
+    from hesper import cli
+
+    class Folder:  # a folder as Linux describes it
+        def __truediv__(self, name):
+            return Path("/nowhere") / name
+
+        def stat(self):
+            return type("Stat", (), {"st_mtime": 1_790_000_000.0})()
+
+    assert cli.started_at(Folder()) == datetime.fromtimestamp(1_790_000_000)
+
+
+def test_files_written_whole():
+    from hesper.files import write_whole
+
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "notes.json"
+        write_whole(f, "été")
+        write_whole(f, "déjà")
+        assert f.read_text(encoding="utf-8") == "déjà" and [p.name for p in Path(tmp).iterdir()] == ["notes.json"]
 
 
 def test_session_dirs():
@@ -478,6 +546,35 @@ def test_mic_language():
         T._language_probs = real
     assert free == ["en", "fr", "en", "fr"], free
     assert leaning == ["en", "fr"], leaning  # 0.8 for 8 s isn't enough to leave English; 0.97 is
+
+
+def test_wrong_language_chosen():
+    """A call in French with only English ticked: Whisper on Windows kept nothing of the others.
+    Transcribed again in the language heard; not when words came out, nor over noise."""
+    import numpy as np
+    from hesper import transcribe as T
+    sr = 16000
+    audio = (0.2 * np.sin(np.arange(30 * sr) * 0.05)).astype(np.float32)
+    said = [T.Word(i / 2, i / 2 + 0.3, " mot", "fr") for i in range(60)]
+    asked = []
+
+    def whisper(audio, model, language, vocabulary):
+        asked.append(language)
+        return (said, "fr") if language == "fr" else ([], language or "")
+
+    real = T._language_probs, T._transcribe
+    try:
+        T._transcribe = whisper
+        T._language_probs = lambda model, small=True: (lambda clip: {"fr": 0.9, "en": 0.1})
+        assert T._transcribe_all(audio, "m", "en", "") == (said, "fr") and asked == ["en", "fr"]
+        asked.clear()
+        T._language_probs = lambda model, small=True: (lambda clip: {"fr": 0.3, "en": 0.2})  # noise
+        assert T._transcribe_all(audio, "m", "en", "") == ([], "en") and asked == ["en"]
+        asked.clear()
+        assert T._transcribe_all(audio, "m", "fr", "") == (said, "fr") and asked == ["fr"]
+        assert T._transcribe_all(audio[: 5 * sr], "m", "en", "") == ([], "en")  # too short to tell
+    finally:
+        T._language_probs, T._transcribe = real
 
 
 def test_split_caption_names():
@@ -824,6 +921,8 @@ def test_typed_notes_and_marks():
     md = render_markdown({"title": "T", "date": "2026-11-23T10:00:00", "participants": [], "highlights": h,
                           "my_notes": "Budget"}, "5:00")
     assert "## Marked moments" in md and "- **00:02:30**" in md and "## My notes" in md, md
+    md = render_markdown({"title": "T", "date": "2026-11-23T10:00:00", "kind": "notepad", "my_notes": "Budget"}, "")
+    assert "## What you typed\n\nBudget" in md and "## My notes" not in md, md  # a notepad: as the apps call it
 
 
 def test_follow_up_first_person():

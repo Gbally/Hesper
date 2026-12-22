@@ -203,6 +203,7 @@ sealed class TrayApp
             rec.Dispose();
         }
         model.Player.Stop();
+        EngineRunner.StopAll();
         Platform.KeepAwake(false);
         hotkey.Dispose();
         markKey.Dispose();

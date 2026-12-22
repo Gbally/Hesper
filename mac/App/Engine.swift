@@ -90,9 +90,11 @@ enum Engine {
         }
         err.fileHandleForReading.readabilityHandler = { h in _ = errLines.feed(h.availableData) }
 
+        let stopper = Stopper(process)
         return await withTaskCancellationHandler {
             await withCheckedContinuation { cont in
                 process.terminationHandler = { p in
+                    Running.remove(stopper)
                     out.fileHandleForReading.readabilityHandler = nil
                     err.fileHandleForReading.readabilityHandler = nil
                     let rest = outLines.feed(out.fileHandleForReading.readDataToEndOfFile()) + outLines.flush()
@@ -106,14 +108,30 @@ enum Engine {
                     let memory = errLines.recent.contains { line in memorySigns.contains { line.contains($0) } }
                     cont.resume(returning: Result(ok: p.terminationStatus == 0, errorTail: tail, outOfMemory: memory))
                 }
+                Running.add(stopper)
                 do { try process.run() } catch {
+                    Running.remove(stopper)
                     log("could not start \(exe.path): \(error.localizedDescription)")
                     cont.resume(returning: Result(ok: false, errorTail: error.localizedDescription))
                 }
             }
-        } onCancel: { [stopper = Stopper(process)] in
+        } onCancel: {
             stopper.stop()
         }
+    }
+
+    /// Hesper quits: the engine stops with it. Left alone it would keep a model of several GB at
+    /// work, and Hesper opened again would start a second one. The meeting is processed again then.
+    static func stopAll() { Running.stopAll() }
+
+    /// The processes running now, for `stopAll`.
+    private enum Running {
+        private static let lock = NSLock()
+        nonisolated(unsafe) private static var all: [Stopper] = []
+
+        static func add(_ s: Stopper) { lock.lock(); defer { lock.unlock() }; all.append(s) }
+        static func remove(_ s: Stopper) { lock.lock(); defer { lock.unlock() }; all.removeAll { $0 === s } }
+        static func stopAll() { lock.lock(); defer { lock.unlock() }; all.forEach { $0.stop() } }
     }
 
     /// Lets the cancellation handler (which may run on any thread) stop the process: Process is
@@ -148,8 +166,15 @@ enum Engine {
         let llm = s.llmModel ?? ModelCatalog.recommended(catalog.notes, for: .current)?.repo ?? "mlx-community/Qwen3-8B-4bit"
         let whisper = s.whisperModel ?? ModelCatalog.recommended(catalog.speech, for: .current)?.repo
             ?? "mlx-community/whisper-large-v3-turbo"
+        // A TOML string: a line break pasted in a field, say, is escaped too (the engine couldn't read the file).
         func q(_ v: String) -> String {
-            "\"" + v.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
+            var out = ""
+            for c in v.unicodeScalars {
+                if c == "\\" || c == "\"" { out += "\\" }
+                if CharacterSet.controlCharacters.contains(c), c.value < 0x10000 { out += String(format: "\\u%04X", c.value); continue }
+                out.unicodeScalars.append(c)
+            }
+            return "\"" + out + "\""
         }
         let toml = """
         notes_dir = \(q(s.notesFolder.path))

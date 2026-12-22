@@ -15,6 +15,23 @@ static class EngineRunner
     /// What Python, CUDA and llama.cpp print when a model doesn't fit in memory.
     static readonly string[] MemorySigns = ["out of memory", "OutOfMemory", "MemoryError", "cudaMalloc", "failed to allocate", "Insufficient Memory", "Not enough memory"];
 
+    /// The processes running now (the engine, uv), for StopAll.
+    static readonly HashSet<Process> running = [];
+
+    /// Hesper is quitting: what a process gives when it is stopped by StopAll isn't a result.
+    public static bool Stopping { get; private set; }
+
+    /// Hesper quits: the engine stops with it. Left alone it would keep a model of several GB at work,
+    /// and Hesper opened again would start a second one. The meeting it was on is processed again then.
+    public static void StopAll()
+    {
+        Stopping = true;
+        lock (running)
+            foreach (var p in running)
+                try { p.Kill(true); }
+                catch (Exception e) when (e is InvalidOperationException or System.ComponentModel.Win32Exception or AggregateException) { }
+    }
+
     public static Dictionary<string, string?> Environment()
     {
         var windows = OperatingSystem.IsWindows();
@@ -80,10 +97,15 @@ static class EngineRunner
             Paths.WriteLog($"could not start {exe}: {e.Message}");
             return new(false, e.Message);
         }
-        p.BeginOutputReadLine();
-        p.BeginErrorReadLine();
-        using (cancel.Register(() => { try { p.Kill(true); } catch (InvalidOperationException) { } }))
-            await p.WaitForExitAsync(CancellationToken.None);
+        lock (running) running.Add(p);
+        try
+        {
+            p.BeginOutputReadLine();
+            p.BeginErrorReadLine();
+            using (cancel.Register(() => { try { p.Kill(true); } catch (InvalidOperationException) { } }))
+                await p.WaitForExitAsync(CancellationToken.None);
+        }
+        finally { lock (running) running.Remove(p); }
         string[] tail;
         lock (errors) tail = [.. errors];
         Paths.WriteLog($"{Path.GetFileName(exe)} {string.Join(' ', info.ArgumentList.Take(3))} → exit {p.ExitCode}"

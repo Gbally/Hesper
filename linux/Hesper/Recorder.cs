@@ -281,11 +281,11 @@ static class Pulse
             foreach (var a in args) info.ArgumentList.Add(a);
             info.Environment["LC_ALL"] = "C";
             using var p = Process.Start(info)!;
-            var output = p.StandardOutput.ReadToEnd();
-            p.WaitForExit(5000);
-            return output;
+            var output = p.StandardOutput.ReadToEndAsync();
+            if (!output.Wait(5000)) { p.Kill(); return null; }  // a sound server that doesn't answer
+            return output.Result;
         }
-        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { return null; }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException or AggregateException) { return null; }
     }
 }
 

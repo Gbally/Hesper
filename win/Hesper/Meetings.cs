@@ -177,14 +177,16 @@ static class Meetings
 
     /// The to-dos ticked off, all at once (after editing the list, the ticks follow their to-dos).
     public static void SetAllDone(string folder, IEnumerable<int> done) =>
-        File.WriteAllText(Path.Combine(folder, "todo.json"), JsonSerializer.Serialize(done.Distinct().Order().ToList()));
+        Paths.WriteWhole(Path.Combine(folder, "todo.json"), JsonSerializer.Serialize(done.Distinct().Order().ToList()));
 
-    /// Sets one field of meeting.json (the template, the duration…).
-    public static void SetInfo(string folder, string key, JsonNode? value)
+    /// Sets one field of meeting.json (the template, the duration…), or several at once.
+    public static void SetInfo(string folder, string key, JsonNode? value) => SetInfo(folder, (key, value));
+
+    public static void SetInfo(string folder, params (string Key, JsonNode? Value)[] fields)
     {
         var info = Read(folder, "meeting.json") as JsonObject ?? [];
-        info[key] = value;
-        File.WriteAllText(Path.Combine(folder, "meeting.json"), info.ToJsonString());
+        foreach (var (key, value) in fields) info[key] = value;
+        Paths.WriteWhole(Path.Combine(folder, "meeting.json"), info.ToJsonString());
     }
 
     /// Notes edited in the meeting window. The model's own notes are kept once, at the first edit
@@ -196,7 +198,7 @@ static class Meetings
         if (File.Exists(path) && !File.Exists(original)) File.Copy(path, original);
         var notes = Read(folder, "notes.json") as JsonObject ?? [];
         foreach (var (k, v) in edited) notes[k] = v?.DeepClone();
-        File.WriteAllText(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+        Paths.WriteWhole(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     }
 
     /// A possible to-do (one the check doubted): added at the end of the to-do list (the ticks keep their
@@ -214,7 +216,7 @@ static class Meetings
             if (notes["actions"] is not JsonArray actions) notes["actions"] = actions = new JsonArray();
             actions.Add(item);
         }
-        File.WriteAllText(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+        Paths.WriteWhole(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     }
 
     /// Removes one to-do; the ticks of the ones after it move up with them.
@@ -225,9 +227,9 @@ static class Meetings
         var original = Path.Combine(folder, "notes.original.json");
         if (!File.Exists(original)) File.Copy(path, original);
         actions.RemoveAt(index);
-        File.WriteAllText(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+        Paths.WriteWhole(path, notes.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
         var done = Done(folder).Where(i => i != index).Select(i => i > index ? i - 1 : i).ToList();
-        File.WriteAllText(Path.Combine(folder, "todo.json"), JsonSerializer.Serialize(done));
+        Paths.WriteWhole(Path.Combine(folder, "todo.json"), JsonSerializer.Serialize(done));
     }
 
     /// The names guessed from the calendar, still to be confirmed.

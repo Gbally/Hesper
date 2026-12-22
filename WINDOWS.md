@@ -268,8 +268,34 @@ does**:
 - `.github/workflows/linux.yml` builds the Windows app on every push touching these files, so a
   change that breaks either app shows there.
 
-Worth porting back to Windows one day: after an update the new Hesper.exe may start while the old one
-still holds the single-instance mutex and quit at once (Linux waits for it: `--after-update`).
+### Next: 0.7.6, fixes (code review of 2026-12-21, checked in the code)
+
+What changed for Windows and Linux (shared code) — **written on the Mac, not compiled there**:
+- **Queue** (AppModel.cs `RunJobs` / `RunJob` / `JobFailed`): an error of Hesper's own after a job (a file in
+  use, an answer that can't be read) used to stop the queue until a restart. Now it's said and the next job runs.
+- **Remove Hesper** (`SaveRecordings`): recordings without notes yet are in Hesper's own folder and were deleted
+  with it. They now move to the notes folder first; if one can't, nothing is removed and a notification says so.
+- **Quitting stops the engine** (`EngineRunner.StopAll`), so that a Hesper opened again doesn't run a second one.
+- **After an update** (Program.cs): the new exe waits up to 20 s for the old one to quit (`--after-update`), as on Linux.
+- **Files written whole** (`Paths.WriteWhole`: a `.tmp` beside, then a move): settings.json, config.toml, meeting.json,
+  notes.json, todo.json, voices.json. The notepad writes meeting.json once per save, not twice.
+- nvidia-smi and pactl can't block Hesper any more; a line break pasted in a setting no longer breaks config.toml;
+  the "in 5 min" brief shows for each meeting of a series, not only the first since Hesper started; Linux: meetings
+  move to a notes folder on another drive.
+- **Engine**: a number like "0123-45-67" said in a meeting was read as a date and stopped the notes; an audio file
+  imported on Linux stopped at the end, with nothing kept; imported texts keep their times (one speaker's lines were
+  all joined); with a single wrong language chosen, a track that comes out almost empty is transcribed again in the
+  language heard; notes.md of a notepad says "What you typed".
+
+Test on the PC, then release:
+1. Build, 0 errors; `eval\test_rules.py`.
+2. Quit Hesper while it makes notes: no python.exe or llama-server.exe left (Task Manager). Open it again: the meeting
+   is processed.
+3. In a test setup (HESPER_HOME), with a recording not processed yet: Settings → Privacy → Remove Hesper → the recording
+   is in the notes folder. **Not with the real setup.**
+4. Languages = English only, then a short call in French: the others' lines are there (the 0.7.4 test call that lost them).
+5. Type in a notepad, tick to-dos, change settings, with the notes folder in OneDrive: nothing lost, no `.tmp` file left.
+6. The update restart can only be seen from 0.7.6 on (the exe updated to does the waiting).
 
 ### Next: 0.7.5 on all three platforms (asked 2026-12-11)
 

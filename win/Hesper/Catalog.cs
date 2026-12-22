@@ -23,13 +23,14 @@ static class Hardware
             {
                 using var p = Process.Start(new ProcessStartInfo(smi, "--query-gpu=name,memory.total --format=csv,noheader,nounits")
                     { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true })!;
-                var line = p.StandardOutput.ReadLine() ?? "";
-                p.WaitForExit(5000);
+                var read = p.StandardOutput.ReadLineAsync();
+                if (!read.Wait(20_000)) { p.Kill(); return null; }  // a driver that doesn't answer (its first start can take seconds): as without a GPU
+                var line = read.Result ?? "";
                 var i = line.LastIndexOf(',');
                 if (i > 0 && double.TryParse(line[(i + 1)..].Trim(), System.Globalization.CultureInfo.InvariantCulture, out var mib))
                     gpu = (line[..i].Trim(), mib / 1024);
             }
-            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException or AggregateException) { }
             return gpu;
         }
     }

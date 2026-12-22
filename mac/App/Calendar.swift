@@ -117,7 +117,7 @@ final class CalendarService {
     }
 
     /// Adds to-dos to the default Reminders list. Returns how many were added.
-    func addReminders(_ items: [ActionItem], meetingTitle: String) async -> Int? {
+    @MainActor func addReminders(_ items: [ActionItem], meetingTitle: String) async -> Int? {
         guard await requestReminders(), let list = store.defaultCalendarForNewReminders() else { return nil }
         var added = 0
         for item in items {

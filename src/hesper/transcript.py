@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from .diarize import Turn
+from .files import write_whole
 from .transcribe import Word
 
 PAUSE_SPLIT = 2.0  # start a new paragraph after this many seconds of silence
@@ -296,7 +297,7 @@ def to_plain(utterances: list[Utterance]) -> str:
 
 
 def save_json(utterances: list[Utterance], path: Path, meta: dict) -> None:
-    path.write_text(json.dumps({**meta, "utterances": [asdict(u) for u in utterances]}, indent=1, ensure_ascii=False))
+    write_whole(path, json.dumps({**meta, "utterances": [asdict(u) for u in utterances]}, indent=1, ensure_ascii=False))
 
 
 def load_json(path: Path) -> tuple[list[Utterance], dict]:

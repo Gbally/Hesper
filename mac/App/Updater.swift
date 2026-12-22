@@ -145,6 +145,20 @@ final class Updater: ObservableObject {
         }
     }
 
+    /// $1: the running Hesper's process, $2: the new app, $3: where the current one is. The new app is
+    /// copied beside the current one first: a copy that fails (a full disk…) leaves the current one
+    /// as it was, and Hesper always opens again.
+    private static let swapScript = """
+        while kill -0 "$1" 2>/dev/null; do sleep 0.2; done
+        new="$3.new"; old="$3.old"
+        rm -rf "$new" "$old"
+        if /usr/bin/ditto "$2" "$new" && mv "$3" "$old"; then
+          if mv "$new" "$3"; then rm -rf "$old"; else mv "$old" "$3"; fi
+        fi
+        rm -rf "$new"
+        /usr/bin/open "$3"
+        """
+
     /// Replaces the running app once it has quit, then opens the new one.
     private static func swapAndRelaunch(with staged: URL) throws {
         let current = Bundle.main.bundleURL
@@ -153,13 +167,9 @@ final class Updater: ObservableObject {
             NSWorkspace.shared.activateFileViewerSelecting([staged])
             throw UpdateError(tr("Drag the new Hesper from the Finder window into Applications (replace the old one)."))
         }
-        let script = """
-        while kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null; do sleep 0.2; done
-        rm -rf "\(current.path)" && /usr/bin/ditto "\(staged.path)" "\(current.path)" && /usr/bin/open "\(current.path)"
-        """
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/sh")
-        p.arguments = ["-c", script]
+        p.arguments = ["-c", swapScript, "hesper-update", "\(ProcessInfo.processInfo.processIdentifier)", staged.path, current.path]
         try p.run()
         NSApp.terminate(nil)
     }

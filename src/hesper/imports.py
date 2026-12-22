@@ -16,6 +16,8 @@ SUFFIXES = {".vtt", ".srt", ".sbv", ".docx", ".txt", ".md"}
 
 TIME = r"(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?"  # 1:02:03.456, 02:03, 0:03
 WPM = 150  # speaking pace used when the file has no times
+GAP = 10.0  # the same speaker after this many seconds of silence: a new line, when the file only says when lines start
+LONG = 900  # characters (~1 minute) after which a speaker's line ends at the next sentence: the notes give each line's time
 
 
 def _seconds(h, m, s, ms=None) -> float:
@@ -150,15 +152,23 @@ def _lines(text: str) -> list[Utterance]:
 
 
 def _join(utts: list[Utterance]) -> list[Utterance]:
-    """Consecutive pieces of the same speaker (subtitle cues cut mid-sentence) become one line;
-    a speaker never named keeps the previous one's, or "Speaker 1"."""
+    """Consecutive pieces of the same speaker (subtitle cues cut mid-sentence) become one line, unless
+    they paused or have been talking for a while; a speaker never named keeps the previous one's, or
+    "Speaker 1"."""
     out: list[Utterance] = []
+    until = -1.0  # when the last piece ended: said by the file, or about (from its start and its words)
     for u in utts:
         if not u.speaker:
             u.speaker = out[-1].speaker if out else "Speaker 1"
-        if out and out[-1].speaker == u.speaker and (u.start < 0 or out[-1].end < 0 or u.start - out[-1].end < 2.0):
-            out[-1].text += " " + u.text
-            out[-1].end = u.end if u.end >= 0 else out[-1].end
+        last = out[-1] if out else None
+        paused = u.start >= 0 and until >= 0 and u.start - until >= (2.0 if last.end >= 0 else GAP)
+        size = len(last.text) if last else 0
+        long = size >= LONG and last.text.endswith((".", "!", "?", "…", "。", "？", "！")) or size >= 2 * LONG
+        said = len(u.text.split()) / WPM * 60
+        until = u.end if u.end >= 0 else u.start + said if u.start >= 0 else until + said if until >= 0 else -1.0
+        if last and last.speaker == u.speaker and not paused and not long:
+            last.text += " " + u.text
+            last.end = u.end if u.end >= 0 else last.end
         else:
             out.append(u)
     return out

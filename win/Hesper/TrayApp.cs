@@ -182,6 +182,7 @@ sealed class TrayApp : ApplicationContext
             rec.Dispose();
         }
         model.Player.Stop();
+        EngineRunner.StopAll();
         tray.Visible = false;
         ExitThread();
     }

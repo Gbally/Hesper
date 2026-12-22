@@ -49,6 +49,10 @@ static class Program
         var instance = Environment.GetEnvironmentVariable("HESPER_HOME") == null ? "" : "-" + Convert.ToHexString(
             System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Paths.Home.ToLowerInvariant())))[..12];
         using var single = new Mutex(true, @"Local\Hesper" + instance, out var first);
+        // After an update the new Hesper starts while the old one quits: wait for it
+        if (!first && args.Contains("--after-update"))
+            try { first = single.WaitOne(TimeSpan.FromSeconds(20)); }
+            catch (AbandonedMutexException) { first = true; }  // the old one quit without letting go: ours now
         // hesper://… (Windows starts Hesper.exe with the link): to the running Hesper, or handled once started
         var link = args.FirstOrDefault(a => a.StartsWith("hesper:", StringComparison.OrdinalIgnoreCase));
         if (!first)

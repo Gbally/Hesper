@@ -44,6 +44,11 @@ def _month_end(d: date) -> date:
     return nxt - timedelta(days=1)
 
 
+def _next_year(d: date) -> date:
+    """The same day a year later (28 February for a 29th: that year has none)."""
+    return date(d.year + 1, d.month, 28 if (d.month, d.day) == (2, 29) else d.day)
+
+
 def _next_weekday(base: date, wd: int, skip_week: bool = False) -> date:
     days = (wd - base.weekday()) % 7 or 7  # "Wednesday" said on a Wednesday = next week's
     # "next Friday" said on a Monday is the Friday after this one; but "next Wednesday" said on a
@@ -64,7 +69,7 @@ def _chinese_japanese(t: str, meeting: date) -> date | None:
     if m and 1 <= int(m[1]) <= 12 and int(m[2]) >= 1:
         first = date(meeting.year, int(m[1]), 1)
         d = min(first + timedelta(days=int(m[2]) - 1), _month_end(first))
-        return d if d >= meeting - timedelta(days=30) else date(d.year + 1, d.month, d.day)
+        return d if d >= meeting - timedelta(days=30) else _next_year(d)
     if re.search(r"明日|明天", t):  # before "today": "明日の午後" is tomorrow afternoon
         return meeting + timedelta(days=1)
     if re.search(r"今日|今天|本日|今晚|今夜|今朝", t):
@@ -89,9 +94,12 @@ def parse_due(text: str, meeting: date) -> date | None:
         return None
     t = re.sub(r"[*_()]", " ", t)
 
-    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", t)
+    m = re.search(r"(?<![\d-])(20\d\d)-(\d{2})-(\d{2})(?![\d-])", t)
     if m:
-        return date(int(m[1]), int(m[2]), int(m[3]))
+        try:
+            return date(int(m[1]), int(m[2]), int(m[3]))
+        except ValueError:
+            pass  # a phone or ticket number that only looks like a date ("2026-31-12")
     cjk = _chinese_japanese(t, meeting)
     if cjk:
         return cjk
@@ -105,7 +113,7 @@ def parse_due(text: str, meeting: date) -> date | None:
         return meeting + timedelta(days=1)  # Spanish "mañana" is also "morning", German "Morgen" too
     m = re.search(r"\b(?:in|dans|en|dentro de|em|daqui a|tra|fra) (\d+|[a-zêé]+) (day|week|month|jour|semaine|mois|"
                   r"d[ií]a|semana|mes|tag|woche|monat|dia|m[eê]s|giorn|settiman|mes)", t)
-    if m and (m[1].isdigit() or m[1] in NUMBERS):
+    if m and (m[1] in NUMBERS or m[1].isdigit() and int(m[1]) <= 1000):
         n = int(m[1]) if m[1].isdigit() else NUMBERS[m[1]]
         unit = m[2]
         days = 7 if unit.startswith(("week", "semai", "seman", "woch", "settim")) else 30 if unit.startswith(("mo", "me", "mê")) else 1
@@ -130,9 +138,9 @@ def parse_due(text: str, meeting: date) -> date | None:
     m = re.search(r"\b(\d{1,2})(?:st|nd|rd|th|er|º|\.)?\s+(?:of\s+|de\s+)?([a-zà-ü]+)", t) or None
     m2 = re.search(r"\b([a-zà-ü]+)\s+(\d{1,2})(?:st|nd|rd|th)?\b", t)
     for day_s, mon_s in ([(m[1], m[2])] if m else []) + ([(m2[2], m2[1])] if m2 else []):
-        if mon_s in MONTHS:
+        if mon_s in MONTHS and int(day_s) >= 1:
             d = date(meeting.year, MONTHS[mon_s], min(int(day_s), 28 if MONTHS[mon_s] == 2 else 30 if MONTHS[mon_s] in (4, 6, 9, 11) else 31))
-            return d if d >= meeting - timedelta(days=30) else d.replace(year=d.year + 1)
+            return d if d >= meeting - timedelta(days=30) else _next_year(d)
     # 30/10 or 30.10 (day first, European)
     m = re.search(r"\b(\d{1,2})[/.](\d{1,2})(?:[/.](\d{2,4}))?\b", t)
     if m:
@@ -145,7 +153,7 @@ def parse_due(text: str, meeting: date) -> date | None:
                 d = date(year, mm, dd)
             except ValueError:
                 return None
-            return d if m[3] or d >= meeting - timedelta(days=30) else d.replace(year=d.year + 1)
+            return d if m[3] or d >= meeting - timedelta(days=30) else _next_year(d)
 
     # "Friday", "next Friday", "by Thursday", "vendredi prochain", "el próximo viernes", "nächsten Freitag"
     found = [(m.start(), -len(word), word, wd) for word, wd in WEEKDAYS.items() for m in re.finditer(rf"\b{word}\b", t)]

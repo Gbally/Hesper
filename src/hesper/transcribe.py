@@ -71,6 +71,38 @@ def speech_pieces(audio: np.ndarray, relative: float = 0.04) -> list[tuple[float
 def _transcribe_all(audio: np.ndarray, model: str, language: str, vocabulary: str,
                     prefer: str = "") -> tuple[list[Word], str]:
     langs = parse_languages(language)
+    words, lang = _transcribe_in(langs, audio, model, vocabulary, prefer)
+    other = _other_language(audio, model, langs, words) if langs else ""
+    if other:
+        print(f"   hardly a word in {', '.join(langs)}, it sounds like {other}: transcribing again", flush=True)
+        again, _ = _transcribe(audio, model, other, vocabulary)
+        if len(again) > len(words):
+            return again, other
+    return words, lang
+
+
+def _other_language(audio: np.ndarray, model: str, langs: list[str], words: list[Word]) -> str:
+    """The language really spoken, when the ones chosen in Settings left a track with speech almost
+    empty: a call in French with only English ticked lost everything the others said (Windows)."""
+    regions = speech_regions(audio)
+    spoken = sum(e - s for s, e in regions)
+    if spoken < 10 or len(words) >= 0.5 * spoken:  # people say 2 to 3 words a second
+        return ""
+    clips = sorted(((s, min(e, s + 20)) for s, e in regions if e - s >= 1.5), key=lambda c: c[0] - c[1])[:5]
+    if not clips:
+        return ""
+    detect = _language_probs(model, small=False)  # the model in use: the small one may not be on disk
+    total: dict[str, float] = {}
+    for s, e in clips:
+        for lang, p in detect(audio[int(s * SR): int(e * SR)]).items():
+            total[lang] = total.get(lang, 0) + float(p) / len(clips)
+    best = max(total, key=total.get)
+    return best if best not in langs and total[best] >= 0.6 else ""  # noise is no language for sure
+
+
+def _transcribe_in(langs: list[str], audio: np.ndarray, model: str, vocabulary: str,
+                   prefer: str = "") -> tuple[list[Word], str]:
+    """Transcribes in the languages allowed (none: Whisper tells)."""
     if len(langs) <= 1:
         return _transcribe(audio, model, langs[0] if langs else None, vocabulary)
 
@@ -255,20 +287,22 @@ def _language_id_model(fallback: str):
     return _language_id
 
 
-def _language_probs(model_path: str):
-    """A function: a clip → {language: probability}, with the small detection model."""
+def _language_probs(model_path: str, small: bool = True):
+    """A function: a clip → {language: probability}, with the small detection model (or `model_path`)."""
     from .hardware import IS_MAC
 
     if not IS_MAC:
-        small = faster_model("base")  # ~20× faster than the big one, as reliable between the allowed languages
+        whisper = faster_model("base" if small else model_path)  # base: ~20× faster, as reliable between the allowed languages
 
         def probs(clip):
-            _, _, ranked = small.detect_language(clip)
+            _, _, ranked = whisper.detect_language(clip)
             return dict(ranked)
         return probs
     import mlx.core as mx
     from mlx_whisper.audio import N_FRAMES, N_SAMPLES, log_mel_spectrogram, pad_or_trim
-    model = _language_id_model(model_path)
+    from mlx_whisper.transcribe import ModelHolder
+
+    model = _language_id_model(model_path) if small else ModelHolder.get_model(model_path, mx.float16)
 
     def probs(clip):
         mel = log_mel_spectrogram(clip, n_mels=model.dims.n_mels, padding=N_SAMPLES)
