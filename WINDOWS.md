@@ -289,6 +289,10 @@ What changed for Windows and Linux (shared code) — **written on the Mac, not c
 - **CTranslate2 4.9.0 → 4.9.4** (faster-whisper's engine; pyproject + uv.lock): on NVIDIA GPUs Whisper's timestamp
   ranges are compared right (signed token ids), the timestamp rules run in one pass (faster on CPU and GPU), the CUDA
   builds include RTX 50 cards. Measured on the Mac's CPU: `eval/asr_bench/results/2026-12-22-whisper-faster-cpu-ct2-4.9.4`.
+- **Speech without words transcribed again** (`transcribe.py`, `speech_gaps`; Mac and PC): Whisper sometimes drops a
+  whole turn. A stretch of at least 3 s of speech with no words goes through Whisper once more, on its own; its words
+  are kept only if there are at least 1 a second (over music or typing Whisper writes a word or two, not more). Not on a
+  track with hardly a word: that is a language not chosen, transcribed again in the language heard as before (test 4).
 
 Test on the PC, then release:
 1. Build, 0 errors; `eval\test_rules.py`.
@@ -303,7 +307,8 @@ Test on the PC, then release:
    words in the right places. Then the speech bench (`eval/asr_bench/README.md`; copy `eval\asr_bench\work\audio`
    from the Mac, the voices are macOS's): `bench.py run whisper-faster --device cuda --tag whisper-faster-cuda-ct2-4.9.4`,
    and the same in a separate venv with `ctranslate2==4.9.0` (`--tag whisper-faster-cuda-ct2-4.9.0`) to compare.
-   The two results folders are public: `bench.py` refuses to write a path or the PC's name; commit them.
+   Both runs include the speech transcribed again (look for "words found again" in the output; *Longest gap* in
+   `results/README.md`). The two results folders are public: `bench.py` refuses to write a path or the PC's name; commit them.
 
 ### Next: 0.7.5 on all three platforms (asked 2026-12-11)
 

@@ -3,7 +3,7 @@
  "date": "2026-12-22",
  "engine": "parakeet",
  "tag": "parakeet-8s",
- "note": "Pieces of at most 8 s instead of 25 s, to see whether shorter pieces help with meetings mixing English and French. First run, made with this script's first version (same engine code); run.json written right after, same Mac, packages and Hesper commit.",
+ "note": "Pieces of at most 8 s instead of 25 s, to see whether shorter pieces help with meetings mixing English and French. First run, made with this script's first version (same engine code); run.json written right after, same Mac, packages and Hesper commit. Renamed afterwards: the interview candidate's first name in transcripts/interview.json (the scenario was renamed on 2026-12-23, the old name being one to keep out of the repo); the scores don't change.",
  "hesper": {
   "version": "0.7.5",
   "commit": "69f39ba48f",

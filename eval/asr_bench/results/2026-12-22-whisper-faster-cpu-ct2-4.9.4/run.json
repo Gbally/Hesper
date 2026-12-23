@@ -3,7 +3,7 @@
  "date": "2026-12-22",
  "engine": "whisper-faster",
  "tag": "whisper-faster-cpu-ct2-4.9.4",
- "note": "CTranslate2 4.9.0 -> 4.9.4 (pyproject.toml/uv.lock changed, not committed yet: that is the 'modified' flag). Compare with 2026-12-22-whisper-faster-cpu-ct2-4.9.0, run right after in the same conditions.",
+ "note": "CTranslate2 4.9.0 -> 4.9.4 (pyproject.toml/uv.lock changed, not committed yet: that is the 'modified' flag). Compare with 2026-12-22-whisper-faster-cpu-ct2-4.9.0, run right after in the same conditions. Renamed afterwards: the interview candidate's first name in transcripts/interview.json (the scenario was renamed on 2026-12-23, the old name being one to keep out of the repo); the scores don't change.",
  "hesper": {
   "version": "0.7.5",
   "commit": "90967c7740",

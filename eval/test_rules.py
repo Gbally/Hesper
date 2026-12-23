@@ -577,6 +577,47 @@ def test_wrong_language_chosen():
         T._language_probs, T._transcribe = real
 
 
+def test_dropped_speech_transcribed_again():
+    """Whisper dropped a whole turn (eval/asr_bench, "Longest gap"): the stretch with speech but no words
+    goes through it once more, on its own; a short hole doesn't, nor a transcript without holes. A word or
+    two written over noise (music, typing) isn't kept: real speech gives 2 to 3 words a second. A track
+    with hardly a word is a wrong language, not a dropped turn: left alone."""
+    import numpy as np
+    from hesper import transcribe as T
+    sr = 16000
+    t = np.arange(24 * sr) / sr
+    on = (t < 5) | ((t >= 6) & (t < 12)) | ((t >= 13) & (t < 16)) | ((t >= 17) & (t < 18)) | (t >= 19)
+    audio = (0.2 * np.sin(t * 2000) * on).astype(np.float32)
+    said = [T.Word(s, s + 0.4, " mot", "fr") for part in ((0.1, 4.7), (13.0, 15.7), (19.0, 23.7))
+            for s in np.arange(*part, 0.5)]  # nothing said 6–12 (dropped), nor 17–18 (1 s: a cough)
+    gaps = T.speech_gaps(audio, said)
+    assert len(gaps) == 1 and abs(gaps[0][0] - 5.7) < 0.1 and abs(gaps[0][1] - 12.3) < 0.1, gaps
+    assert abs(gaps[0][2] - 6) < 0.1, gaps  # seconds of speech in it
+    assert T.speech_gaps(audio, said + [T.Word(s, s + 0.4, " mot", "fr") for s in np.arange(6.1, 11.6, 0.5)]) == []
+    calls, second = [], []
+
+    def whisper(clip, model, language, vocabulary):
+        calls.append((round(len(clip) / sr, 1), language))
+        return (list(said), "fr") if len(calls) % 2 else (list(second), language)
+
+    real = T._whisper
+    try:
+        T._whisper = whisper
+        second[:] = [T.Word(s, s + 0.4, " retrouvé", "fr") for s in np.arange(0.5, 6.4, 0.5)]  # 12 words in 6 s
+        words, lang = T._transcribe(audio, "m", None, "")
+        assert lang == "fr" and calls == [(24.0, None), (7.2, "fr")], calls  # the detected language, again
+        found = [round(w.start, 1) for w in words if w.text == " retrouvé"]
+        assert len(found) == 12 and found[0] == 6.2 and found[-1] <= 12.3, found
+        assert [w.start for w in words] == sorted(w.start for w in words)
+        second[:] = [T.Word(2.0, 2.3, " I", "fr"), T.Word(4.0, 4.6, " don't know.", "fr")]  # over noise
+        assert T._transcribe(audio, "m", None, "") == (said, "fr")
+        calls.clear()
+        said[:] = said[:3]  # hardly a word on the whole track: a wrong language, left to _other_language
+        assert T._transcribe(audio, "m", "en", "") == (said, "fr") and len(calls) == 1
+    finally:
+        T._whisper = real
+
+
 def test_split_caption_names():
     """A caption name cut in two by the speaker turns goes too; a stutter ("So- so") and a real name stay."""
     from hesper.transcript import drop_caption_names

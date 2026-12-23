@@ -14,8 +14,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import hesper.summarize as sm  # noqa: E402
 
-NAMES = ["Sarah", "Tom", "Aisha", "Marc", "Léa", "Theo", "Priya", "Oliver", "Nadia", "Hugo", "Emma", "Ken",
-         "Camille", "Yusuf", "Chloe", "Ben", "Fatima", "Lucas", "Mei", "Andy", "Lena", "Diego", "Inès", "Paul",
+NAMES = ["Sarah", "Tom", "Aisha", "Marc", "Léa", "Theo", "Priya", "Kofi", "Nadia", "Hugo", "Emma", "Ken",
+         "Camille", "Yusuf", "Chloe", "Ben", "Fatima", "Lucas", "Mei", "Tariq", "Lena", "Diego", "Inès", "Paul",
          "Zoe", "Raj", "Clara", "Leo", "Julia", "Omar"]
 
 # (english task said, english task for the answer, french said, french answer)

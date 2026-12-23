@@ -25,15 +25,52 @@ FALLBACK = {"en": "Samantha", "fr": "Thomas"}
 
 
 @lru_cache(maxsize=None)
-def installed() -> set[str]:
+def listing() -> list[tuple[str, str]]:
+    """The installed voices, as `say -v ?` lists them: (name, locale), e.g. ("Eddy (English (US))", "en-US")."""
     out = subprocess.run(["say", "-v", "?"], capture_output=True, text=True).stdout
     # "Eddy (English (US))   en_US    # Hello!…" — long names leave a single space before the locale
-    return {m[1].strip() for m in (re.match(r"^(.*?)\s+[a-z]{2,3}[_-][A-Za-z0-9]+\s+#", line) for line in out.splitlines()) if m}
+    found = (re.match(r"^(.*?)\s+([a-z]{2,3}[_-][A-Za-z0-9]+)\s+#", line) for line in out.splitlines())
+    return [(m[1].strip(), m[2].replace("_", "-")) for m in found if m]
+
+
+def locales() -> dict[str, str]:
+    return dict(listing())
+
+
+def installed() -> set[str]:
+    return set(locales())
+
+
+@lru_cache(maxsize=None)
+def plain_voices() -> dict[tuple[str, str], str]:
+    """(name, locale) → voice id, for the names several voices share. `say -v Tara` then takes Tara or its
+    premium voice at random, and a premium voice changes from take to take (a line can come out cut short):
+    a meeting made twice wouldn't be the same. The plain voice (compact, not super-compact) is the one that
+    made the test meetings (checked against their audio on 2026-12-23)."""
+    code = ('import AVFoundation\nfor v in AVSpeechSynthesisVoice.speechVoices() '
+            '{ print("\\(v.identifier)\\t\\(v.name)\\t\\(v.language)\\t\\(v.quality.rawValue)") }\n')
+    try:
+        out = subprocess.run(["swift", "-"], input=code, capture_output=True, text=True, timeout=300).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    voices: dict[tuple[str, str], list] = {}
+    for line in out.splitlines():
+        parts = line.split("\t")
+        if len(parts) == 4 and parts[3].isdigit():
+            ident, name, lang, quality = parts
+            voices.setdefault((name, lang), []).append(((int(quality), "super-compact" in ident), ident))
+    plain = {key: min(found)[1] for key, found in voices.items() if len(found) > 1}
+    # "com.apple.voice.Tara" begins "com.apple.voice.Tara.premium": `say` may take either, it can't be pinned
+    return {key: v for key, v in plain.items() if not any(o != v and o.startswith(v) for _, o in voices[key])}
 
 
 def voice_for(voice: str, lang: str) -> str:
-    if any(v == voice or v.startswith(voice + " (") for v in installed()):  # "Amélie" = "Amélie (French (Canada))"
-        return voice
+    full = next((v for v in locales() if v == voice or v.startswith(voice + " (")), None)  # "Amélie (French (Canada))"
+    if full:
+        key = (voice.split(" (")[0], locales()[full])
+        if sum(name == full for name, _ in listing()) > 1 and key not in plain_voices():
+            print(f"   several voices are called '{voice}' and the plain one can't be told: takes may differ")
+        return plain_voices().get(key, voice)
     fallback = FALLBACK.get(lang, "Samantha")
     print(f"   voice '{voice}' isn't installed — using '{fallback}' (Settings → Accessibility → Spoken Content adds voices)")
     return fallback

@@ -38,6 +38,8 @@ downloaded):
 - About 1–2 min per meeting and round on an M2 (8 GB); the audio is made once, the
   transcription once per meeting; rerunning only does what's missing.
 - `python eval/notes_bench/report.py ~/bench-run` prints the report again (`report.json` too).
+- `interview` changed on 2026-12-23 (the candidate renamed, Aisha's voice): a run folder (or audio copied
+  to a PC) made before holds the old audio. Delete its `interview` folder so it's made again.
 
 ## Reading the report
 

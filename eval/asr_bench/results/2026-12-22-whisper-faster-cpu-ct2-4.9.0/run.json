@@ -3,7 +3,7 @@
  "date": "2026-12-22",
  "engine": "whisper-faster",
  "tag": "whisper-faster-cpu-ct2-4.9.0",
- "note": "CTranslate2 4.9.0 again, in a separate environment, right after the 4.9.4 run and in the same conditions, to compare speeds (the first 4.9.0 run, 2026-12-22-whisper-faster-cpu, has uneven timings). 'modified': uv.lock already pins 4.9.4, not committed yet.",
+ "note": "CTranslate2 4.9.0 again, in a separate environment, right after the 4.9.4 run and in the same conditions, to compare speeds (the first 4.9.0 run, 2026-12-22-whisper-faster-cpu, has uneven timings). 'modified': uv.lock already pins 4.9.4, not committed yet. Renamed afterwards: the interview candidate's first name in transcripts/interview.json (the scenario was renamed on 2026-12-23, the old name being one to keep out of the repo); the scores don't change.",
  "hesper": {
   "version": "0.7.5",
   "commit": "90967c7740",

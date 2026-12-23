@@ -144,6 +144,50 @@ def _keep(text: str, start: float, end: float, no_speech: float, logprob: float,
 
 
 def _transcribe(audio, model, language, vocabulary) -> tuple[list[Word], str]:
+    """Whisper, then once more over the stretches with speech where it wrote nothing. It sometimes
+    drops a whole turn (10–20 s): hallucination_silence_threshold throws away a window that ended
+    with an invented "…", or a sentence is skipped (eval/asr_bench, "Longest gap")."""
+    words, lang = _whisper(audio, model, language, vocabulary)
+    if len(words) < 0.5 * sum(e - s for s, e in speech_regions(audio)):
+        return words, lang  # hardly a word: not a dropped turn but the wrong language (_other_language)
+    gaps = speech_gaps(audio, words)
+    if not gaps:
+        return words, lang
+    print(f"   {sum(e - s for s, e, _ in gaps):.0f} s of speech without words: transcribing it again", flush=True)
+    short, original = condense(audio, [(s, e) for s, e, _ in gaps])
+    again, _ = _whisper(short, model, language or lang, vocabulary)
+    for w in again:
+        w.start, w.end = original(w.start, w.end)  # stays within its stretch
+    # Over noise (music, typing, a hum) Whisper may write a word or two ("I don't know."): a stretch's
+    # words count only if there are as many as speech has (2 to 3 a second; at least 1 is asked).
+    found = []
+    for s, e, speech in gaps:
+        inside = [w for w in again if s <= w.start <= e]
+        if len(inside) >= speech:
+            found += inside
+    print(f"   {len(found)} words found again", flush=True)
+    return sorted(words + found, key=lambda w: w.start), lang
+
+
+def speech_gaps(audio: np.ndarray, words: list[Word], least: float = 3.0) -> list[tuple[float, float, float]]:
+    """Stretches between two words (or before the first, after the last) holding at least `least`
+    seconds of speech: [(start, end, seconds of speech)], cut to the speech in them. Whisper's dropped
+    turns hold 10–20 s; the holes of a normal transcript, under 2 s (measured on eval/asr_bench)."""
+    total = len(audio) / SR
+    regions = speech_regions(audio)
+    edges = [0.0] + [t for w in sorted(words, key=lambda w: w.start) for t in (w.start, w.end)] + [total]
+    gaps = []
+    for s, e in zip(edges[::2], edges[1::2]):
+        inside = [(max(a, s), min(b, e)) for a, b in regions if b > s and a < e]
+        # a bit of speech against a word is that word's own end (its timing stops a little early)
+        inside = [(a, b) for a, b in inside if b - a >= 0.5 or s < a and b < e]
+        speech = sum(b - a for a, b in inside)
+        if speech >= least:
+            gaps.append((max(s, inside[0][0] - 0.3), min(e, inside[-1][1] + 0.3), speech))
+    return gaps
+
+
+def _whisper(audio, model, language, vocabulary) -> tuple[list[Word], str]:
     from .hardware import IS_MAC
 
     if not IS_MAC:

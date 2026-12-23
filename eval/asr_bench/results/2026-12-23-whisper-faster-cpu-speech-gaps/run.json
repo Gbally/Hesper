@@ -1,0 +1,125 @@
+{
+ "bench": 1,
+ "date": "2026-12-23",
+ "engine": "whisper-faster",
+ "tag": "whisper-faster-cpu-speech-gaps",
+ "note": "Speech with no words transcribed again (transcribe.speech_gaps, not committed yet: that is the 'modified' flag). The interview meeting's audio was made again (candidate renamed; Aisha's voice Tessa instead of Tara, which can't be pinned): compare interview only with runs made from 2026-12-23 on. CTranslate2 4.9.4: compare with 2026-12-22-whisper-faster-cpu-ct2-4.9.4.",
+ "hesper": {
+  "version": "0.7.5",
+  "commit": "d8985c332c",
+  "modified": true
+ },
+ "model": {
+  "name": "large-v3-turbo",
+  "repo": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+  "revision": null,
+  "language_id": {
+   "name": "base",
+   "repo": "Systran/faster-whisper-base",
+   "revision": null
+  },
+  "device": "cpu/int8"
+ },
+ "settings": {
+  "languages": "the meeting's own + en (en,fr for engine)",
+  "silence_threshold": true
+ },
+ "packages": {
+  "python": "3.12.15",
+  "faster-whisper": "1.2.1",
+  "ctranslate2": "4.9.4",
+  "numpy": "2.5.5"
+ },
+ "machine": {
+  "arch": "arm64",
+  "os": "macOS 27.0.1",
+  "chip": "Apple M2",
+  "ram_gb": 8
+ },
+ "voices_missing": [],
+ "timing": {
+  "load_s": 9.1,
+  "audio_s": 5212.2,
+  "time_s": 2212.6,
+  "x_realtime": 2.4,
+  "peak_rss_gb": 2.03,
+  "mlx_peak_gb": null
+ },
+ "meetings": {
+  "standup": {
+   "audio_s": 185.9,
+   "time_s": 47.6,
+   "audio_sha256": "0acd8a986b84eb44"
+  },
+  "one_on_one": {
+   "audio_s": 189.6,
+   "time_s": 84.5,
+   "audio_sha256": "09e4fabaa36bdb92"
+  },
+  "client": {
+   "audio_s": 237.3,
+   "time_s": 86.4,
+   "audio_sha256": "24028618401d7f0d"
+  },
+  "workshop": {
+   "audio_s": 260.3,
+   "time_s": 145.9,
+   "audio_sha256": "434e73f177ade64e"
+  },
+  "interview": {
+   "audio_s": 685.7,
+   "time_s": 284.1,
+   "audio_sha256": "d089d19721fade8b"
+  },
+  "allhands": {
+   "audio_s": 569.6,
+   "time_s": 213.0,
+   "audio_sha256": "449c0f63c57d7629"
+  },
+  "revue_projet": {
+   "audio_s": 186.7,
+   "time_s": 82.8,
+   "audio_sha256": "7e0b02288a84ddfb"
+  },
+  "client_bilingue": {
+   "audio_s": 186.7,
+   "time_s": 81.3,
+   "audio_sha256": "6a0aad4497d74bdc"
+  },
+  "pipeline": {
+   "audio_s": 182.4,
+   "time_s": 66.0,
+   "audio_sha256": "072354e1693341f4"
+  },
+  "retro": {
+   "audio_s": 174.2,
+   "time_s": 79.7,
+   "audio_sha256": "0d04a4d31fd82ab3"
+  },
+  "proyecto_es": {
+   "audio_s": 149.5,
+   "time_s": 68.4,
+   "audio_sha256": "b5f19feb52b648b2"
+  },
+  "kunde_de": {
+   "audio_s": 141.4,
+   "time_s": 66.5,
+   "audio_sha256": "b34055ae5caac9ce"
+  },
+  "one_on_one_pt": {
+   "audio_s": 129.6,
+   "time_s": 65.6,
+   "audio_sha256": "a4f7b71516bf7e74"
+  },
+  "workshop_it": {
+   "audio_s": 133.3,
+   "time_s": 69.3,
+   "audio_sha256": "6f6f8877934bd93b"
+  },
+  "engine": {
+   "audio_s": 1800.0,
+   "time_s": 771.4,
+   "audio_sha256": "61d65bfbb3a17fed"
+  }
+ }
+}

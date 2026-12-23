@@ -4,7 +4,7 @@
  "duration": 641.0,
  "participants": [
   "Alex Martin",
-  "Oliver",
+  "Owen",
   "Aisha"
  ],
  "tracks": [
@@ -13,10 +13,10 @@
  ],
  "template": "interview",
  "summary": [
-  "Oliver Bennett interviewed for senior engineer role at Parcelo by Alex Martin and Aisha Khan.",
-  "Oliver discussed his 7 years of backend experience, including leading a monolith-to-microservices migration at Brightpay.",
+  "Owen Bennett interviewed for senior engineer role at Parcelo by Alex Martin and Aisha Khan.",
+  "Owen discussed his 7 years of backend experience, including leading a monolith-to-microservices migration at Brightpay.",
   "He proposed a design for tracking parcels using Kafka, Postgres, and idempotent processing.",
-  "Oliver admitted he has no production Elixir experience but liked an online course.",
+  "Owen admitted he has no production Elixir experience but liked an online course.",
   "He described a past incident causing a 40-minute checkout outage due to a feature flag misconfiguration.",
   "The team agreed to send a take-home exercise and request references before a final round with the CTO."
  ],
@@ -39,7 +39,7 @@
    "due_date": "2026-11-18"
   },
   {
-   "owner": "Oliver",
+   "owner": "Owen",
    "task": "send back the exercise",
    "due": "next Friday",
    "at": "00:08:34",

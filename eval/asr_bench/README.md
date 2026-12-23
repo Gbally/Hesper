@@ -19,6 +19,14 @@ meeting is ever used here**: the results, transcripts included, are public.
 Each meeting's two tracks (your microphone and the call) are mixed into one, so what's measured
 is the engine and not Hesper's echo handling or two-track logic.
 
+The audio is made once per Mac (`bench.py audio`) and should come out the same everywhere: each run
+records a fingerprint of it. Some macOS voices exist twice (plain and Siri/premium, same name);
+`make_audio.py` then asks for the plain one by its id, since the premium one changes from take to
+take. Checked on 2026-12-23: 13 meetings made again are identical to the bit. `pipeline` isn't: its
+Tara voice can't be pinned (its id begins the premium one's), so keep the audio you have.
+`interview` was made again that day (its candidate renamed, Aisha's voice Tessa instead of Tara):
+compare it only between runs from 2026-12-23 on.
+
 ## The engines
 
 | Engine | What runs |
@@ -131,7 +139,8 @@ Found by the comparison above (column *Longest gap*), same version and Mac.
   sentence in `engine` with or without the threshold. On the Mac, 4.0 % → 3.6 % overall: turning
   the setting off moves the problem rather than solving it.
 - Worth trying next: after transcribing, look for stretches with speech but no words, and
-  transcribe them again on their own. *Longest gap* will tell whether it works.
+  transcribe them again on their own. *Longest gap* will tell whether it works. (Done, see
+  2026-12-23 below.)
 - Also seen on both paths: "Bonne question. On n'a pas assez d'éléments aujourd'hui" (4 s, in a
   French meeting with English allowed) was taken for English by the language detection, so
   Whisper wrote it in English.
@@ -150,3 +159,25 @@ M2 with 8 GB, faster-whisper on the CPU (int8), the two runs one after the other
   took 46 minutes, probably with other work on the Mac. Compare runs made one after the other.
 - Not measured here: NVIDIA GPUs, where 4.9.4 also fixes how timestamp tokens are compared
   (to run on the PC, see `WINDOWS.md`).
+
+### 2026-12-23 — Speech without words transcribed again
+
+Hesper 0.7.6 in progress (`d8985c3` with the change in `transcribe.py`, `speech_gaps`), Apple M2
+with 8 GB. After Whisper, a stretch of at least 3 s of speech with no words goes through Whisper
+once more, on its own. The holes of a normal transcript hold under 2 s of speech; the turns
+Whisper dropped, 11 to 20 s.
+
+- **Mac** (mlx-whisper): 4.0 % → 3.4 % of words wrong. `revue_projet` 16.9 % → 5.1 %: its last
+  20 seconds are back (53 words). No other meeting changes.
+- **PC path on the CPU** (faster-whisper, CTranslate2 4.9.4): 3.3 % → 3.0 %. The French sentence
+  of `engine` is back (3.9 % → 3.1 %, longest gap 28 → 3 words), and in the new `interview` audio
+  Whisper dropped 45 s, all found again (141 words). No other meeting changes.
+- **Over noise**, Whisper writes a word or two: "I", "don't know.", "Please." over music, typing
+  and a hum (8 bursts of 5 s put into two meetings, both paths). So a stretch's words are kept
+  only if there are at least as many as seconds of speech in it (people say 2 to 3 a second).
+  With that, nothing is written over the noise.
+- **Cost**: only the stretches found go through Whisper again, 21 s and 58 s of audio out of
+  87 minutes here. The runs' speeds differ from the earlier ones for other reasons (this Mac's
+  load varies from run to run by ±30 %).
+- The one name fewer (79 of 93) is in the new `interview` audio: "Owen" is sometimes heard as
+  "own".
