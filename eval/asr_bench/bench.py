@@ -283,12 +283,37 @@ def machine():
         sysctl = lambda k: subprocess.run(["sysctl", "-n", k], capture_output=True, text=True).stdout.strip()  # noqa: E731
         m["chip"] = sysctl("machdep.cpu.brand_string")
         m["ram_gb"] = round(int(sysctl("hw.memsize")) / 2**30)
+    elif platform.system() == "Windows":
+        m["os"] = f"Windows {platform.release()} ({platform.version()})"
+        try:  # never lose a run over this
+            import ctypes
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+                m["chip"] = winreg.QueryValueEx(k, "ProcessorNameString")[0].strip()
+
+            class Mem(ctypes.Structure):
+                _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + \
+                    [(n, ctypes.c_ulonglong) for n in ("total", "free", "pt", "pf", "vt", "vf", "ve")]
+            mem = Mem(length=ctypes.sizeof(Mem))
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(mem)):
+                m["ram_gb"] = round(mem.total / 2**30)
+        except Exception:
+            m.setdefault("chip", platform.processor() or None)
     else:
         m["os"] = f"{platform.system()} {platform.release()}"
         m["chip"] = platform.processor() or None
         try:
             m["ram_gb"] = round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30)
         except (ValueError, AttributeError, OSError):
+            pass
+    if platform.system() != "Darwin":  # the NVIDIA GPU, when there is one (the app runs Whisper on it)
+        try:
+            out = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"],
+                                 capture_output=True, text=True, timeout=10).stdout.strip().splitlines()
+            if out:
+                name, memory, driver = (x.strip() for x in out[0].split(","))
+                m["gpu"] = {"name": name, "memory": memory, "driver": driver}
+        except (OSError, subprocess.SubprocessError, ValueError):
             pass
     return m
 
@@ -302,6 +327,22 @@ def peak_memory():
         rss = r / 1e9 if platform.system() == "Darwin" else r * 1024 / 1e9  # bytes on macOS, KB on Linux
     except ImportError:
         pass
+    if platform.system() == "Windows":
+        try:  # the process's peak working set
+            import ctypes
+            from ctypes import wintypes
+
+            class Counters(ctypes.Structure):
+                _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD)] + \
+                    [(n, ctypes.c_size_t) for n in ("peak_ws", "ws", "a", "b", "c", "d", "pf", "peak_pf")]
+            k32, psapi = ctypes.windll.kernel32, ctypes.windll.psapi
+            k32.GetCurrentProcess.restype = wintypes.HANDLE
+            psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+            c = Counters(cb=ctypes.sizeof(Counters))
+            if psapi.GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(c), c.cb):
+                rss = c.peak_ws / 1e9
+        except Exception:
+            pass
     gpu = None
     if "mlx.core" in sys.modules:
         import mlx.core as mx
@@ -311,7 +352,8 @@ def peak_memory():
 
 def check_public(text):
     """Nothing in a result may say whose computer it ran on."""
-    for secret in {str(Path.home()), socket.gethostname(), socket.gethostname().split(".")[0]}:
+    home = str(Path.home())
+    for secret in {home, json.dumps(home)[1:-1], socket.gethostname(), socket.gethostname().split(".")[0]}:
         if secret and len(secret) > 3 and secret in text:
             raise SystemExit(f"refusing to write a result containing '{secret}'")
 
@@ -529,7 +571,8 @@ def cmd_report(a):
             f"{h['version']} ({h['commit'][:7]}{', modified' if h['modified'] else ''}) | **{pct(t['wer'])}** | "
             f"{pct(t.get('wer_en'))} | {pct(t.get('wer_fr'))} | {pct(t.get('wer_en+fr'))} | {pct(t.get('wer_other'))} | "
             f"{t['names'][0]}/{t['names'][1]} | {gap} words | ×{tm['x_realtime']} | {tm['load_s']:.0f} s | {mem} | "
-            f"{r['machine'].get('chip')}, {r['machine'].get('ram_gb')} GB, {r['machine']['os']} |")
+            f"{r['machine'].get('chip')}, {r['machine'].get('ram_gb')} GB"
+            f"{', ' + r['machine']['gpu']['name'] if r['machine'].get('gpu') else ''}, {r['machine']['os']} |")
     lines += ["", "## Per meeting (WER)", "",
               "| Meeting | Languages | " + " | ".join(name for name, _, _ in runs) + " |",
               "|---|---|" + "---|" * len(runs)]
@@ -551,7 +594,9 @@ def model_label(r):
     m = r["model"]
     if r["engine"] == "parakeet":
         return f"{m['name']}, pieces ≤ {r['settings']['chunk_s']:g} s"
-    where = "mlx-whisper (Mac)" if r["engine"] == "whisper-mlx" else f"faster-whisper, {m.get('device', '')}"
+    v = r.get("packages", {})
+    where = (f"mlx-whisper {v.get('mlx-whisper', '')} (Mac)" if r["engine"] == "whisper-mlx" else
+             f"faster-whisper {v.get('faster-whisper', '')} + CTranslate2 {v.get('ctranslate2', '')}, {m.get('device', '')}")
     extra = "" if r["settings"].get("silence_threshold", True) else ", silence threshold off"
     return f"Whisper {m['name'].split('/')[-1].removeprefix('whisper-')}, {where}{extra}"
 

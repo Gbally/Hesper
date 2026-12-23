@@ -9,6 +9,7 @@ dependencies = [
     "mlx-lm>=0.32.2; sys_platform == 'darwin'",
     "mlx-whisper>=0.4.3; sys_platform == 'darwin'",
     "faster-whisper>=1.1.1; sys_platform != 'darwin'",
+    "ctranslate2>=4.9.4; sys_platform != 'darwin'",  # faster-whisper's engine: 4.9.4 fixes Whisper timestamps on NVIDIA GPUs
     "av>=11,<19; sys_platform != 'darwin'",  # PyAV 19 dropped the open() option faster-whisper's decoder passes
     "numpy>=2.5.4",
     "sherpa-onnx>=1.13.8",

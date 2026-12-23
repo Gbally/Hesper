@@ -286,6 +286,9 @@ What changed for Windows and Linux (shared code) — **written on the Mac, not c
   imported on Linux stopped at the end, with nothing kept; imported texts keep their times (one speaker's lines were
   all joined); with a single wrong language chosen, a track that comes out almost empty is transcribed again in the
   language heard; notes.md of a notepad says "What you typed".
+- **CTranslate2 4.9.0 → 4.9.4** (faster-whisper's engine; pyproject + uv.lock): on NVIDIA GPUs Whisper's timestamp
+  ranges are compared right (signed token ids), the timestamp rules run in one pass (faster on CPU and GPU), the CUDA
+  builds include RTX 50 cards. Measured on the Mac's CPU: `eval/asr_bench/results/2026-12-22-whisper-faster-cpu-ct2-4.9.4`.
 
 Test on the PC, then release:
 1. Build, 0 errors; `eval\test_rules.py`.
@@ -296,6 +299,11 @@ Test on the PC, then release:
 4. Languages = English only, then a short call in French: the others' lines are there (the 0.7.4 test call that lost them).
 5. Type in a notepad, tick to-dos, change settings, with the notes folder in OneDrive: nothing lost, no `.tmp` file left.
 6. The update restart can only be seen from 0.7.6 on (the exe updated to does the waiting).
+7. CTranslate2 4.9.4 on the RTX 3080: after `uv sync --frozen --extra cuda`, a recording processed on the GPU, its
+   words in the right places. Then the speech bench (`eval/asr_bench/README.md`; copy `eval\asr_bench\work\audio`
+   from the Mac, the voices are macOS's): `bench.py run whisper-faster --device cuda --tag whisper-faster-cuda-ct2-4.9.4`,
+   and the same in a separate venv with `ctranslate2==4.9.0` (`--tag whisper-faster-cuda-ct2-4.9.0`) to compare.
+   The two results folders are public: `bench.py` refuses to write a path or the PC's name; commit them.
 
 ### Next: 0.7.5 on all three platforms (asked 2026-12-11)
 

@@ -48,11 +48,11 @@ PY="$HOME/Library/Application Support/Hesper/venv/bin/python"
 - About 20 min for `whisper-mlx`, 6 min for `parakeet` and 45 min for `whisper-faster` on the
   CPU of an M2 (8 GB). Don't run anything heavy at the same time: the speed is part of the result.
 - `whisper-faster` on a Mac needs a separate environment with the versions `uv.lock` pins for
-  faster-whisper, ctranslate2 and av (on 2026-12-22: 1.2.1, 4.9.0, 18.1.1):
+  faster-whisper, ctranslate2 and av (on 2026-12-22: 1.2.1, 4.9.4, 18.1.1):
 
   ```sh
   uv venv eval/asr_bench/work/fw-venv --python 3.12
-  uv pip install --python eval/asr_bench/work/fw-venv "faster-whisper==1.2.1" "ctranslate2==4.9.0" "av==18.1.1" soundfile numpy
+  uv pip install --python eval/asr_bench/work/fw-venv "faster-whisper==1.2.1" "ctranslate2==4.9.4" "av==18.1.1" soundfile numpy
   eval/asr_bench/work/fw-venv/bin/python eval/asr_bench/bench.py run whisper-faster --device cpu --tag whisper-faster-cpu
   ```
 - On a PC: copy `work/audio` from a Mac (the voices are macOS's) and run with Hesper's Python.
@@ -71,7 +71,7 @@ PY="$HOME/Library/Application Support/Hesper/venv/bin/python"
   detection model for Whisper.
 - The settings (languages, chunk length, threads, provider…) and the package versions
   (mlx-whisper, faster-whisper, CTranslate2, sherpa-onnx, Python…).
-- The machine: chip, memory, operating system — never its name, a user name or a path
+- The machine: chip, memory, NVIDIA GPU if any, operating system — never its name, a user name or a path
   (`bench.py` refuses to write a result containing the home folder or the computer's name).
 - Voices missing on that Mac (replaced by a default one, which makes the audio different).
 - Timing: model load, time per meeting, × real time, peak memory (process, and MLX's GPU memory).
@@ -111,8 +111,9 @@ Hesper 0.7.6 in progress (`69f39ba`), Apple M2 with 8 GB.
   French alternate (8.2 % against 4.4 %): it chooses the language per piece by itself, and a
   piece holding both comes out as a mix of the two. Shorter pieces (8 s) don't help (6.4 %):
   less context. Names: 72 of 93 against 80.
-- **Its strength is speed on a CPU**: × 15.7 real time against × 1.9 for faster-whisper on the
-  same CPU — a one-hour meeting in 4 minutes instead of half an hour — loaded in 2 s. Its word
+- **Its strength is speed on a CPU**: × 15.7 real time against × 2.3–2.9 for faster-whisper on
+  the same CPU (CTranslate2 4.9.0 and 4.9.4, see below; × 1.9 in the first run, disturbed) — a
+  one-hour meeting in 4 minutes instead of 20–25 — loaded in 2 s. Its word
   times are good enough for telling speakers apart. It would only make sense as a fast mode for
   PCs without an NVIDIA GPU, for meetings in one language.
 - Missing for Hesper: no way to give it the vocabulary (names, jargon), no way to tell it the
@@ -134,3 +135,18 @@ Found by the comparison above (column *Longest gap*), same version and Mac.
 - Also seen on both paths: "Bonne question. On n'a pas assez d'éléments aujourd'hui" (4 s, in a
   French meeting with English allowed) was taken for English by the language detection, so
   Whisper wrote it in English.
+
+### 2026-12-22 — CTranslate2 4.9.4 (faster-whisper's engine) against 4.9.0
+
+Hesper 0.7.6 in progress (`90967c7` with `pyproject.toml` and `uv.lock` moved to 4.9.4), Apple
+M2 with 8 GB, faster-whisper on the CPU (int8), the two runs one after the other.
+
+- **Same transcription**: the 15 meetings give exactly the same words at the same times
+  (3.3 % of words wrong).
+- **Faster**: 30 minutes instead of 37 for the 87 minutes of meetings (× 2.9 real time against
+  × 2.3), faster on 14 meetings and as fast on the last; 1.62 GB of memory at most against
+  1.80. Likely the new one-pass timestamp rules: Hesper asks Whisper for word times.
+- Speeds vary from one run to another: the first 4.9.0 run (`2026-12-22-whisper-faster-cpu`)
+  took 46 minutes, probably with other work on the Mac. Compare runs made one after the other.
+- Not measured here: NVIDIA GPUs, where 4.9.4 also fixes how timestamp tokens are compared
+  (to run on the PC, see `WINDOWS.md`).
