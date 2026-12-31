@@ -276,7 +276,7 @@ wheels = [
 
 [[package]]
 name = "hesper"
-version = "0.7.5"
+version = "0.7.6"
 source = { editable = "." }
 dependencies = [
     { name = "av", marker = "sys_platform != 'darwin'" },

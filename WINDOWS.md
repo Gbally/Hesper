@@ -270,6 +270,8 @@ does**:
 
 ### Next: 0.7.6, fixes (code review of 2026-12-21, checked in the code)
 
+Version 0.7.6 (pyproject, both csproj, uv.lock, the bug report template).
+
 What changed for Windows and Linux (shared code) — **written on the Mac, not compiled there**:
 - **Queue** (AppModel.cs `RunJobs` / `RunJob` / `JobFailed`): an error of Hesper's own after a job (a file in
   use, an answer that can't be read) used to stop the queue until a restart. Now it's said and the next job runs.
@@ -309,6 +311,19 @@ Test on the PC, then release:
    and the same in a separate venv with `ctranslate2==4.9.0` (`--tag whisper-faster-cuda-ct2-4.9.0`) to compare.
    Both runs include the speech transcribed again (look for "words found again" in the output; *Longest gap* in
    `results/README.md`). The two results folders are public: `bench.py` refuses to write a path or the PC's name; commit them.
+8. Release, once the Mac has published v0.7.6 (from `main`): `.\scripts\release_windows.ps1 "What's new"`, then `-Publish`.
+   What's new:
+   ```
+   - Speech Whisper skipped is found: a stretch of speech that came out with no words is transcribed again
+   - A meeting in a language you didn't tick no longer loses the other side's lines
+   - Faster transcription (CTranslate2 4.9.4)
+   - An error no longer stops the queue; quitting stops the notes engine; removing Hesper keeps the recordings without notes yet
+   - Settings and notes are saved safely, also in a OneDrive folder
+   - Small fixes: numbers that look like dates no longer stop the notes, imported transcripts keep their times, the brief shows for every meeting of a series
+   ```
+9. Store: `scripts\store_windows.ps1` → MSIX **0.7.6.0**, then a Partner Center update. The invented interview
+   meeting changed (the candidate's name), so remake the pictures too: `scripts\store_screenshots.ps1` (and `-Lang fr`),
+   and replace those showing it in Partner Center.
 
 ### Next: 0.7.5 on all three platforms (asked 2026-12-11)
 
