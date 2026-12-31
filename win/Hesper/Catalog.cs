@@ -68,6 +68,8 @@ sealed class Catalog
     public string Updated { get; init; } = "";
     public List<Model> Notes { get; init; } = [];
     public List<Model> Speech { get; init; } = [];
+    /// The notes models among Notes that are never recommended by themselves: a big download, slower.
+    HashSet<string> Split { get; init; } = [];
 
     static string CacheFile => Path.Combine(Paths.Home, "models.json");
     const string Url = "https://raw.githubusercontent.com/Gbally/Hesper/main/models.json";
@@ -84,7 +86,15 @@ sealed class Catalog
                 m["quality"]?.GetValue<int>() ?? 0, m["speed"]?.GetValue<int>() ?? 0, m["tested"]?.GetValue<string>(),
                 m["description"]?.GetValue<string>() ?? "",
                 m["descriptions"]?.Deserialize<Dictionary<string, string>>() ?? [])).ToList();
-            return new Catalog { Updated = d["updated"]?.GetValue<string>() ?? "", Notes = List("notes"), Speech = List("speech") };
+            // "notes_split": models shared between the GPU and the RAM. In a list of their own because the
+            // versions up to 0.7.5, whose llama.cpp can't run them, read this file too. Only offered on a PC that can.
+            var split = List("notes_split").Where(FitsSplit).ToList();
+            if (!OperatingSystem.IsWindows()) split = split.Select(m => m with { Tested = null }).ToList();  // only measured on Windows so far
+            return new Catalog
+            {
+                Updated = d["updated"]?.GetValue<string>() ?? "", Notes = [.. List("notes"), .. split], Speech = List("speech"),
+                Split = split.Select(m => m.Repo).ToHashSet(),
+            };
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or NullReferenceException) { return null; }
     }
@@ -110,13 +120,18 @@ sealed class Catalog
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or IOException) { }
     }
 
+    /// Both the GPU's memory and the RAM are needed (the system counts a little less than the 32 GB fitted).
+    /// Linux: x64 only, the engine (llama_server.SPLIT_BUILDS) has no llama.cpp for the others.
+    static bool FitsSplit(Model m) => (OperatingSystem.IsWindows() || RuntimeInformation.OSArchitecture == Architecture.X64)
+        && Hardware.Gpu is { } g && Math.Round(g.VramGB, 1) >= m.MinVramGB && Hardware.RamGB >= m.MinRamGB * 0.95;
+
     public static bool Fits(Model m) => Hardware.Gpu is { } g ? m.MinVramGB + 0 <= g.VramGB || m.MinRamGB <= Hardware.RamGB : m.MinRamGB <= Hardware.RamGB;
 
     /// The best tested model that fits this PC: in the GPU's memory (1.5 GB to spare) when there's
     /// an NVIDIA GPU, else in RAM; then the fastest, then the smallest.
     public Model? Recommended(bool speech)
     {
-        var list = speech ? Speech : Notes;
+        var list = speech ? Speech : Notes.Where(m => !Split.Contains(m.Repo)).ToList();
         var fits = list.Where(m => Hardware.Gpu is { } g ? m.MinVramGB + 1.5 <= g.VramGB : m.MinRamGB <= Hardware.RamGB).ToList();
         if (fits.Count == 0) fits = list.Where(m => m.MinRamGB <= Hardware.RamGB).ToList();
         // Only models measured with Hesper are recommended; the others are offered, at the user's choice

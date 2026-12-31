@@ -1,6 +1,7 @@
 """Which machine the engine runs on, and so which backends it uses.
 
-  Mac (Apple silicon)    MLX: Whisper and the notes model on the GPU, in this process
+  Mac (Apple silicon)    MLX: Whisper and the notes model on the GPU, in this process (GGUF notes
+                         models, "repo:quant": llama.cpp's server on the GPU)
   PC with an NVIDIA GPU  faster-whisper on CUDA (float16), llama.cpp's server with the model on the GPU
   any other PC           faster-whisper on the CPU (int8), llama.cpp's server on the CPU
 
@@ -38,6 +39,11 @@ class Device:
         if room >= model_gb:
             return 999
         return max(0, int(32 * room / model_gb))  # Qwen3.5 4B has 32 layers; a rough share
+
+
+def ram_gb() -> float:
+    """This Mac's or Linux PC's memory, in GiB."""
+    return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
 
 
 def _nvidia() -> tuple[str, float] | None:

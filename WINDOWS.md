@@ -278,6 +278,10 @@ What changed for Windows and Linux (shared code) — **written on the Mac, not c
 - **Remove Hesper** (`SaveRecordings`): recordings without notes yet are in Hesper's own folder and were deleted
   with it. They now move to the notes folder first; if one can't, nothing is removed and a notification says so.
 - **Quitting stops the engine** (`EngineRunner.StopAll`), so that a Hesper opened again doesn't run a second one.
+  On Windows llama-server outlived it (killed, the venv's python.exe takes the real Python with it before
+  Hesper can list what that one started): the engine now puts it in a job object (`llama_server._stops_with_us`).
+  And a meeting stopped while its notes were written, its transcript already there, wasn't taken up again:
+  now it is (`ResumeUnprocessed`), when it's still in Hesper's own folder without notes.
 - **After an update** (Program.cs): the new exe waits up to 20 s for the old one to quit (`--after-update`), as on Linux.
 - **Files written whole** (`Paths.WriteWhole`: a `.tmp` beside, then a move): settings.json, config.toml, meeting.json,
   notes.json, todo.json, voices.json. The notepad writes meeting.json once per save, not twice.
@@ -291,6 +295,7 @@ What changed for Windows and Linux (shared code) — **written on the Mac, not c
 - **CTranslate2 4.9.0 → 4.9.4** (faster-whisper's engine; pyproject + uv.lock): on NVIDIA GPUs Whisper's timestamp
   ranges are compared right (signed token ids), the timestamp rules run in one pass (faster on CPU and GPU), the CUDA
   builds include RTX 50 cards. Measured on the Mac's CPU: `eval/asr_bench/results/2026-12-22-whisper-faster-cpu-ct2-4.9.4`.
+- **Qwen4 35B as an optional notes model** (Windows and Linux; hidden on the Mac): see its section below.
 - **Speech without words transcribed again** (`transcribe.py`, `speech_gaps`; Mac and PC): Whisper sometimes drops a
   whole turn. A stretch of at least 3 s of speech with no words goes through Whisper once more, on its own; its words
   are kept only if there are at least 1 a second (over music or typing Whisper writes a word or two, not more). Not on a
@@ -311,9 +316,14 @@ Test on the PC, then release:
    and the same in a separate venv with `ctranslate2==4.9.0` (`--tag whisper-faster-cuda-ct2-4.9.0`) to compare.
    Both runs include the speech transcribed again (look for "words found again" in the output; *Longest gap* in
    `results/README.md`). The two results folders are public: `bench.py` refuses to write a path or the PC's name; commit them.
+   **Done on the PC (2026-12-31)**, on test setups with invented meetings: 1 (0 errors, 49 tests); 2, after the
+   two fixes above; 3; 5, with a program holding the files open in place of OneDrive, which wasn't running. Test 3
+   also removes the Run key, the hesper:// links and the Start menu shortcut, the real setup's: back them up.
+   Still to do: 4 and 7.
 8. Release, once the Mac has published v0.7.6 (from `main`): `.\scripts\release_windows.ps1 "What's new"`, then `-Publish`.
    What's new:
    ```
+   - New optional notes model, Qwen4 35B: the best notes, for PCs with an NVIDIA card (8 GB) and 32 GB of memory
    - Speech Whisper skipped is found: a stretch of speech that came out with no words is transcribed again
    - A meeting in a language you didn't tick no longer loses the other side's lines
    - Faster transcription (CTranslate2 4.9.4)
@@ -324,6 +334,72 @@ Test on the PC, then release:
 9. Store: `scripts\store_windows.ps1` → MSIX **0.7.6.0**, then a Partner Center update. The invented interview
    meeting changed (the candidate's name), so remake the pictures too: `scripts\store_screenshots.ps1` (and `-Lang fr`),
    and replace those showing it in Partner Center.
+
+### Qwen4 35B as an option (2026-12-13, ships in 0.7.6)
+
+`unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS` (32 GB, two files), offered in Settings → AI models on PCs with an
+NVIDIA GPU of 8 GB or more and 32 GB of RAM. Never recommended by itself: Qwen3.5 4B stays the default.
+
+- **Notes bench** (14 invented meetings, 2 rounds, same llama.cpp): Qwen4 8.87, Qwen3.5 9B 8.66, 4B 8.50.
+  Figures 8.9 against 7.3; to-dos found 9.4 / 9.4 / 9.3. About 79 / 66 / 27 s per meeting (the PC's
+  heat moves these by 20–30 %).
+- **How it runs**: `llama_server.split_args`: the experts in RAM with a cache on the GPU, the n-gram table
+  read from the disk. 7.3 GB of GPU memory with an 8 GB card; the other sizes are untested.
+- **llama.cpp b13171** for Windows + NVIDIA (it downloads again at the update, ~770 MB): Qwen3.5 4B scores
+  the same (8.83 / 8.84 on 4 meetings) at the same speed. CPU and Linux builds stay at b12532.
+- **Catalog**: in `windows.notes_split`, which versions up to 0.7.5 ignore (their llama.cpp can't run it).
+  Don't move it to `notes`.
+- Models in several files are counted, deleted and checked as one; a download may last as long as it
+  moves (it stopped after 30 minutes); the disk space is checked first.
+- Pruning its experts (256 → 192 / 128 per layer) was tried: 8.66 / 8.14, it misses to-dos. Dropped.
+
+Tested in the app (separate HESPER_HOME, 2026-12-13): the update's new llama.cpp, the AI models page, the
+whole download, notes on two meetings, back to Qwen3.5 4B, Delete. b13171 keeps the files in `blobs\` with
+links in `snapshots\` when Windows allows them (Developer Mode), else it moves them: sizes and Delete follow
+the links. Not tested: a PC without Developer Mode, an interrupted download, other graphics cards.
+
+**Mac and Linux** (written on the Windows PC, **never run there**: the Swift code isn't compiled either):
+
+- **Mac**, 32 GB of memory or more: mlx-lm can't read Qwen4 yet (its pull request 2140 is open), so this one
+  model runs on llama.cpp with Metal, from the same GGUF. `config.load_config` picks the "llama" backend for
+  any "repo:quant" model; `llama_server.mac_args` has the flags.
+  **Hidden for now**: no catalog entry until someone has tried it on a Mac with 32 GB or more (below).
+- **Linux**, x64, the same NVIDIA and RAM limits as Windows: llama.cpp's CUDA build, not the app's Vulkan one
+  (open bugs with Qwen4 and with the experts' cache there). Other models keep b12532 with Vulkan.
+- Both download their llama.cpp b13171 with the model (17 MB / 830 MB), checked by SHA-256, into
+  `models/llama.cpp-split` (`SPLIT_BUILDS`); deleting the model deletes it.
+- Linux shows it as "not tested with Hesper". To check first: on a 32 GB Mac, whether it fits (macOS gives
+  the GPU ~21 GiB, the model takes ~19: `--n-cpu-moe 8` is a guess), then the notes bench and the speed;
+  on Linux, that llama-server finds its CUDA libraries. Then set `tested` (and, on Linux, Catalog.cs).
+- **To show it on the Mac** after that test: put this back in `catalog/models.json`, at the top level before
+  `speech`, with the test's date in `tested` and a newer `updated` (apps keep the newest list), then `scripts/publish_catalog.sh`. No new app version needed,
+  once one with this code is out (older ones ignore `notes_split`).
+
+```json
+  "notes_split": [
+    {
+      "id": "qwen4-35b-a3b-gguf-mac",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+      "name": "Qwen4 35B",
+      "size_gb": 32.04,
+      "min_ram_gb": 32,
+      "recommended_ram_gb": 48,
+      "quality": 5,
+      "speed": 1,
+      "license": "Apache-2.0",
+      "tested": null,
+      "optional": true,
+      "description": "Best notes: catches more figures and risks. Takes most of a 32 GB Mac's memory while writing.",
+      "descriptions": {
+        "fr": "Les meilleures notes : retient plus de chiffres et de risques. Occupe l'essentiel de la mémoire d'un Mac 32 Go pendant l'écriture.",
+        "es": "Las mejores notas: recoge más cifras y riesgos. Ocupa la mayor parte de la memoria de un Mac de 32 GB mientras escribe.",
+        "pt": "As melhores notas: capta mais números e riscos. Ocupa a maior parte da memória de um Mac de 32 GB enquanto escreve.",
+        "ja": "最良のメモ：数値やリスクをより多く拾います。32 GB の Mac では、作成中にメモリの大部分を使います。",
+        "zh-Hans": "最好的笔记：数字和风险更全。在 32 GB 的 Mac 上，生成时会占用大部分内存。"
+      }
+    }
+  ]
+```
 
 ### Next: 0.7.5 on all three platforms (asked 2026-12-11)
 

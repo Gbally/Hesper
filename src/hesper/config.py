@@ -39,7 +39,7 @@ class Config:
     diarization_threshold: float = 0.6
 
     # Summary. backend = "mlx" (in-process, the Mac's), "llama" (llama.cpp's server, started by the
-    # engine: other PCs; llm_model is then a GGUF "repo:quant") or "openai" (Ollama / LM Studio).
+    # engine: other PCs, and a Mac when llm_model is a GGUF "repo:quant") or "openai" (Ollama / LM Studio).
     llm_backend: str = "mlx" if IS_MAC else "llama"
     llm_model: str = "mlx-community/Qwen3-8B-4bit" if IS_MAC else "unsloth/Qwen3.5-4B-GGUF:Q4_K_M"
     # For llm_backend = "llama": llama-server(.exe); "" = models/llama.cpp/ or on the PATH.
@@ -66,6 +66,11 @@ class Config:
         return Path(self.notes_dir).expanduser()
 
 
+def is_gguf(model: str) -> bool:
+    """A llama.cpp model ("repo:quant"), not a Hugging Face repo: on a Mac, those MLX can't run."""
+    return ":" in model
+
+
 def load_config() -> Config:
     cfg = Config()
     if CONFIG_FILE.exists():
@@ -75,4 +80,6 @@ def load_config() -> Config:
             if key not in known:
                 raise SystemExit(f"config.toml: unknown setting '{key}'")
             setattr(cfg, key, value)
+    if cfg.llm_backend == "mlx" and is_gguf(cfg.llm_model):
+        cfg.llm_backend = "llama"
     return cfg

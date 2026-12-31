@@ -35,7 +35,7 @@ there once it has been recorded.
   `latest-windows.json` or `latest-linux.json`) and `models.json` from this GitHub repository.
   Hesper from the Microsoft Store reads only `models.json`: the Store updates it.
 - **First setup and model downloads**: the engine (Python and its packages, and llama.cpp on
-  Windows and Linux) comes from the Python package index and GitHub, the AI models from
+  Windows and Linux, or on a Mac with Qwen4) comes from the Python package index and GitHub, the AI models from
   [Hugging Face](https://huggingface.co).
 - **Email drafts in a browser** (only if you pick Gmail or Outlook on the web in Settings): the notes
   are passed to that website to create the draft. The default mail app, Outlook and Apple Mail

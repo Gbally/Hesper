@@ -518,6 +518,7 @@ struct ModelsPane: View {
                     if inUse { Tag(text: "In use", color: .green) }
                 }
                 Caption(String(format: "%.1f GB", m.sizeGB) + " · " + m.localizedDescription
+                        + (m.tested == nil ? " · " + tr("not tested with Hesper") : "")
                         + (fits ? "" : " · " + tr("needs %@ GB memory", "\(m.minRamGB)")))
                 if inUse { memoryNote(m.repo, speech: speech) }
             }

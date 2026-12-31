@@ -544,14 +544,16 @@ sealed class AppModel
     }
 
     /// Recordings never processed (Hesper quit, crashed or was updated meanwhile) are processed
-    /// now, once per launch, as on the Mac.
+    /// now, once per launch, as on the Mac. One still in Hesper's own folder without notes too, even with
+    /// its transcript: Hesper quit while its notes were written (a finished one is in the notes folder).
     void ResumeUnprocessed()
     {
         if (resumed || !Ready) return;
         resumed = true;
         foreach (var m in AllMeetings.ToList())
-            if (m["hasAudio"]?.GetValue<bool>() == true && m["hasTranscript"]?.GetValue<bool>() != true && m["error"] == null
-                && FolderOf(m) is { } f && f != Recorder?.Folder && !IsBusy(f))
+            if (m["hasAudio"]?.GetValue<bool>() == true && m["error"] == null && FolderOf(m) is { } f
+                && (m["hasTranscript"]?.GetValue<bool>() != true || m["hasNotes"]?.GetValue<bool>() != true && Path.GetDirectoryName(Path.GetFullPath(f)) == Path.GetFullPath(Paths.Recordings))
+                && f != Recorder?.Folder && !IsBusy(f))
                 ProcessRecording(f);
     }
 
@@ -1154,10 +1156,18 @@ sealed class AppModel
         foreach (var dir in Directory.Exists(gguf) ? Directory.GetDirectories(gguf, "models--*") : [])
         {
             var repo = Path.GetFileName(dir)["models--".Length..].Replace("--", "/");
-            foreach (var f in Directory.EnumerateFiles(dir, "*.gguf", System.IO.SearchOption.AllDirectories))
+            // a big model comes in parts: their sum, once they're all there; a file in two snapshots counts once
+            var files = Directory.EnumerateFiles(dir, "*.gguf", System.IO.SearchOption.AllDirectories).DistinctBy(Path.GetFileName).ToList();
+            foreach (var f in files)
             {
-                var m = Regex.Match(Path.GetFileName(f), @"-((?:UD-)?I?Q\d\w*|BF16|F16|F32)\.gguf$", RegexOptions.IgnoreCase);
-                if (m.Success && !f.Contains("mmproj")) found[$"{repo}:{m.Groups[1].Value}"] = Math.Round(new FileInfo(f).Length / 1e9, 2);
+                var m = Regex.Match(Path.GetFileName(f), @"-((?:UD-)?I?Q\d\w*|BF16|F16|F32)(?:-\d{5}-of-(\d{5}))?\.gguf$", RegexOptions.IgnoreCase);
+                if (!m.Success || f.Contains("mmproj")) continue;
+                if (m.Groups[2].Success && files.Count(x => x.EndsWith($"-of-{m.Groups[2].Value}.gguf") && x.Contains($"-{m.Groups[1].Value}-")) < int.Parse(m.Groups[2].Value)) continue;
+                var key = $"{repo}:{m.Groups[1].Value}";
+                // llama.cpp may keep the file in blobs\ and only a link here (whose own length is 0)
+                var file = new FileInfo(f);
+                if (file.ResolveLinkTarget(returnFinalTarget: true) is FileInfo target) file = target;
+                if (file.Exists) found[key] = Math.Round(found.GetValueOrDefault(key) + file.Length / 1e9, 2);
             }
         }
         return found;

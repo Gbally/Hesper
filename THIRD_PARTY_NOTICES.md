@@ -19,7 +19,7 @@ licenses.
 | Model | Used for | License | Source |
 |---|---|---|---|
 | OpenAI Whisper large-v3-turbo, large-v3 | speech to text | MIT | [openai/whisper](https://github.com/openai/whisper). Mac: [mlx-community/whisper-large-v3-turbo](https://huggingface.co/mlx-community/whisper-large-v3-turbo). Windows and Linux: [mobiuslabsgmbh/faster-whisper-large-v3-turbo](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo), [Systran/faster-whisper-large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) |
-| Qwen3.5 4B / 9B, Qwen3 4B Instruct 2507 / 8B | notes, answers | Apache 2.0 | [Qwen](https://huggingface.co/Qwen). Mac: MLX conversions by [mlx-community](https://huggingface.co/mlx-community). Windows and Linux: GGUF conversions by [unsloth](https://huggingface.co/unsloth) |
+| Qwen3.5 4B / 9B, Qwen3 4B Instruct 2507 / 8B, Qwen4 35B A3B | notes, answers | Apache 2.0 | [Qwen](https://huggingface.co/Qwen). Mac: MLX conversions by [mlx-community](https://huggingface.co/mlx-community). Windows and Linux, and Qwen4 on every system: GGUF conversions by [unsloth](https://huggingface.co/unsloth) |
 | pyannote segmentation 3.0 (ONNX) | speaker separation | MIT | [pyannote/segmentation-3.0](https://huggingface.co/pyannote/segmentation-3.0), via [sherpa-onnx models](https://github.com/k2-fsa/sherpa-onnx/releases) |
 | NVIDIA NeMo TitaNet small (ONNX) | speaker voiceprints | CC BY 4.0 | [nvidia/speakerverification_en_titanet_small](https://huggingface.co/nvidia/speakerverification_en_titanet_small), via [sherpa-onnx models](https://github.com/k2-fsa/sherpa-onnx/releases) |
 

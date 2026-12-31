@@ -997,6 +997,97 @@ def test_count_lines_in_one_request():
     assert parts[1].splitlines()[:2] == parts[0].splitlines()[-2:], parts[:2]
 
 
+def test_gguf_in_parts():
+    """A big model comes in parts: they count as one model, "Q4_K_M" isn't "IQ4_XS", and only Qwen4 is
+    shared between the GPU and the RAM."""
+    from hesper.llama_server import SPLIT_MODELS, gguf_name, gguf_sizes, is_quant, split_args
+
+    part = "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
+    assert is_quant(part, "UD-IQ4_XS") and not is_quant(part, "Q4_K_M")
+    assert gguf_name(part.split("/")[1]) == ("Qwen4-35B-A3B-UD-IQ4_XS", "UD-IQ4_XS")
+    assert is_quant("Qwen3.5-4B-Q4_K_M.gguf", "q4_k_m") and gguf_name("mmproj-BF16.gguf") is None
+    assert SPLIT_MODELS.search("unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS") and not SPLIT_MODELS.search("unsloth/Qwen3.5-4B-GGUF:Q4_K_M")
+    assert is_quant("custom.Q4_K_M.gguf", "Q4_K_M") and not is_quant("mmproj-Q4_K_M.gguf", "Q4_K_M")
+    with tempfile.TemporaryDirectory() as tmp:
+        one, two, again = (Path(tmp) / x for x in ("a/M-Q4_K_M-00001-of-00002.gguf", "a/M-Q4_K_M-00002-of-00002.gguf", "b/M-Q4_K_M-00001-of-00002.gguf"))
+        for f in (one, two, again):
+            f.parent.mkdir(exist_ok=True)
+            f.write_bytes(b"12345")
+        assert gguf_sizes([one, again]) == {} and gguf_sizes([one, two, again]) == {"Q4_K_M": 10}
+    cache = {gb: int(split_args(gb)[split_args(gb).index("--moe-cache-mib") + 1]) for gb in (4, 8, 48)}
+    assert cache == {4: 0, 8: 3072, 48: 17000}, cache
+
+
+def test_llama_server_stops_with_the_engine():
+    """Windows: the engine killed (Hesper quits, no atexit), what it started for llama.cpp ends too."""
+    import subprocess
+    import time
+
+    if sys.platform != "win32":
+        return
+    engine = ("import subprocess, sys, time; from hesper.llama_server import _stops_with_us as tie; "
+              "p = subprocess.Popen([sys._base_executable, '-c', 'import time; time.sleep(60)']); tie(p); "
+              "print(p.pid, flush=True); time.sleep(60)")
+    p = subprocess.Popen([sys._base_executable, "-c", engine], stdout=subprocess.PIPE, text=True,
+                         env={**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT / "src"), *sys.path])})
+    child = int(p.stdout.readline())
+    alive = lambda: str(child) in subprocess.run(["tasklist", "/FI", f"PID eq {child}", "/NH"], capture_output=True, text=True).stdout  # noqa: E731
+    assert alive()
+    p.kill()
+    for _ in range(50):
+        if not alive():
+            return
+        time.sleep(0.1)
+    raise AssertionError("still running")
+
+
+def test_split_engine():
+    """Qwen4 on a Mac or on Linux: GGUF models go to llama.cpp, whose archive unpacks flat, is checked,
+    and isn't downloaded twice."""
+    import hashlib
+    import io
+    import tarfile
+
+    from hesper import config, llama_server as ls
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        archive = tmp / "a.tar.gz"
+        with tarfile.open(archive, "w:gz") as tar:
+            for name in ("llama-b1/llama-server", "llama-b1/libllama.so.0", "../outside"):
+                m = tarfile.TarInfo(name)
+                m.size, m.mode = 3, 0o755
+                tar.addfile(m, io.BytesIO(b"abc"))
+        saved = ls.SPLIT_DIR, ls.SPLIT_BUILDS, ls.urllib.request.urlopen, config.CONFIG_FILE
+        asked = []
+        try:
+            ls.SPLIT_DIR = tmp / "split"
+            ls.urllib.request.urlopen = lambda url, timeout: asked.append(url) or io.BytesIO(archive.read_bytes())
+            here = (sys.platform, ls.platform.machine())
+            ls.SPLIT_BUILDS = {here: [("a.tar.gz", "0" * 64)]}
+            try:
+                ls.fetch_split()
+                assert False, "a damaged download went through"
+            except RuntimeError:
+                assert not ls.split_ready()
+            ls.SPLIT_BUILDS = {here: [("a.tar.gz", hashlib.sha256(archive.read_bytes()).hexdigest())]}
+            seen = []
+            ls.fetch_split(seen.append)
+            ls.fetch_split()
+            assert len(asked) == 2 and seen[-1] == archive.stat().st_size, (asked, seen)
+            assert sorted(f.name for f in ls.SPLIT_DIR.iterdir()) == ["build.txt", "libllama.so.0", "llama-server", "outside"]
+            assert not (tmp / "outside").exists()
+            assert Path(ls.binary(config.Config(), split=True)).parent == ls.SPLIT_DIR
+            config.CONFIG_FILE = tmp / "config.toml"
+            for model, backend in (("unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS", "llama"), ("mlx-community/Qwen3.5-4B-4bit", "mlx")):
+                config.CONFIG_FILE.write_text(f'llm_backend = "mlx"\nllm_model = "{model}"\n')
+                assert config.load_config().llm_backend == backend, model
+        finally:
+            ls.SPLIT_DIR, ls.SPLIT_BUILDS, ls.urllib.request.urlopen, config.CONFIG_FILE = saved
+    assert "--n-cpu-moe" in ls.mac_args(32) and "--n-cpu-moe" not in ls.mac_args(48)
+    assert set(ls.SPLIT_BUILDS) == {("darwin", "arm64"), ("linux", "x86_64")}
+
+
 def test_notepad_rules():
     """Notes typed without a recording: the to-dos keep the person typed with them and come from a
     line of the notes, nothing typed gets lost, and what the notes don't say is marked."""

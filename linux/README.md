@@ -36,7 +36,8 @@ The Windows app's code and pages (`win/Hesper`), with a Linux host. Same Python 
 - Everything goes into `~/.local/share/Hesper` (engine, Python, models, settings); notes into
   `~/Documents/MeetingNotes` (the Documents folder in the user's language). No root, nothing
   outside the home folder. llama.cpp: the **Vulkan** build when there's an NVIDIA GPU (its driver
-  brings Vulkan; no 600 MB of CUDA libraries), else the CPU one. faster-whisper uses CUDA through
+  brings Vulkan; no 600 MB of CUDA libraries), else the CPU one. Qwen4 35B, if
+  picked, brings its own CUDA build (~830 MB, `models/llama.cpp-split`). faster-whisper uses CUDA through
   `uv sync --extra cuda` (cuBLAS and cuDNN wheels) on NVIDIA.
 
 Not on Linux (Windows-only): classic Outlook's calendar (the **calendar link** — Google, Outlook,

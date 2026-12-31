@@ -15,10 +15,13 @@ static class Setup
 {
     const string UvUrl = "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-x86_64-pc-windows-msvc.zip";
     const string UvSha = "a2a8820d5eea32f08ef467ef3b7f66883a9b076d5737a2fc2fbb5f458d1bb50f";
-    const string Llama = "https://github.com/ggml-org/llama.cpp/releases/download/b12532/";
+    const string Llama = "https://github.com/ggml-org/llama.cpp/releases/download/";
+    // b13171 for Windows with an NVIDIA GPU: the first one tested here that runs Qwen4 (same notes and
+    // speed as b12532 with Qwen3.5 4B). The CPU and Linux builds stay at b12532: Qwen4 isn't
+    // offered without an NVIDIA GPU, and on Linux the engine downloads its own (llama_server.SPLIT_BUILDS).
     static readonly (string File, string Sha)[] LlamaCuda =
     [
-        ("llama-b12532-bin-win-cuda-12.4-x64.zip", "b7a05a4d20fdd3336746fa1cbf08f3e7f26030593a4e419d7a378757e3d1d213"),
+        ("llama-b13171-bin-win-cuda-12.4-x64.zip", "eeb76673d161f9711eccc069628d922ed2e21447f9204908a8b51c48bf07207b"),
         ("cudart-llama-bin-win-cuda-12.4-x64.zip", "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"),
     ];
     static readonly (string File, string Sha)[] LlamaCpu =
@@ -108,6 +111,7 @@ static class Setup
             Paths.WriteLog("NVIDIA GPU but no Vulkan loader (libvulkan.so.1): llama.cpp on the CPU");
         var llamaGpu = gpu && (OperatingSystem.IsWindows() || HasVulkan);
         var llama = OperatingSystem.IsWindows() ? gpu ? LlamaCuda : LlamaCpu : LlamaLinux(llamaGpu);
+        var build = llama[0].File.Split('-')[1];  // "llama-b13171-bin-…": the release's tag
         var stamp = Path.Combine(LlamaDir, "build.txt");
         var want = string.Join(",", llama.Select(l => l.File));
         if (!File.Exists(stamp) || File.ReadAllText(stamp) != want)
@@ -117,7 +121,7 @@ static class Setup
             {
                 var label = $"Downloading llama.cpp ({(llamaGpu ? "NVIDIA GPU" : "CPU")})…";
                 var (k, n) = (i, llama.Length);
-                await Fetch(Llama + llama[i].File, llama[i].Sha, LlamaDir, f => report(label, (k + f) / n), cancel,
+                await Fetch($"{Llama}{build}/{llama[i].File}", llama[i].Sha, LlamaDir, f => report(label, (k + f) / n), cancel,
                             find: OperatingSystem.IsWindows() ? null : "llama-server");
             }
             File.WriteAllText(stamp, want);

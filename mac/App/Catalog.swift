@@ -44,6 +44,7 @@ struct CatalogModel: Codable, Identifiable, Hashable {
     var tested: String?
     var description: String
     var descriptions: [String: String]? = nil   // translations, e.g. {"fr": "…"}
+    var optional: Bool? = nil                   // only at the user's choice, never recommended: a big download, slower
 
     var localizedDescription: String {
         let lang = AppLanguage.current
@@ -51,7 +52,7 @@ struct CatalogModel: Codable, Identifiable, Hashable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, repo, name, license, tested, description, descriptions, quality, speed
+        case id, repo, name, license, tested, description, descriptions, optional, quality, speed
         case sizeGB = "size_gb", minRamGB = "min_ram_gb", recommendedRamGB = "recommended_ram_gb"
     }
 
@@ -63,9 +64,17 @@ struct ModelCatalog: Codable {
     var updated: String
     var notes: [CatalogModel]
     var speech: [CatalogModel]
+    /// Notes models that run on llama.cpp instead of MLX. In a list of their own because the versions up
+    /// to 0.7.5, which can't run them, read this file too. `load` adds those that fit to `notes`.
+    var notesSplit: [CatalogModel]? = nil
+
+    enum CodingKeys: String, CodingKey {
+        case version, updated, notes, speech, notesSplit = "notes_split"
+    }
 
     /// Best quality that runs comfortably on this Mac (then the fastest, then the smallest).
-    static func recommended(_ list: [CatalogModel], for hw: Hardware) -> CatalogModel? {
+    static func recommended(_ all: [CatalogModel], for hw: Hardware) -> CatalogModel? {
+        let list = all.filter { $0.optional != true }
         let comfortable = list.filter { $0.recommendedRamGB <= hw.memoryGB }
         let pool = comfortable.isEmpty ? list.filter { $0.fits(hw) } : comfortable
         return (pool.isEmpty ? list : pool).max { a, b in
@@ -84,8 +93,10 @@ struct ModelCatalog: Codable {
             guard let data = try? Data(contentsOf: url) else { return nil }
             return try? JSONDecoder().decode(ModelCatalog.self, from: data)
         }
-        return candidates.max { ($0.version, $0.updated) < ($1.version, $1.updated) }
+        var catalog = candidates.max { ($0.version, $0.updated) < ($1.version, $1.updated) }
             ?? ModelCatalog(version: 0, updated: "", notes: [], speech: [])
+        catalog.notes += (catalog.notesSplit ?? []).filter { $0.fits(.current) }
+        return catalog
     }
 
     /// Downloads the latest catalog; returns it if it parsed.

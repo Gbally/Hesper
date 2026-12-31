@@ -7,7 +7,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from .config import MODELS_DIR, Config
+from .config import MODELS_DIR, Config, is_gguf
 from .progress import step
 
 SHERPA = "https://github.com/k2-fsa/sherpa-onnx/releases/download"
@@ -39,13 +39,26 @@ def _repo_size(repo: str) -> int:
 
 
 def _gguf_size(model: str) -> int:
-    """A llama.cpp model "repo:quant": the size of that one file (the repo holds every quantization)."""
+    """A llama.cpp model "repo:quant": the size of that one file, or of its parts (the repo holds every
+    quantization)."""
     from huggingface_hub import HfApi
+
+    from .llama_server import is_quant
 
     repo, quant = model.split(":", 1)
     info = HfApi().model_info(repo, files_metadata=True)
-    return sum(s.size or 0 for s in info.siblings
-               if s.rfilename.lower().endswith(f"{quant.lower()}.gguf") and "mmproj" not in s.rfilename)
+    return sum(s.size or 0 for s in info.siblings if is_quant(s.rfilename, quant))
+
+
+def _check_space(size: int, folder: Path, more: float = 0) -> None:
+    """Stops before a download the disk can't hold (what's already there of it counts). more: what
+    comes with it."""
+    import shutil
+
+    there = sum(f.stat().st_size for f in folder.rglob("*") if f.is_file()) if folder.exists() else 0
+    need, free = size - there + more, shutil.disk_usage(MODELS_DIR).free
+    if need > 0 and free < need + 2e9:  # 2 GB left for everything else
+        raise SystemExit(f"Not enough disk space: this model needs {(need + 2e9) / 1e9:.0f} GB free, there are {free / 1e9:.0f} GB.")
 
 
 def _watching(folder: Path, base: float, total: float, fetch):
@@ -74,12 +87,32 @@ def _hf_download(repo: str, base: float, total: float):
               lambda: snapshot_download(repo))
 
 
+def _engine_space(model: str) -> float:
+    """Bytes _fetch_engine needs on the disk while it unpacks."""
+    from .llama_server import SPLIT_MODELS, split_builds, split_ready
+
+    return 1.5e9 * len(split_builds()) if SPLIT_MODELS.search(model) and not split_ready() else 0
+
+
+def _fetch_engine(model: str) -> None:
+    """The llama.cpp that Qwen4 needs on a Mac or on Linux, before the model itself."""
+    from .llama_server import SPLIT_MODELS, fetch_split, split_builds, split_ready
+
+    if not SPLIT_MODELS.search(model) or not split_builds() or split_ready():
+        return
+    size = 0.83e9 if len(split_builds()) > 1 else 0.02e9  # with CUDA's libraries, or alone
+    step("Downloading %@ (%@ GB)", "llama.cpp", f"{size / 1e9:.1f}" if size > 1e8 else f"{size / 1e9:.2f}")
+    fetch_split(lambda done: _progress(done, size))
+    step("Downloading %@ (%@ GB)", model.split("/")[-1], f"{_gguf_size(model) / 1e9:.1f}")
+
+
 def _llama_download(cfg: Config, base: float, total: float):
     """llama-server fetches its model itself the first time (-hf), into the cache it reads from."""
     from .llama_server import server
 
     srv = server(cfg)
-    _watching(MODELS_DIR / "gguf", base, total, srv.start)
+    _fetch_engine(cfg.llm_model)
+    _watching(_gguf_folder(cfg.llm_model), base, total, srv.start)  # not the models already there
     srv.stop()
 
 
@@ -95,8 +128,12 @@ def run_setup(cfg: Config):
     labels = ("Downloading the speech recognition model (%@ GB)", "Downloading the summary model (%@ GB)",
               "Downloading the language detection model (%@ GB)")
     if IS_MAC:
-        models = [(repo, label, _hf_download) for repo, label in zip((cfg.whisper_model, cfg.llm_model, LANGUAGE_ID_MODEL), labels)]
-        sizes = {repo: _repo_size(repo) for repo, _, _ in models}
+        def notes(_, b, t):
+            return _llama_download(cfg, b, t)
+
+        models = [(repo, label, notes if is_gguf(repo) else _hf_download)
+                  for repo, label in zip((cfg.whisper_model, cfg.llm_model, LANGUAGE_ID_MODEL), labels)]
+        sizes = {repo: _gguf_size(repo) if is_gguf(repo) else _repo_size(repo) for repo, _, _ in models}
     else:  # faster-whisper's names → their repos; the notes model is one file of a GGUF repo, for llama.cpp
         from faster_whisper.utils import _MODELS
 
@@ -152,12 +189,13 @@ def download_model(repo: str) -> None:
     """Download one model (when switching models in the app), with progress."""
     from .hardware import IS_MAC
 
-    if not IS_MAC and ":" in repo:  # a llama.cpp model: llama-server fetches its one file itself
+    if is_gguf(repo):  # a llama.cpp model: llama-server fetches its one file itself
         from dataclasses import replace
 
         from .config import load_config
 
         size = _gguf_size(repo)
+        _check_space(size, _gguf_folder(repo), _engine_space(repo))
         step("Downloading %@ (%@ GB)", repo.split("/")[-1], f"{size / 1e9:.1f}")
         _llama_download(replace(load_config(), llm_model=repo), 0, size)
         step("Ready")
@@ -198,16 +236,23 @@ def delete_model(repo: str) -> float:
 
     from .hardware import IS_MAC
 
-    if not IS_MAC and ":" in repo:  # one quantization's file(s) of a GGUF repo
-        quant = repo.split(":", 1)[1].lower()
-        files = [f for f in _gguf_folder(repo).rglob("*.gguf") if f.name.lower().endswith(f"{quant}.gguf")]
+    if is_gguf(repo):  # one quantization's file(s) of a GGUF repo
+        from .llama_server import SPLIT_DIR, SPLIT_MODELS, is_quant
+
+        quant = repo.split(":", 1)[1]
+        files = [f for f in _gguf_folder(repo).rglob("*.gguf") if is_quant(f.name, quant)]
         freed = sum(f.stat().st_size for f in files if f.exists())
-        for f in files:
+        for f in files:  # llama.cpp may keep the file in blobs/, the snapshot only linking to it
+            blob = f.resolve()
             f.unlink(missing_ok=True)
+            if _gguf_folder(repo).resolve() in blob.parents:
+                blob.unlink(missing_ok=True)
         if not any(_gguf_folder(repo).rglob("*.gguf")):
             import shutil
 
             shutil.rmtree(_gguf_folder(repo), ignore_errors=True)
+            if SPLIT_MODELS.search(repo):
+                shutil.rmtree(SPLIT_DIR, ignore_errors=True)  # only there for this model
         return freed / 1e9
     if not IS_MAC:
         repo = _pc_repo(repo)
@@ -233,23 +278,20 @@ def installed_models() -> dict[str, float]:
     from .hardware import IS_MAC
 
     found = {r.repo_id: round(r.size_on_disk / 1e9, 2) for r in scan_cache_dir().repos}
-    if IS_MAC:
-        return found
-    import re
+    from .llama_server import gguf_sizes
 
-    from faster_whisper.utils import _MODELS
+    if not IS_MAC:
+        from faster_whisper.utils import _MODELS
 
-    names: dict[str, str] = {}
-    for name, repo in _MODELS.items():  # "turbo" and "large-v3-turbo" are one repo: the settings say the long name
-        if len(name) > len(names.get(repo, "")):
-            names[repo] = name
-    found = {names.get(repo, repo): gb for repo, gb in found.items()}
+        names: dict[str, str] = {}
+        for name, repo in _MODELS.items():  # "turbo" and "large-v3-turbo" are one repo: the settings say the long name
+            if len(name) > len(names.get(repo, "")):
+                names[repo] = name
+        found = {names.get(repo, repo): gb for repo, gb in found.items()}
     for folder in (MODELS_DIR / "gguf").glob("models--*"):
         repo = folder.name[len("models--"):].replace("--", "/")
-        for f in folder.rglob("*.gguf"):
-            m = re.search(r"-((?:UD-)?I?Q\d\w*|BF16|F16|F32)\.gguf$", f.name, re.I)
-            if m and "mmproj" not in f.name:
-                found[f"{repo}:{m.group(1)}"] = round(f.stat().st_size / 1e9, 2)
+        for quant, size in gguf_sizes(folder.rglob("*.gguf")).items():
+            found[f"{repo}:{quant}"] = round(size / 1e9, 2)
     return found
 
 
@@ -326,6 +368,8 @@ def _check_pc_model(repo: str, kind: str) -> dict:
         return result(False, "", "Hesper's notes engine on Windows runs GGUF models (llama.cpp): this repository has none.")
     if not quant:
         return result(False, "gguf", "Say which file to use: the link followed by :Q4_K_M, for example.")
-    if not any(f.lower().endswith(f"{quant.lower()}.gguf") for f in ggufs):
+    from .llama_server import is_quant
+
+    if not any(is_quant(f, quant) for f in ggufs):
         return result(False, "gguf", "No “%@” file in this repository.", quant)
     return result(True, "gguf", "A GGUF model for llama.cpp (%@).", quant)
