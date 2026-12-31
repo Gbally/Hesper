@@ -175,6 +175,10 @@ struct Meeting: Identifiable, Equatable {
     /// Recorded but never transcribed (e.g. the app quit while processing).
     var needsProcessing: Bool { hasAudio && !hasTranscript && error == nil }
 
+    /// Transcribed, but the notes were never written (the app quit, crashed or was updated while
+    /// writing them), unless it waits for them on purpose ("notes later").
+    var notesUnwritten: Bool { hasAudio && hasTranscript && notes == nil && error == nil && LaterNotes.read(folder) == nil }
+
     func url(_ name: String) -> URL { folder.appendingPathComponent(name) }
 
     static func load(_ folder: URL) -> Meeting? {

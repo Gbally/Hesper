@@ -328,11 +328,16 @@ final class AppModel: ObservableObject {
         cleanUpOldAudio()
     }
 
-    /// Finish meetings that were recorded but never processed (app quit or crashed meanwhile).
+    /// Finish meetings that were recorded but not processed to the end (app quit or crashed meanwhile).
+    /// One whose notes weren't written is still in the working folder: a processed one has left it.
     private func resumeUnprocessed() {
         guard phase == .ready, !resumedUnprocessed else { return }
         resumedUnprocessed = true
-        for m in meetings where m.needsProcessing && m.id != recordingID { enqueue(.process(m.id)) }
+        let work = Self.workDir.standardizedFileURL
+        for m in meetings where m.id != recordingID
+            && (m.needsProcessing || m.notesUnwritten && m.folder.deletingLastPathComponent().standardizedFileURL == work) {
+            enqueue(.process(m.id))
+        }
     }
 
     func meeting(_ id: Meeting.ID) -> Meeting? { meetings.first { $0.id == id } }

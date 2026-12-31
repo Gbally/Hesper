@@ -327,7 +327,7 @@ Test on the PC, then release:
    - Speech Whisper skipped is found: a stretch of speech that came out with no words is transcribed again
    - A meeting in a language you didn't tick no longer loses the other side's lines
    - Faster transcription (CTranslate2 4.9.4)
-   - An error no longer stops the queue; quitting stops the notes engine; removing Hesper keeps the recordings without notes yet
+   - An error no longer stops the queue; quitting stops the notes engine, and a meeting quit while its notes were being written gets them at the next start; removing Hesper keeps the recordings without notes yet
    - Settings and notes are saved safely, also in a OneDrive folder
    - Small fixes: numbers that look like dates no longer stop the notes, imported transcripts keep their times, the brief shows for every meeting of a series
    ```
