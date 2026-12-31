@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-19",
+  "updated": "2026-12-13",
   "notes": [
     {
       "id": "qwen3-4b",
@@ -196,6 +196,29 @@
         "description": "Bigger: for PCs with 8 GB or more of graphics memory, or for notes written while you're away.",
         "descriptions": {
           "fr": "Plus gros : pour les PC avec 8 Go de mémoire graphique ou plus, ou pour les notes écrites pendant votre absence."
+        }
+      }
+    ],
+    "notes_split": [
+      {
+        "id": "qwen4-35b-a3b-gguf",
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+        "name": "Qwen4 35B",
+        "size_gb": 32.04,
+        "min_vram_gb": 8,
+        "min_ram_gb": 32,
+        "recommended_ram_gb": 32,
+        "quality": 5,
+        "speed": 1,
+        "license": "Apache-2.0",
+        "tested": "2026-12-13",
+        "description": "Best notes: catches more figures and risks. About three times slower than Qwen3.5 4B, and takes nearly all the memory while writing.",
+        "descriptions": {
+          "fr": "Les meilleures notes : retient plus de chiffres et de risques. Environ trois fois plus lent que Qwen3.5 4B, et occupe presque toute la mémoire pendant l'écriture.",
+          "es": "Las mejores notas: recoge más cifras y riesgos. Unas tres veces más lento que Qwen3.5 4B, y ocupa casi toda la memoria mientras escribe.",
+          "pt": "As melhores notas: capta mais números e riscos. Cerca de três vezes mais lento que o Qwen3.5 4B, e ocupa quase toda a memória enquanto escreve.",
+          "ja": "最良のメモ：数値やリスクをより多く拾います。Qwen3.5 4B の約 3 倍の時間がかかり、作成中はメモリをほぼすべて使います。",
+          "zh-Hans": "最好的笔记：数字和风险更全。速度约为 Qwen3.5 4B 的三分之一，生成时几乎占满内存。"
         }
       }
     ],
