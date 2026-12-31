@@ -1,7 +1,7 @@
 {
-    "version": "0.7.5",
-    "build": 4,
-    "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.5/Hesper-0.7.5-x86_64.AppImage",
-    "sha256": "94fdda6e46aadc362cd575d58b8f9fa7bcea2579572dcbc26055a29e5e5bc0e7",
-    "notes": "- Notepad: take notes without recording (a client visit, a call on another phone\u2026), then one click puts them in order: topics, decisions, open questions and to-dos. What you typed is kept as typed.\n- Old audio is deleted by the meeting's date, as set in Settings\n- Small fixes to the notes engine"
+    "version": "0.7.6",
+    "build": 5,
+    "url": "https://github.com/Gbally/Hesper/releases/download/v0.7.6/Hesper-0.7.6-x86_64.AppImage",
+    "sha256": "ee9d098695f6892ea32c2fe734fc718ca3c2912e7163fc1821c77edf1ec6acb9",
+    "notes": "- New optional notes model, Qwen4 35B: the best notes, for PCs with an NVIDIA card (8 GB) and 32 GB of memory\n- Speech Whisper skipped is found: a stretch of speech that came out with no words is transcribed again\n- A meeting in a language you didn't tick no longer loses the other side's lines\n- Faster transcription (CTranslate2 4.9.4); importing an audio file works again\n- An error no longer stops the queue; quitting stops the notes engine, and a meeting quit while its notes were being written gets them at the next start\n- Small fixes: numbers that look like dates no longer stop the notes, imported transcripts keep their times, the brief shows for every meeting of a series"
 }
