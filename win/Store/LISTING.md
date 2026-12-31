@@ -89,7 +89,7 @@ Expected rating: 3+ / Everyone.
 
 - **Product name:** Hesper
 - **Screenshots (Desktop):** `01-notes.png`, `02-recording.png`, `03-transcript.png`, `04-dark.png`
-  from `build-cache\store-shots\<lang>\` (the app in that language; `en` if not made), each with its
+  from `build-cache\store-shots\<lang>\` (the app and its invented meetings in that language), each with its
   caption below.
 - **Store logos → 1:1 app tile icon (300 × 300):** `tile-300x300.png`.
 - **Super hero art (16:9, optional):** `hero-1920x1080.png`.
@@ -97,7 +97,8 @@ Expected rating: 3+ / Everyone.
 - **Additional license terms:** Free and open source software under the MIT License:
   https://github.com/Gbally/Hesper/blob/main/LICENSE
 - **Developed by:** Gbally
-- **What's new in this version:** leave empty for the first submission.
+- **What's new in this version:** each language's text below, to rewrite at every version. Leave out what the
+  Store does itself (updates, removing Hesper: Windows deletes its folder, recordings without notes included).
 
 ---
 
@@ -115,6 +116,8 @@ It records your microphone and what your PC plays (Teams, Zoom, Google Meet, Web
 • To-dos are checked against what was really said, so nothing is made up.
 • Name a colleague once and Hesper recognises their voice in later meetings.
 • Ask a question across your meetings and get an answer with its sources.
+• Notepad: take notes without recording, then put them in order in one click; what you typed is kept as typed.
+• Optional: a larger notes model, Qwen4 35B, for PCs with an NVIDIA graphics card (8 GB) and 32 GB of memory (a 32 GB download).
 • Classic Outlook's calendar (or a calendar link) names the meeting and its attendees.
 • The app speaks English, French, Spanish, Portuguese, Japanese and Chinese; notes are written in the meeting's language.
 
@@ -123,6 +126,18 @@ On first launch, Hesper downloads its AI engine and models (about 4–6 GB, once
 Free and open source (MIT): https://github.com/Gbally/Hesper
 
 Always tell the other participants that you're recording, and follow your company's rules and the law where you are.
+```
+
+**What's new in this version** (0.7.6)
+
+```
+- New optional notes model, Qwen4 35B: our best notes, for PCs with an NVIDIA graphics card (8 GB) and 32 GB of memory (a 32 GB download)
+- Skipped speech is found: a stretch of speech that came out with no words is transcribed again
+- A meeting in a language you didn't tick no longer loses the other side's lines
+- Updated speech recognition engine
+- An error no longer stops the queue; quitting stops the notes engine, and a meeting quit while its notes were being written gets them at the next start
+- Settings and notes are saved more safely, also in a OneDrive folder
+- Small fixes: numbers that look like dates no longer stop the notes, imported transcripts keep their times, the brief shows for every meeting of a series
 ```
 
 **Short description**
@@ -184,6 +199,8 @@ Il enregistre votre micro et ce que joue votre PC (Teams, Zoom, Google Meet, Web
 • Les tâches sont vérifiées par rapport à ce qui a vraiment été dit : rien n'est inventé.
 • Nommez un collègue une fois, Hesper reconnaît sa voix aux réunions suivantes.
 • Posez une question sur l'ensemble de vos réunions et obtenez une réponse avec ses sources.
+• Bloc-notes : prenez des notes sans enregistrer, puis mettez-les en ordre en un clic ; ce que vous avez tapé est gardé tel quel.
+• En option : un modèle de notes plus gros, Qwen4 35B, pour les PC avec une carte graphique NVIDIA (8 Go) et 32 Go de mémoire (32 Go à télécharger).
 • L'agenda d'Outlook classique (ou un lien d'agenda) nomme la réunion et ses participants.
 • L'app parle français, anglais, espagnol, portugais, japonais et chinois ; les notes sont rédigées dans la langue de la réunion.
 
@@ -192,6 +209,18 @@ Au premier lancement, Hesper télécharge son moteur et ses modèles d'IA (envir
 Gratuit et open source (MIT) : https://github.com/Gbally/Hesper
 
 Prévenez toujours les autres participants que vous enregistrez, et respectez les règles de votre entreprise et la loi de votre pays.
+```
+
+**What's new in this version** (0.7.6)
+
+```
+- Nouveau modèle de notes en option, Qwen4 35B : nos meilleures notes, pour les PC avec une carte graphique NVIDIA (8 Go) et 32 Go de mémoire (32 Go à télécharger)
+- Les paroles sautées sont retrouvées : un passage parlé resté sans aucun mot est transcrit à nouveau
+- Une réunion dans une langue que vous n'avez pas cochée ne perd plus les phrases des autres participants
+- Moteur de reconnaissance vocale mis à jour
+- Une erreur n'arrête plus la file d'attente ; quitter Hesper arrête le moteur de notes, et une réunion interrompue pendant l'écriture de ses notes les reçoit au prochain démarrage
+- Réglages et notes enregistrés de façon plus sûre, y compris dans un dossier OneDrive
+- Petites corrections : les nombres qui ressemblent à des dates n'arrêtent plus les notes, les transcriptions importées gardent leurs horaires, le rappel avant réunion s'affiche pour chaque réunion d'une série
 ```
 
 **Short description**
@@ -253,6 +282,8 @@ Graba tu micrófono y lo que reproduce tu PC (Teams, Zoom, Google Meet, Webex…
 • Las tareas se comprueban con lo que realmente se dijo: no se inventa nada.
 • Pon nombre a un compañero una vez y Hesper reconocerá su voz en las siguientes reuniones.
 • Haz una pregunta sobre todas tus reuniones y obtén una respuesta con sus fuentes.
+• Bloc de notas: toma notas sin grabar y ordénalas con un clic; lo que escribiste se conserva tal cual.
+• Opcional: un modelo de notas más grande, Qwen4 35B, para PC con una tarjeta gráfica NVIDIA (8 GB) y 32 GB de memoria (descarga de 32 GB).
 • El calendario de Outlook clásico (o un enlace de calendario) pone nombre a la reunión y a sus asistentes.
 • La app está en español, inglés, francés, portugués, japonés y chino; las notas se escriben en el idioma de la reunión.
 
@@ -261,6 +292,18 @@ La primera vez, Hesper descarga su motor y sus modelos de IA (unos 4–6 GB, una
 Gratis y de código abierto (MIT): https://github.com/Gbally/Hesper
 
 Avisa siempre a los demás participantes de que estás grabando, y respeta las normas de tu empresa y la ley de tu país.
+```
+
+**What's new in this version** (0.7.6)
+
+```
+- Nuevo modelo de notas opcional, Qwen4 35B: nuestras mejores notas, para PC con una tarjeta gráfica NVIDIA (8 GB) y 32 GB de memoria (descarga de 32 GB)
+- Se recupera el habla omitida: un tramo hablado que quedó sin palabras se transcribe de nuevo
+- Una reunión en un idioma que no marcaste ya no pierde las frases de los demás
+- Motor de reconocimiento de voz actualizado
+- Un error ya no detiene la cola; al salir de Hesper se detiene el motor de notas, y una reunión interrumpida mientras se escribían sus notas las recibe en el siguiente inicio
+- Los ajustes y las notas se guardan de forma más segura, también en una carpeta de OneDrive
+- Pequeñas correcciones: los números que parecen fechas ya no detienen las notas, las transcripciones importadas conservan sus tiempos, el aviso previo aparece en cada reunión de una serie
 ```
 
 **Short description**
@@ -322,6 +365,8 @@ Ele grava seu microfone e o que o seu PC reproduz (Teams, Zoom, Google Meet, Web
 • As tarefas são conferidas com o que foi realmente dito: nada é inventado.
 • Dê nome a um colega uma vez e o Hesper reconhece a voz dele nas próximas reuniões.
 • Faça uma pergunta sobre todas as suas reuniões e receba uma resposta com as fontes.
+• Bloco de notas: faça anotações sem gravar e organize-as com um clique; o que você digitou fica como foi digitado.
+• Opcional: um modelo de notas maior, Qwen4 35B, para PCs com placa de vídeo NVIDIA (8 GB) e 32 GB de memória (download de 32 GB).
 • O calendário do Outlook clássico (ou um link de calendário) dá nome à reunião e aos participantes.
 • O app fala português, inglês, francês, espanhol, japonês e chinês; as notas são escritas no idioma da reunião.
 
@@ -330,6 +375,18 @@ Na primeira vez, o Hesper baixa seu mecanismo e seus modelos de IA (cerca de 4�
 Gratuito e de código aberto (MIT): https://github.com/Gbally/Hesper
 
 Sempre avise os outros participantes de que você está gravando, e siga as regras da sua empresa e a lei do seu país.
+```
+
+**What's new in this version** (0.7.6)
+
+```
+- Novo modelo de notas opcional, Qwen4 35B: nossas melhores notas, para PCs com placa de vídeo NVIDIA (8 GB) e 32 GB de memória (download de 32 GB)
+- A fala omitida é recuperada: um trecho falado que ficou sem nenhuma palavra é transcrito de novo
+- Uma reunião em um idioma que você não marcou não perde mais as falas dos outros
+- Mecanismo de reconhecimento de fala atualizado
+- Um erro não interrompe mais a fila; sair do Hesper encerra o mecanismo de notas, e uma reunião interrompida enquanto suas notas eram escritas as recebe na próxima inicialização
+- Ajustes e notas são salvos com mais segurança, também em uma pasta do OneDrive
+- Pequenas correções: números que parecem datas não interrompem mais as notas, as transcrições importadas mantêm seus horários, o lembrete antes da reunião aparece em cada reunião de uma série
 ```
 
 **Short description**
@@ -391,6 +448,8 @@ Hesper は会議を録音し、PC 上でメモにまとめます。クラウド�
 • ToDo は実際の発言と照合されるので、作り話は入りません。
 • 同僚の名前を一度付ければ、次の会議からその声を聞き分けます。
 • すべての会議に対して質問し、出典付きの回答を得られます。
+• メモ帳：録音せずにメモを取り、ワンクリックで整理。入力した内容はそのまま残ります。
+• オプション：より大きなメモ用モデル Qwen4 35B（8 GB の NVIDIA グラフィックス カードと 32 GB のメモリを搭載した PC 向け、ダウンロードは 32 GB）。
 • 従来の Outlook の予定表（または予定表のリンク）から、会議名と参加者を取得します。
 • アプリは日本語、英語、フランス語、スペイン語、ポルトガル語、中国語に対応。メモは会議の言語で書かれます。
 
@@ -399,6 +458,18 @@ Hesper は会議を録音し、PC 上でメモにまとめます。クラウド�
 無料のオープンソース（MIT）：https://github.com/Gbally/Hesper
 
 録音するときは必ずほかの参加者に伝え、会社の規則と各国の法律に従ってください。
+```
+
+**What's new in this version** (0.7.6)
+
+```
+- 新しいオプションのメモ用モデル Qwen4 35B：これまでで最良のメモを作成します。8 GB の NVIDIA グラフィックス カードと 32 GB のメモリを搭載した PC 向け（ダウンロードは 32 GB）
+- 抜け落ちた発言を補完：言葉がまったく書き起こされなかった発話部分を、もう一度文字起こしします
+- 選択していない言語の会議でも、相手の発言が失われなくなりました
+- 音声認識エンジンを更新
+- エラーが起きても処理待ちの会議は止まりません。Hesper を終了するとメモ生成エンジンも停止し、メモの作成中に中断された会議は次回の起動時に処理されます
+- 設定とメモをより安全に保存（OneDrive フォルダーでも）
+- 小さな修正：日付に似た数字でメモ作成が止まる問題、読み込んだ文字起こしの時刻、定例会議ごとの事前のお知らせ
 ```
 
 **Short description**
@@ -460,6 +531,8 @@ Hesper 录制你的会议并在你的电脑上整理成笔记：任何内容都�
 • 待办事项会与实际说过的话逐一核对，不会凭空编造。
 • 给同事的声音命名一次，之后的会议中 Hesper 就能认出他。
 • 对所有会议提问，获得附带来源的回答。
+• 记事本：不录音也能记笔记，一键即可整理；你输入的内容会原样保留。
+• 可选：更大的笔记模型 Qwen4 35B，适用于配备 NVIDIA 显卡（8 GB）和 32 GB 内存的电脑（需下载 32 GB）。
 • 经典版 Outlook 日历（或日历链接）为会议及其参与者命名。
 • 应用支持中文、英语、法语、西班牙语、葡萄牙语和日语；笔记使用会议的语言撰写。
 
@@ -468,6 +541,18 @@ Hesper 录制你的会议并在你的电脑上整理成笔记：任何内容都�
 免费开源（MIT）：https://github.com/Gbally/Hesper
 
 录音前请务必告知其他参与者，并遵守你所在公司的规定和当地法律。
+```
+
+**What's new in this version** (0.7.6)
+
+```
+- 新增可选笔记模型 Qwen4 35B：我们目前最好的笔记，适用于配备 NVIDIA 显卡（8 GB）和 32 GB 内存的电脑（需下载 32 GB）
+- 找回漏掉的语音：有人说话却没有转写出任何文字的片段会重新转写
+- 会议使用了你未勾选的语言时，不再丢失其他人的发言
+- 更新了语音识别引擎
+- 出错时不再中断处理队列；退出 Hesper 时笔记引擎会一并停止，生成笔记时被中断的会议会在下次启动时继续处理
+- 设置和笔记的保存更安全，在 OneDrive 文件夹中也是如此
+- 小修复：看起来像日期的数字不再中断笔记，导入的转写保留时间，系列会议的每一次都会显示会前提醒
 ```
 
 **Short description**

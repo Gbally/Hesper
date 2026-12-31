@@ -4,7 +4,11 @@
 # screen's scale). Also the 300x300 tile icon and a hero picture (no text, as the Store asks).
 #
 #   .\scripts\store_screenshots.ps1            the app in English
-#   .\scripts\store_screenshots.ps1 -Lang fr   the app in French (the invented meetings stay in English)
+#   .\scripts\store_screenshots.ps1 -Lang fr   the app and its invented meetings in French
+#
+# The meetings are written in English; win\Store\demo-texts\<lang>.json has the other languages' words
+# for what the pictures show ("English text": "its translation"; the rest of the notes, out of sight,
+# stays in English). The pages' clock is set to the demo's day, so that the dates always fit the words.
 #
 # Output: build-cache\store-shots\<lang>\ (01-notes.png ...). The app runs with a test data folder
 # (HESPER_HOME, in build-cache) and HESPER_DEMO=1: it never reads this PC's settings, meetings,
@@ -35,16 +39,24 @@ Write-Host "- Building Hesper"
 & $Dotnet publish win\Hesper -c Release -r win-x64 --self-contained -p:PublishSingleFile=false -p:DebugType=none -o $App | Select-String -Pattern "error|Hesper ->"
 if ($LASTEXITCODE -ne 0) { throw "The build failed." }
 
-# 2. The invented meetings, moved in time so that the client call is today (the demo is set in the
-#    week of Monday 23 November 2026), and the test data folder's settings
+# 2. The invented meetings in the app's language, and the test data folder's settings
 foreach ($d in @($DemoHome, $Notes, $Raw, $Out)) { if (Test-Path $d) { Remove-Item -Recurse -Force $d } }
 New-Item -ItemType Directory -Force $DemoHome, $Notes, $Out | Out-Null
-$Days = ((Get-Date).Date - [datetime]"2026-11-23").Days
+$Texts = [ordered]@{}
+if ($Lang -ne "en") {
+    ([IO.File]::ReadAllText((Join-Path $Root "win\Store\demo-texts\$Lang.json")) | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $Texts[$_.Name] = $_.Value }
+}
+function ConvertTo-Quoted([string]$s) { '"' + $s.Replace('\', '\\').Replace('"', '\"').Replace("`n", '\n') + '"' }  # as JSON and JavaScript write it
+function Get-Text([string]$s) {
+    if ($Lang -eq "en") { return ConvertTo-Quoted $s }
+    if (-not $Texts.Contains($s)) { throw "No text in demo-texts\$Lang.json for: $s" }
+    ConvertTo-Quoted $Texts[$s]
+}
 foreach ($meeting in Get-ChildItem win\Store\demo -Directory) {
     New-Item -ItemType Directory -Force (Join-Path $Notes $meeting.Name) | Out-Null
     foreach ($f in Get-ChildItem $meeting.FullName -File) {
         $text = [IO.File]::ReadAllText($f.FullName)
-        $text = [regex]::Replace($text, '(?<=")\d{4}-\d{2}-\d{2}', { param($m) ([datetime]::ParseExact($m.Value, "yyyy-MM-dd", $null)).AddDays($Days).ToString("yyyy-MM-dd") })
+        foreach ($k in $Texts.Keys) { $text = $text.Replace((ConvertTo-Quoted $k), (ConvertTo-Quoted $Texts[$k])) }
         [IO.File]::WriteAllText((Join-Path (Join-Path $Notes $meeting.Name) $f.Name), $text)
     }
 }
@@ -55,19 +67,24 @@ $Settings = [ordered]@{
 [IO.File]::WriteAllText((Join-Path $DemoHome "settings.json"), ($Settings | ConvertTo-Json))
 
 # 3. The shots: a page, its size, light or dark, and what to show in it (JavaScript run in the page)
-$Clean = 'state.betterModel = null; state.laterPending = false; state.memory = null; state.job = null; state.answer = null;'
+# The demo's day, Monday 23 November 2026 at 14:23: the client call was this morning
+$Clock = 'if (!window.demoClock) { const Real = Date, gap = new Real(2026, 10, 23, 14, 23) - Real.now(); window.demoClock = true;' +
+    ' window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + gap); } static now() { return Real.now() + gap; } }; } '
+$Clean = $Clock + 'state.betterModel = null; state.laterPending = false; state.memory = null; state.job = null; state.answer = null; renderHome();'
 $Recording = $Clean + @'
 state.recording = { elapsed: 1384, mic: 0.2, system: 0.34, notices: [], id: "demo-recording", template: null, asking: null, paused: false,
-  event: { title: "Helios Energy: contract terms", end: new Date(Date.now() + 26 * 60000).toISOString() },
-  notes: "Their legal team wants the liability cap at 1x annual fees\n[ ] send the redlined contract to Laura" };
+  event: { title: TITLE, end: new Date(Date.now() + 26 * 60000).toISOString() },
+  notes: NOTES };
 drawContent(); drawLive();
-'@
+'@.Replace("TITLE", (Get-Text "Helios Energy: contract terms")).Replace("NOTES",
+    (Get-Text "Their legal team wants the liability cap at 1x annual fees`n[ ] send the redlined contract to Laura"))
 $Ask = $Clean + @'
-state.answer = { question: "What did we promise Northwind?", result: {
-  answer: "A revised quote and statement of work in two phases by Wednesday (Lisa) [1]. Go-live on December 1st without single sign-on, with single sign-on in January [1]. Alex Martin confirms by Friday that backups can move to the EU [1].",
-  sources: [{ n: 1, id: "northwind-renewal", title: "Q4 renewal with Northwind", date: new Date().toLocaleDateString(locale(), { day: "numeric", month: "short" }) }] } };
+state.answer = { question: QUESTION, result: {
+  answer: ANSWER,
+  sources: [{ n: 1, id: "northwind-renewal", title: TITLE, date: new Date().toLocaleDateString(locale(), { day: "numeric", month: "short" }) }] } };
 drawContent();
-'@
+'@.Replace("QUESTION", (Get-Text "What did we promise Northwind?")).Replace("TITLE", (Get-Text "Q4 renewal with Northwind")).Replace("ANSWER",
+    (Get-Text "A revised quote and statement of work in two phases by Wednesday (Lisa) [1]. Go-live on December 1st without single sign-on, with single sign-on in January [1]. Alex Martin confirms by Friday that backups can move to the EU [1]."))
 $Shots = @(
     @{ name = "today"; page = "home"; width = 400; height = 600; popover = $true; script = $Clean + 'tab = "today"; drawContent(); drawTabs();' }
     # taller than the popover (as the resizable home window can be): the recording card fills 600 points,
@@ -75,9 +92,9 @@ $Shots = @(
     @{ name = "recording"; page = "home"; width = 400; height = 720; popover = $true; script = $Recording }
     @{ name = "todos"; page = "home"; width = 400; height = 600; popover = $true; script = $Clean + 'tab = "todos"; drawContent(); drawTabs();' }
     @{ name = "ask"; page = "home"; width = 400; height = 600; popover = $true; script = $Ask }
-    @{ name = "meeting"; page = "meeting/northwind-renewal"; width = 760; height = 900 }
-    @{ name = "transcript"; page = "meeting/northwind-renewal"; width = 760; height = 900; script = 'view = "transcript"; renderMeeting();' }
-    @{ name = "meeting-dark"; page = "meeting/northwind-renewal"; width = 760; height = 900; dark = $true }
+    @{ name = "meeting"; page = "meeting/northwind-renewal"; width = 760; height = 900; script = $Clock + 'renderMeeting();' }
+    @{ name = "transcript"; page = "meeting/northwind-renewal"; width = 760; height = 900; script = $Clock + 'view = "transcript"; renderMeeting();' }
+    @{ name = "meeting-dark"; page = "meeting/northwind-renewal"; width = 760; height = 900; dark = $true; script = $Clock + 'renderMeeting();' }
     @{ name = "today-dark"; page = "home"; width = 400; height = 600; popover = $true; dark = $true; script = $Clean + 'tab = "today"; drawContent(); drawTabs();' }
 )
 $ShotsFile = Join-Path $Work "shots.json"

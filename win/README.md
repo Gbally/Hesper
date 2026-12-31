@@ -53,7 +53,8 @@ engine or settings with the downloaded exe.
 The package needs `win\Store\identity.json` filled in from Partner Center (Hesper → Product
 management → Product identity) and committed code. Package version X.Y.Z.0 (the Store keeps the
 4th number): each upload needs a higher version. The pictures are the app's own windows
-(`--capture DIR SHOTS.json`) with the invented meetings of `win/Store/demo`, in a test data folder
+(`--capture DIR SHOTS.json`) with the invented meetings of `win/Store/demo` (their words in the other languages:
+`win/Store/demo-texts`), in a test data folder
 (`HESPER_HOME` + `HESPER_DEMO=1`: counts as set up, reads nothing of the PC's Hesper).
 `win/Store/LISTING.md` has every field Partner Center asks for, in the six languages. The exe
 (`release_windows.ps1`) is unchanged by all this.
