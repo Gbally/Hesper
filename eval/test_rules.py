@@ -353,6 +353,13 @@ def test_not_now_not_done_not_availability():
     u = [U("Guillaume", "Hello, Erik.", 0), U("Guillaume", "How are you?", 2), U("Speaker 1", "Good, thanks. Did you get Leo sorted?", 4),
          U("Guillaume", "Hi everyone, let's start.", 9), U("Speaker 2", "Sure, I can go first today.", 12)]
     assert names.guess_names(u, [], "Guillaume") == {"Speaker 1": "Erik"}  # no calendar: the person greeted by name
+    # A greeting ends its sentence: the next sentence's first word is no name.
+    for said in ["Hello everyone. Hi. How are we doing?", "Hello. Hello. I'm here.", "Hello. Good afternoon.",
+                 "Hi, good afternoon, shall we start?", "Hello, Hello, can you hear me?"]:
+        u = [U("Speaker 1", said, 0), U("Speaker 2", "Yes, I can hear you fine now.", 3)]
+        assert names.guess_names(u, [], "Guillaume") == {}, said
+    u = [U("Speaker 1", "Hi Nadia, are you there?", 0), U("Speaker 2", "Yes, I can hear you fine now.", 3)]
+    assert names.guess_names(u, [], "Guillaume") == {"Speaker 2": "Nadia"}
 
 
 def test_running_the_meeting_and_empty_tasks():

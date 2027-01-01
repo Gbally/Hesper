@@ -13,6 +13,7 @@ import numpy as np
 from .audio import condense
 
 SR = 16_000
+WHISPER_CACHE_LIMIT = 1_000_000_000  # bytes of freed GPU buffers MLX may keep while Whisper runs
 
 # Phrases Whisper tends to invent on silence / music.
 HALLUCINATIONS = {
@@ -210,6 +211,13 @@ def _whisper(audio, model, language, vocabulary) -> tuple[list[Word], str]:
         return options(**kwargs)
 
     mt.DecodingOptions = with_vocabulary
+    # MLX keeps the GPU buffers it frees, to reuse them; with no limit that cache grew to ~3 GB over
+    # a meeting (peak 6 GB for Whisper alone, 8–9 GB with the speaker process beside it, over the
+    # 8 GB of the Mac, which then swaps). Capped at 1 GB: the same words, 3.3–3.8 GB, and faster
+    # (eval/asr_bench/ami.py and mem_probe.py, 2027-01). The notes model gets the usual limit back afterwards.
+    import mlx.core as mx
+
+    previous = mx.set_cache_limit(WHISPER_CACHE_LIMIT)
     try:
         result = mlx_whisper.transcribe(
             audio,
@@ -222,6 +230,8 @@ def _whisper(audio, model, language, vocabulary) -> tuple[list[Word], str]:
         )
     finally:
         mt.DecodingOptions = options
+        mx.set_cache_limit(previous)
+        mx.clear_cache()
     lang = result.get("language") or language or ""
     words: list[Word] = []
     for seg in result["segments"]:
@@ -285,13 +295,21 @@ def _transcribe_faster(audio, model, language, vocabulary) -> tuple[list[Word], 
 
 def speech_regions(audio: np.ndarray, min_gap: float = 0.4, relative: float = 0.08) -> list[tuple[float, float]]:
     """Simple energy-based voice activity detection → [(start, end)] in seconds. A frame is
-    speech when it is louder than `relative` × the track's loud level (95th percentile)."""
+    speech when it is louder than `relative` × the track's loud level (95th percentile) and
+    clearly louder (× 3) than its background (the quietest tenth of the frames) — but never needs
+    more than 0.15 × the loud level: in speech without a pause, the quietest tenth is speech too.
+
+    The background sets the bar, not a fixed level: a fixed 0.004 cut most of the speech of quiet
+    recordings (AMI meetings, 2027-01: 57 % of the words of one meeting, 5 % over 30 meetings, never
+    reaching Whisper nor the speaker separation). Now 0.3 %, with ~9 % of the audio still left out
+    as silence."""
     hop = int(0.03 * SR)
     n = len(audio) // hop
     if n == 0:
         return []
     rms = np.sqrt(np.mean(audio[: n * hop].reshape(n, hop) ** 2, axis=1))
-    threshold = max(0.004, relative * float(np.percentile(rms, 95)))
+    loud, background = float(np.percentile(rms, 95)), float(np.percentile(rms, 10))
+    threshold = max(0.0005, relative * loud, min(3 * background, 0.15 * loud))
     speech = rms > threshold
     regions, start, last = [], None, -1e9
     for i, s in enumerate(speech):

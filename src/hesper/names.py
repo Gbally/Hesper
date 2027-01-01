@@ -38,9 +38,12 @@ def _hands_over(text: str, name: str) -> bool:
     return len(re.findall(r"\w+", rest)) <= 3
 
 
-# Greeted, but not people ("Hi everyone", "Hello guys", "Morning team").
+# Greeted, but not people ("Hi everyone", "Hello guys", "Morning team"), or the next words of
+# the greeting ("Hello, good afternoon").
 GREETED_NOT_NAMES = set("""everyone everybody all guys team folks there you both sir madam ladies gentlemen people friends
-tous tout toutes equipe todos todas equipo alle leute tutti ragazzi pessoal gente""".split())
+tous tout toutes equipe todos todas equipo alle leute tutti ragazzi pessoal gente
+good nice welcome again how what sorry thanks okay yeah well afternoon evening""".split())
+GREETING = r"hello|hi|hey|morning|bonjour|salut|hola|hallo|ciao|buongiorno|ol[aá]|oi"
 
 
 def guess_names(utterances, invited: list[str], me: str) -> dict[str, str]:
@@ -51,9 +54,11 @@ def guess_names(utterances, invited: list[str], me: str) -> dict[str, str]:
     taken = {_plain(me.split()[0]) if me else ""}
     taken |= {_plain(u.speaker.split()[0]) for u in utterances if not UNNAMED.match(u.speaker)}
     if not invited:  # no calendar: the people greeted by name ("Hello, Erik", "Hi Leo") are the candidates
+        # Only a comma or spaces between the greeting and the name: "Hi. How are we doing?" and
+        # "Hello. Hello." start new sentences (AMI meetings, 2027-01: "How" and "Hello" became names).
         invited = sorted({m[2] for u in utterances for m in re.finditer(
-            r"\b(hello|hi|hey|morning|bonjour|salut|hola|hallo|ciao|buongiorno|ol[aá]|oi)\W+([A-ZÀ-Ý][a-zà-ÿ]{2,})\b", u.text, re.I)
-            if m[2][:1].isupper() and _plain(m[2]) not in GREETED_NOT_NAMES})
+            rf"\b({GREETING})[ \u00a0]*,?[ \u00a0]+([A-ZÀ-Ý][a-zà-ÿ]{{2,}})\b", u.text, re.I)
+            if m[2][:1].isupper() and _plain(m[2]) not in GREETED_NOT_NAMES and not re.fullmatch(GREETING, m[2], re.I)})
     first = {}
     for full in invited:
         parts = full.split()
