@@ -1,0 +1,61 @@
+{
+ "words_from": "2027-01-01-cohere-nano-fixed-all",
+ "embedding": "nemo_en_titanet_small.onnx",
+ "threshold": 0.6,
+ "turns_from": null,
+ "snap_to_sentences": true,
+ "tie": "first",
+ "note": "the app's speaker step, one process per meeting; turns saved",
+ "meetings": {
+  "ES2011a": {
+   "seconds": 92.1,
+   "peak_gb": 1.74,
+   "labels": 5
+  },
+  "ES2011c": {
+   "seconds": 141.8,
+   "peak_gb": 2.34,
+   "labels": 6
+  },
+  "IS1008b": {
+   "seconds": 149.5,
+   "peak_gb": 2.03,
+   "labels": 6
+  },
+  "IS1008d": {
+   "seconds": 127.1,
+   "peak_gb": 2.3,
+   "labels": 7
+  },
+  "TS3004a": {
+   "seconds": 105.6,
+   "peak_gb": 2.09,
+   "labels": 11
+  },
+  "TS3004c": {
+   "seconds": 212.1,
+   "peak_gb": 2.9,
+   "labels": 9
+  },
+  "IB4001": {
+   "seconds": 139.0,
+   "peak_gb": 2.49,
+   "labels": 6
+  },
+  "IB4004": {
+   "seconds": 220.2,
+   "peak_gb": 2.64,
+   "labels": 7
+  },
+  "EN2006a": {
+   "seconds": 269.4,
+   "peak_gb": 6.6,
+   "labels": 31
+  },
+  "EN2009b": {
+   "seconds": 207.1,
+   "peak_gb": 2.66,
+   "labels": 9
+  }
+ }
+}

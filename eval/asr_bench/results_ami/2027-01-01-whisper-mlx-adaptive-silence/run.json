@@ -1,0 +1,40 @@
+{
+ "engine": "whisper-mlx",
+ "model": {
+  "name": "mlx-community/whisper-large-v3-turbo",
+  "code": "hesper.transcribe.transcribe (the app's own path)"
+ },
+ "settings": {
+  "language": "en"
+ },
+ "load_s": 0.2,
+ "note": "silence threshold from the background noise",
+ "started": "2027-01-01T10:23:58+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 199.9,
+   "peak_gb": 5.88,
+   "words": 1973
+  },
+  "IS1008d": {
+   "audio_min": 24.68,
+   "seconds": 294.3,
+   "peak_gb": 5.94,
+   "words": 3432
+  },
+  "TS3004a": {
+   "audio_min": 22.42,
+   "seconds": 202.7,
+   "peak_gb": 6.01,
+   "words": 2290
+  },
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 408.3,
+   "peak_gb": 6.06,
+   "words": 6341
+  }
+ }
+}

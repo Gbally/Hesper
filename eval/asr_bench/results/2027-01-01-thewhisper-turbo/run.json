@@ -1,0 +1,123 @@
+{
+ "bench": 1,
+ "date": "2027-01-01",
+ "engine": "whisper-mlx",
+ "tag": "thewhisper-turbo",
+ "note": "TheStageAI thewhisper-large-v3-turbo converted to MLX, Hesper path",
+ "hesper": {
+  "version": "0.7.6",
+  "commit": "0a1629a440",
+  "modified": true
+ },
+ "model": {
+  "name": "eval/asr_bench/work/models/thewhisper-turbo-mlx",
+  "revision": null,
+  "language_id": {
+   "name": "mlx-community/whisper-base-mlx",
+   "revision": "1e3e249fb8d01c655324bd6841b1deadffd6d04c"
+  }
+ },
+ "settings": {
+  "languages": "the meeting's own + en (en,fr for engine)",
+  "silence_threshold": true
+ },
+ "packages": {
+  "python": "3.12.15",
+  "mlx-whisper": "0.4.3",
+  "mlx": "0.32.4",
+  "sherpa-onnx": "1.13.8",
+  "numpy": "2.5.4"
+ },
+ "machine": {
+  "arch": "arm64",
+  "os": "macOS 27.0.1",
+  "chip": "Apple M2",
+  "ram_gb": 8
+ },
+ "voices_missing": [],
+ "timing": {
+  "load_s": 20.9,
+  "audio_s": 5212.2,
+  "time_s": 666.8,
+  "x_realtime": 7.8,
+  "peak_rss_gb": 1.7,
+  "mlx_peak_gb": 2.66
+ },
+ "meetings": {
+  "standup": {
+   "audio_s": 185.9,
+   "time_s": 18.5,
+   "audio_sha256": "0acd8a986b84eb44"
+  },
+  "one_on_one": {
+   "audio_s": 189.6,
+   "time_s": 23.1,
+   "audio_sha256": "09e4fabaa36bdb92"
+  },
+  "client": {
+   "audio_s": 237.3,
+   "time_s": 23.8,
+   "audio_sha256": "24028618401d7f0d"
+  },
+  "workshop": {
+   "audio_s": 260.3,
+   "time_s": 33.7,
+   "audio_sha256": "434e73f177ade64e"
+  },
+  "interview": {
+   "audio_s": 685.7,
+   "time_s": 135.7,
+   "audio_sha256": "d089d19721fade8b"
+  },
+  "allhands": {
+   "audio_s": 569.6,
+   "time_s": 69.3,
+   "audio_sha256": "449c0f63c57d7629"
+  },
+  "revue_projet": {
+   "audio_s": 186.7,
+   "time_s": 28.9,
+   "audio_sha256": "7e0b02288a84ddfb"
+  },
+  "client_bilingue": {
+   "audio_s": 186.7,
+   "time_s": 21.3,
+   "audio_sha256": "6a0aad4497d74bdc"
+  },
+  "pipeline": {
+   "audio_s": 182.4,
+   "time_s": 25.7,
+   "audio_sha256": "072354e1693341f4"
+  },
+  "retro": {
+   "audio_s": 174.2,
+   "time_s": 24.6,
+   "audio_sha256": "0d04a4d31fd82ab3"
+  },
+  "proyecto_es": {
+   "audio_s": 149.5,
+   "time_s": 19.3,
+   "audio_sha256": "b5f19feb52b648b2"
+  },
+  "kunde_de": {
+   "audio_s": 141.4,
+   "time_s": 18.5,
+   "audio_sha256": "b34055ae5caac9ce"
+  },
+  "one_on_one_pt": {
+   "audio_s": 129.6,
+   "time_s": 15.1,
+   "audio_sha256": "a4f7b71516bf7e74"
+  },
+  "workshop_it": {
+   "audio_s": 133.3,
+   "time_s": 16.6,
+   "audio_sha256": "6f6f8877934bd93b"
+  },
+  "engine": {
+   "audio_s": 1800.0,
+   "time_s": 192.8,
+   "audio_sha256": "61d65bfbb3a17fed"
+  }
+ }
+}

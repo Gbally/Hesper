@@ -188,6 +188,27 @@ def parakeet_engine(a):
     return run, info, settings
 
 
+def cohere_engine(a):
+    """Cohere Transcribe 2 nano through mlx-audio (run with work/mlx-audio-venv/bin/python), as
+    ami.py runs it: words timed per 35 s window, decoding loops cut. More than one language ticked
+    (always here: the meeting's own + en) → the model finds the language itself."""
+    import types
+
+    import mlx.core as mx
+
+    import ami
+    mx.set_cache_limit(1_000_000_000)
+    ns = types.SimpleNamespace(model=a.model, language=None, mode="verbatim", align="window")
+    inner, info, settings = ami.cohere_engine(ns)
+
+    def run(audio, name):
+        ticked = languages(name).split(",")
+        ns.language = ticked[0] if len(ticked) == 1 else None
+        return inner(audio)
+    settings = {**settings, "languages": "detected by the model (the meeting's own + en ticked)", "mlx_cache_limit_gb": 1}
+    return run, info, settings
+
+
 def chunks(audio, longest):
     """Hesper's speech pieces, cut at pauses into pieces of at most `longest` s (Parakeet's full
     attention needs short inputs)."""
@@ -256,7 +277,7 @@ def sha256_file(path):
 
 def packages():
     out = {"python": platform.python_version()}
-    for p in ("mlx-whisper", "mlx", "faster-whisper", "ctranslate2", "sherpa-onnx", "numpy"):
+    for p in ("mlx-whisper", "mlx", "mlx-audio", "faster-whisper", "ctranslate2", "sherpa-onnx", "numpy"):
         try:
             out[p] = importlib.metadata.version(p)
         except importlib.metadata.PackageNotFoundError:
@@ -384,6 +405,8 @@ def cmd_run(a):
     t0 = time.time()
     if a.engine == "parakeet":
         run, model, settings = parakeet_engine(a)
+    elif a.engine == "cohere-mlx":
+        run, model, settings = cohere_engine(a)
     else:
         run, model, settings = whisper_engine(a, mac=a.engine == "whisper-mlx")
     run(mix(meetings[0])[: 5 * SR], meetings[0])  # model load + first pass
@@ -594,6 +617,8 @@ def model_label(r):
     m = r["model"]
     if r["engine"] == "parakeet":
         return f"{m['name']}, pieces ≤ {r['settings']['chunk_s']:g} s"
+    if r["engine"] == "cohere-mlx":
+        return f"{m['name'].split('/')[-1]}, {m.get('runtime', '')} (Mac), {r['settings'].get('mode', '')}"
     v = r.get("packages", {})
     where = (f"mlx-whisper {v.get('mlx-whisper', '')} (Mac)" if r["engine"] == "whisper-mlx" else
              f"faster-whisper {v.get('faster-whisper', '')} + CTranslate2 {v.get('ctranslate2', '')}, {m.get('device', '')}")
@@ -609,7 +634,7 @@ if __name__ == "__main__":
     p = sub.add_parser("fetch")
     p.add_argument("what", choices=["parakeet"])
     p = sub.add_parser("run")
-    p.add_argument("engine", choices=["whisper-mlx", "whisper-faster", "parakeet"])
+    p.add_argument("engine", choices=["whisper-mlx", "whisper-faster", "parakeet", "cohere-mlx"])
     p.add_argument("--tag", help="the run's name in results/ (default: the engine)")
     p.add_argument("--note", default="", help="what this run is for (public)")
     p.add_argument("--meetings", type=lambda s: s.split(","))

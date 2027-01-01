@@ -1,0 +1,45 @@
+{
+ "engine": "parakeet",
+ "model": {
+  "name": "NVIDIA Parakeet TDT 0.6B v3, int8 (sherpa-onnx)",
+  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+  "encoder_sha256": "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8"
+ },
+ "settings": {
+  "languages": "detected by the model (it can't be told)",
+  "chunk_s": 25.0,
+  "threads": 4,
+  "provider": "cpu",
+  "decoding": "greedy_search"
+ },
+ "load_s": 2.6,
+ "note": "sherpa-onnx int8, CPU, pieces <= 25 s",
+ "started": "2027-01-01T10:15:12+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 69.4,
+   "peak_gb": 4.77,
+   "words": 1911
+  },
+  "IS1008d": {
+   "audio_min": 24.68,
+   "seconds": 82.0,
+   "peak_gb": 6.59,
+   "words": 3671
+  },
+  "TS3004a": {
+   "audio_min": 22.42,
+   "seconds": 48.5,
+   "peak_gb": 6.72,
+   "words": 984
+  },
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 282.9,
+   "peak_gb": 7.06,
+   "words": 6772
+  }
+ }
+}

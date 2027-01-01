@@ -15,26 +15,29 @@ Written by `bench.py report` — don't edit by hand. What the tests are and how 
 | [2026-12-22-whisper-mlx-no-silence-threshold](2026-12-22-whisper-mlx-no-silence-threshold/run.json) | Whisper large-v3-turbo, mlx-whisper 0.4.3 (Mac), silence threshold off | 0.7.5 (69f39ba) | **3.6 %** | 3.3 % | 4.0 % | 4.1 % | 2.5 % | 81/93 | 47 words | ×4.4 | 7 s | 0.88 GB + 2.66 GB GPU | Apple M2, 8 GB, macOS 27.0.1 |
 | [2026-12-23-whisper-faster-cpu-speech-gaps](2026-12-23-whisper-faster-cpu-speech-gaps/run.json) | Whisper large-v3-turbo, faster-whisper 1.2.1 + CTranslate2 4.9.4, cpu/int8 | 0.7.5 (d8985c3, modified) | **3.0 %** | 2.1 % | 2.8 % | 3.9 % | 2.7 % | 79/93 | 14 words | ×2.4 | 9 s | 2.03 GB | Apple M2, 8 GB, macOS 27.0.1 |
 | [2026-12-23-whisper-mlx-speech-gaps](2026-12-23-whisper-mlx-speech-gaps/run.json) | Whisper large-v3-turbo, mlx-whisper 0.4.3 (Mac) | 0.7.5 (d8985c3, modified) | **3.4 %** | 2.4 % | 4.2 % | 4.3 % | 2.9 % | 79/93 | 14 words | ×6.7 | 10 s | 0.59 GB + 2.66 GB GPU | Apple M2, 8 GB, macOS 27.0.1 |
+| [2027-01-01-cohere-nano](2027-01-01-cohere-nano/run.json) | cohere-transcribe-2.0-nano, mlx-audio 0.6.13 (Mac), verbatim | 0.7.6 (0a1629a, modified) | **3.2 %** | 1.9 % | 2.6 % | 4.5 % | 3.1 % | 82/93 | 25 words | ×50.7 | 2 s | 0.97 GB + 1.23 GB GPU | Apple M2, 8 GB, macOS 27.0.1 |
+| [2027-01-01-thewhisper-turbo](2027-01-01-thewhisper-turbo/run.json) | Whisper thewhisper-turbo-mlx, mlx-whisper 0.4.3 (Mac) | 0.7.6 (0a1629a, modified) | **3.8 %** | 2.8 % | 2.5 % | 5.1 % | 2.5 % | 77/93 | 18 words | ×7.8 | 21 s | 1.7 GB + 2.66 GB GPU | Apple M2, 8 GB, macOS 27.0.1 |
+| [2027-01-01-whisper-mlx-adaptive-silence](2027-01-01-whisper-mlx-adaptive-silence/run.json) | Whisper large-v3-turbo, mlx-whisper 0.4.3 (Mac) | 0.7.6 (0a1629a, modified) | **3.3 %** | 2.4 % | 4.0 % | 3.9 % | 3.4 % | 80/93 | 6 words | ×7.3 | 7 s | 1.43 GB + 2.66 GB GPU | Apple M2, 8 GB, macOS 27.0.1 |
 
 ## Per meeting (WER)
 
-| Meeting | Languages | 2026-12-22-parakeet | 2026-12-22-parakeet-8s | 2026-12-22-whisper-faster-cpu | 2026-12-22-whisper-faster-cpu-ct2-4.9.0 | 2026-12-22-whisper-faster-cpu-ct2-4.9.4 | 2026-12-22-whisper-faster-cpu-no-silence-threshold | 2026-12-22-whisper-mlx | 2026-12-22-whisper-mlx-no-silence-threshold | 2026-12-23-whisper-faster-cpu-speech-gaps | 2026-12-23-whisper-mlx-speech-gaps |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `standup` | en | 2.8 % | 3.7 % | 1.2 % | 1.2 % | 1.2 % | — | 1.8 % | 1.5 % | 1.2 % | 1.8 % |
-| `one_on_one` | fr | 6.8 % | 14.1 % | 2.2 % | 2.2 % | 2.2 % | — | 3.2 % | 3.0 % | 2.2 % | 3.2 % |
-| `client` | en | 4.0 % | 3.5 % | 2.9 % | 2.9 % | 2.9 % | — | 2.9 % | 2.6 % | 2.9 % | 2.9 % |
-| `workshop` | en+fr | 15.3 % | 10.7 % | 8.7 % | 8.7 % | 8.7 % | — | 9.4 % | 9.6 % | 8.7 % | 9.4 % |
-| `interview` | en | 2.7 % | 2.7 % | 2.3 % | 2.3 % | 2.3 % | — | 2.7 % | 1.9 % | 2.0 % | 2.3 % |
-| `allhands` | en | 2.5 % | 2.9 % | 2.1 % | 2.1 % | 2.1 % | — | 2.5 % | 6.2 % | 2.1 % | 2.5 % |
-| `revue_projet` | fr | 4.0 % | 5.1 % | 3.4 % | 3.4 % | 3.4 % | 3.4 % | 16.9 % | 5.1 % | 3.4 % | 5.1 % |
-| `client_bilingue` | en+fr | 3.2 % | 4.4 % | 0.6 % | 0.6 % | 0.6 % | — | 0.3 % | 0.3 % | 0.6 % | 0.3 % |
-| `pipeline` | en | 3.0 % | 4.4 % | 2.4 % | 2.4 % | 2.4 % | — | 2.4 % | 2.4 % | 2.4 % | 2.4 % |
-| `retro` | en+fr | 20.1 % | 15.6 % | 8.0 % | 8.0 % | 8.0 % | — | 9.6 % | 8.0 % | 8.0 % | 9.6 % |
-| `proyecto_es` | other | 3.7 % | 4.4 % | 2.9 % | 2.9 % | 2.9 % | — | 2.6 % | 2.6 % | 2.9 % | 2.6 % |
-| `kunde_de` | other | 2.8 % | 2.8 % | 3.7 % | 3.7 % | 3.7 % | — | 4.2 % | 4.2 % | 3.7 % | 4.2 % |
-| `one_on_one_pt` | other | 1.6 % | 4.7 % | 1.6 % | 1.6 % | 1.6 % | — | 1.6 % | 1.6 % | 1.6 % | 1.6 % |
-| `workshop_it` | other | 6.0 % | 7.9 % | 2.3 % | 2.3 % | 2.3 % | — | 3.3 % | 1.4 % | 2.3 % | 3.3 % |
-| `engine` | en+fr | 6.5 % | 8.7 % | 3.9 % | 3.9 % | 3.9 % | 3.8 % | 3.5 % | 3.3 % | 3.1 % | 3.5 % |
+| Meeting | Languages | 2026-12-22-parakeet | 2026-12-22-parakeet-8s | 2026-12-22-whisper-faster-cpu | 2026-12-22-whisper-faster-cpu-ct2-4.9.0 | 2026-12-22-whisper-faster-cpu-ct2-4.9.4 | 2026-12-22-whisper-faster-cpu-no-silence-threshold | 2026-12-22-whisper-mlx | 2026-12-22-whisper-mlx-no-silence-threshold | 2026-12-23-whisper-faster-cpu-speech-gaps | 2026-12-23-whisper-mlx-speech-gaps | 2027-01-01-cohere-nano | 2027-01-01-thewhisper-turbo | 2027-01-01-whisper-mlx-adaptive-silence |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `standup` | en | 2.8 % | 3.7 % | 1.2 % | 1.2 % | 1.2 % | — | 1.8 % | 1.5 % | 1.2 % | 1.8 % | 2.5 % | 4.0 % | 2.5 % |
+| `one_on_one` | fr | 6.8 % | 14.1 % | 2.2 % | 2.2 % | 2.2 % | — | 3.2 % | 3.0 % | 2.2 % | 3.2 % | 2.2 % | 2.7 % | 3.0 % |
+| `client` | en | 4.0 % | 3.5 % | 2.9 % | 2.9 % | 2.9 % | — | 2.9 % | 2.6 % | 2.9 % | 2.9 % | 2.0 % | 3.7 % | 2.6 % |
+| `workshop` | en+fr | 15.3 % | 10.7 % | 8.7 % | 8.7 % | 8.7 % | — | 9.4 % | 9.6 % | 8.7 % | 9.4 % | 4.3 % | 10.0 % | 6.2 % |
+| `interview` | en | 2.7 % | 2.7 % | 2.3 % | 2.3 % | 2.3 % | — | 2.7 % | 1.9 % | 2.0 % | 2.3 % | 1.7 % | 2.5 % | 2.3 % |
+| `allhands` | en | 2.5 % | 2.9 % | 2.1 % | 2.1 % | 2.1 % | — | 2.5 % | 6.2 % | 2.1 % | 2.5 % | 1.7 % | 2.7 % | 2.5 % |
+| `revue_projet` | fr | 4.0 % | 5.1 % | 3.4 % | 3.4 % | 3.4 % | 3.4 % | 16.9 % | 5.1 % | 3.4 % | 5.1 % | 3.1 % | 2.3 % | 5.1 % |
+| `client_bilingue` | en+fr | 3.2 % | 4.4 % | 0.6 % | 0.6 % | 0.6 % | — | 0.3 % | 0.3 % | 0.6 % | 0.3 % | 0.3 % | 0.6 % | 0.9 % |
+| `pipeline` | en | 3.0 % | 4.4 % | 2.4 % | 2.4 % | 2.4 % | — | 2.4 % | 2.4 % | 2.4 % | 2.4 % | 3.0 % | 1.7 % | 2.4 % |
+| `retro` | en+fr | 20.1 % | 15.6 % | 8.0 % | 8.0 % | 8.0 % | — | 9.6 % | 8.0 % | 8.0 % | 9.6 % | 18.1 % | 7.6 % | 8.9 % |
+| `proyecto_es` | other | 3.7 % | 4.4 % | 2.9 % | 2.9 % | 2.9 % | — | 2.6 % | 2.6 % | 2.9 % | 2.6 % | 5.1 % | 2.6 % | 2.6 % |
+| `kunde_de` | other | 2.8 % | 2.8 % | 3.7 % | 3.7 % | 3.7 % | — | 4.2 % | 4.2 % | 3.7 % | 4.2 % | 2.3 % | 3.3 % | 5.1 % |
+| `one_on_one_pt` | other | 1.6 % | 4.7 % | 1.6 % | 1.6 % | 1.6 % | — | 1.6 % | 1.6 % | 1.6 % | 1.6 % | 1.0 % | 1.6 % | 1.6 % |
+| `workshop_it` | other | 6.0 % | 7.9 % | 2.3 % | 2.3 % | 2.3 % | — | 3.3 % | 1.4 % | 2.3 % | 3.3 % | 3.3 % | 2.3 % | 4.2 % |
+| `engine` | en+fr | 6.5 % | 8.7 % | 3.9 % | 3.9 % | 3.9 % | 3.8 % | 3.5 % | 3.3 % | 3.1 % | 3.5 % | 3.6 % | 4.7 % | 3.4 % |
 
 ## Notes
 
@@ -48,3 +51,6 @@ Written by `bench.py report` — don't edit by hand. What the tests are and how 
 - **2026-12-22-whisper-mlx-no-silence-threshold** — Hesper's Mac path without hallucination_silence_threshold (Hesper sets 2.0): does it bring back the speech it dropped, and does it let Whisper invent text? Timings not comparable: other work ran on the Mac at the same time. First run, made with this script's first version (same engine code); run.json written right after, same Mac, packages and Hesper commit. Renamed afterwards: the interview candidate's first name in transcripts/interview.json (the scenario was renamed on 2026-12-23, the old name being one to keep out of the repo); the scores don't change. Settings: languages the meeting's own + en (en,fr for engine), silence_threshold False. Packages: python 3.12.15, mlx-whisper 0.4.3, mlx 0.32.4, sherpa-onnx 1.13.8, numpy 2.5.4.
 - **2026-12-23-whisper-faster-cpu-speech-gaps** — Speech with no words transcribed again (transcribe.speech_gaps, not committed yet: that is the 'modified' flag). The interview meeting's audio was made again (candidate renamed; Aisha's voice Tessa instead of Tara, which can't be pinned): compare interview only with runs made from 2026-12-23 on. CTranslate2 4.9.4: compare with 2026-12-22-whisper-faster-cpu-ct2-4.9.4. Settings: languages the meeting's own + en (en,fr for engine), silence_threshold True. Packages: python 3.12.15, faster-whisper 1.2.1, ctranslate2 4.9.4, numpy 2.5.5.
 - **2026-12-23-whisper-mlx-speech-gaps** — Speech with no words transcribed again (transcribe.speech_gaps, not committed yet: that is the 'modified' flag). The interview meeting's audio was made again (candidate renamed; Aisha's voice Tessa instead of Tara, which can't be pinned): compare interview only with runs made from 2026-12-23 on. Compare with 2026-12-22-whisper-mlx. Settings: languages the meeting's own + en (en,fr for engine), silence_threshold True. Packages: python 3.12.15, mlx-whisper 0.4.3, mlx 0.32.4, sherpa-onnx 1.13.8, numpy 2.5.4.
+- **2027-01-01-cohere-nano** — Cohere Transcribe 2 nano, mlx-audio, verbatim, language found by the model Settings: language None, mode verbatim, align window, windows_spread {'windows': 0}, loops runs of more than 10 identical words cut to 3, languages detected by the model (the meeting's own + en ticked), mlx_cache_limit_gb 1. Packages: python 3.12.15, mlx 0.33.0, mlx-audio 0.6.13, numpy 2.6.0.
+- **2027-01-01-thewhisper-turbo** — TheStageAI thewhisper-large-v3-turbo converted to MLX, Hesper path Settings: languages the meeting's own + en (en,fr for engine), silence_threshold True. Packages: python 3.12.15, mlx-whisper 0.4.3, mlx 0.32.4, sherpa-onnx 1.13.8, numpy 2.5.4.
+- **2027-01-01-whisper-mlx-adaptive-silence** — silence threshold from the background noise; MLX cache capped at 1 GB Settings: languages the meeting's own + en (en,fr for engine), silence_threshold True. Packages: python 3.12.15, mlx-whisper 0.4.3, mlx 0.32.4, sherpa-onnx 1.13.8, numpy 2.5.4.

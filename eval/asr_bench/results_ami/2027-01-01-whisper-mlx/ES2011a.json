@@ -1,0 +1,884 @@
+[
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 34.080000000000005,
+"end_time": 34.78,
+"words": "here we go"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 36.900000000000006,
+"end_time": 39.57000000000001,
+"words": "welcome everybody um"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 41.190000000000005,
+"end_time": 44.300000000000004,
+"words": "i'm abigail claflin you can call me abby"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 47.89,
+"end_time": 48.57,
+"words": "powerpoint"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 51.03,
+"end_time": 53.61,
+"words": "so this is our kickoff meeting"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 55.290000000000006,
+"end_time": 55.870000000000005,
+"words": "um"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 58.290000000000006,
+"end_time": 60.230000000000004,
+"words": "and i guess we should all get acquainted"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 62.59,
+"end_time": 63.95,
+"words": "Should we all introduce ourselves?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 64.99000000000001,
+"end_time": 68.89,
+"words": "Hi, I'm Nadia. I'm the marketing expert."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 70.47,
+"end_time": 73.71,
+"words": "Would you like me to talk about my aims at the moment? Or would you like me to talk"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 76.8,
+"end_time": 87.0400625,
+"words": "about... I think we'll get around to that, yeah. We'll get around to later. that Just introductions, yeah. My name is Nadia and I'm the marketing expert. Okay. I forgot to say I'm the project manager, but I figured you all knew that already."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 88.7800625,
+"end_time": 95.60006249999999,
+"words": "I'm Stephanie and I am the user interface designer. I'm Krista and I'm the industrial designer."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 98.9200625,
+"end_time": 109.46006249999999,
+"words": "So here's our agenda for today. We're going to do some tool training, project plan, and discuss. I'm going to close."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 116.31,
+"end_time": 136.230125,
+"words": "So our aim is to produce remote control that is original, trendy, and user-friendly. and to do this we have to, there's certain things we have to consider about functional aspects and conceptual design of the thing. So,"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 139.26,
+"end_time": 148.8900625,
+"words": "oh there it is, right. Functional design, conceptual design, and detailed design. So throughout our next couple of meetings we'll be covering these things."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 151.6100625,
+"end_time": 153.87006250000002,
+"words": "So we're gonna try out our whiteboard."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 157.68006250000002,
+"end_time": 163.74006250000002,
+"words": "We'll all draw our favorite animal to sum up the characteristics of that animal."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 166.56,
+"end_time": 168.68006250000002,
+"words": "So you want us to draw it and then talk about it or?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 173.03006249999999,
+"end_time": 174.3300625,
+"words": "Yeah, both."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 180.39,
+"end_time": 181.36006249999997,
+"words": "Any volunteers?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 182.4000625,
+"end_time": 185.86006249999997,
+"words": "Does anyone know what they want to draw? I've got to think about it for a second."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 190.64999999999998,
+"end_time": 193.8900625,
+"words": "Does it have to be functional, trendy, and user-friendly?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 195.03006249999999,
+"end_time": 196.25006249999998,
+"words": "I don't think so."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 199.76999999999998,
+"end_time": 200.54999999999998,
+"words": "Okay, I'll draw."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 239.60999999999999,
+"end_time": 266.97974999999997,
+"words": "My favorite animal is a dolphin. Yes."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 268.91974999999996,
+"end_time": 271.93975,
+"words": "It's like playing Pictionary. I guess it has a fin on top, too."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 280.63974999999994,
+"end_time": 285.13974999999994,
+"words": "So what characteristics do you like about your animal? I like its tail."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 286.37974999999994,
+"end_time": 301.32,
+"words": "I think dolphins are really, I don't know, they're smart, and they're cute, and they like swimming. That's cool. They're graceful. They're graceful, yeah. And they're so..."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 302.79974999999996,
+"end_time": 312.95975,
+"words": "Sleek. Yeah, they're sleek, and they look intelligent. and I don't know I guess it's the whole binocular I don't know how intelligent that one looks yeah he doesn't look that smart"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 315.81,
+"end_time": 316.44975,
+"words": "I don't know"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 318.40975,
+"end_time": 326.20975,
+"words": "I think it's cool the the interaction that the reasons people seem to like you know"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 327.36974999999995,
+"end_time": 330.46975,
+"words": "people are sitting on the beach oh look there's dolphins"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 331.70975,
+"end_time": 335.32975,
+"words": "but they jump around in the water and they're happy and"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 337.62,
+"end_time": 339.94975,
+"words": "They're mammals, but they swim."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 341.86974999999995,
+"end_time": 344.76974999999993,
+"words": "Does anybody else want to draw their animal?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 346.44975,
+"end_time": 347.72974999999997,
+"words": "I suppose I can draw an animal."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 375.78,
+"end_time": 377.1697499999999,
+"words": "Uh-oh, there goes the tongue."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 378.70974999999993,
+"end_time": 380.2097499999999,
+"words": "It's a cat. Yep."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 385.8,
+"end_time": 387.42981249999997,
+"words": "I don't know. They sleep all day."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 388.5898125,
+"end_time": 388.98981249999997,
+"words": "to draw"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 394.229875,
+"end_time": 400.749875,
+"words": "do you want to i don't know i have a pen as well but i've got a spare one"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 405.63,
+"end_time": 409.13987499999996,
+"words": "but it's harder to draw and the pen's running"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 413.76,
+"end_time": 414.3799374999999,
+"words": "a horse"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 420.7299375,
+"end_time": 423.02993749999996,
+"words": "the legs go but anyway"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 427.11,
+"end_time": 428.6099375,
+"words": "and the main reason is"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 429.75,
+"end_time": 434.1600624999999,
+"words": "i think they're very pretty and they go well with the environment and i like the way they run"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 435.5400624999999,
+"end_time": 441.51,
+"words": "and they're just very sturdy and nice animals. And I like the way they"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 443.2400624999999,
+"end_time": 443.66006249999987,
+"words": "feel."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 458.3300625,
+"end_time": 459.49006249999996,
+"words": "These cords."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 470.1700625,
+"end_time": 471.99006249999996,
+"words": "Actually, I haven't thought of anything yet."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 487.38,
+"end_time": 488.13012499999996,
+"words": "It's a pig."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 491.110125,
+"end_time": 498.63012499999996,
+"words": "So I'm thinking we should design a remote control that's water resistant, strong and furry."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 501.81,
+"end_time": 509.630125,
+"words": "And furry? Yeah. Well, like a cat. Textile. Textile. Textile. I'll just put it there."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 510.950125,
+"end_time": 511.190125,
+"words": "All right."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 514.83,
+"end_time": 519.2301875,
+"words": "You're dragging a... You have a tail. A shoot. Oh my gosh. This is disastrous."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 521.4701875000001,
+"end_time": 522.7301875,
+"words": "Sorry about that."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 525.0801875,
+"end_time": 525.6801875000001,
+"words": "Okay."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 526.8401875000001,
+"end_time": 528.0201875,
+"words": "So, moving on."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 530.01025,
+"end_time": 544.25025,
+"words": "Our selling price goal is 25 euro, and profit aim is 50 million euro. So, I'm guessing that we're not actually in Scotland, we're in some European country."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 547.8702499999999,
+"end_time": 554.81025,
+"words": "And we hope to sell this internationally. Sorry, can you just say that, what's the, what are our price goals again?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 556.11025,
+"end_time": 557.31025,
+"words": "Selling price is €25."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 558.67025,
+"end_time": 560.83025,
+"words": "Profit aim, €50 million."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 567.87,
+"end_time": 569.4603125,
+"words": "How many should we sell then?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 571.4003124999999,
+"end_time": 572.6203125,
+"words": "Anyone a mathematician?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 580.59,
+"end_time": 581.7703750000001,
+"words": "Well, it's a profit."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 583.2204375,
+"end_time": 586.4399375,
+"words": "If a profit for each is €25, that will do for me."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 597.48,
+"end_time": 598.4305625,
+"words": "This is a lot."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 614.19,
+"end_time": 616.0805625,
+"words": "So, that's a 50%."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 621.2805625,
+"end_time": 624.5205625,
+"words": "I don't know what these mean because I didn't actually make the slideshow."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 626.000625,
+"end_time": 642.3206250000001,
+"words": "Experience with remote control. So I guess we have to reflect on our experiences with remote controls to decide what we would like to see in a convenient, practical, nice remote control."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 643.700625,
+"end_time": 656.3399375000001,
+"words": "so do we have any initial ideas for how this remote control should be designed or formatted or the buttons it should have i think one thing is that it should"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 658.11,
+"end_time": 678.2506874999999,
+"words": "i was thinking that too i think we should design something that has like a so you can like somehow like you i mean you always know where your tv is so it should have a call button i've always wanted that yeah you can push a button I mean, you have it for the portable phone. Yeah, yeah, yeah. So you should have a call button on your television to be able to find your remote control. And even, I think, a little light."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 679.3306875,
+"end_time": 690.3,
+"words": "Or even maybe a vibrating thing. I don't know, because it's usually under the sofa. In which case, you're going to be... But if it has a sort of"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 691.8000000000001,
+"end_time": 698.4106875,
+"words": "sound, I don't know if it's expensive, maybe. Yeah, I mean... Maybe call is enough, but yeah. But, like, I mean..."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 700.3706875,
+"end_time": 705.6506875,
+"words": "even just has sound like it can vibrate it can light up and make noise and i don't know"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 712.62,
+"end_time": 714.5707499999999,
+"words": "what if i had something like um"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 716.0400000000001,
+"end_time": 718.0707500000001,
+"words": "just like a magnet on the back of it"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 720.72,
+"end_time": 761.3108124999999,
+"words": "i mean just to have some place to put it besides like a base you know like a portable phone has a base yeah like just to have a home for it yeah yeah i mean because people just stick it on top of their tv but the point of having a remote is not to have to walk over to the tv yeah that's it's always in the couch yeah in the couch i don't know it seems like though that that would be hard because yeah you're not you're not going to be lazy anyway we should design couches that have the remote control yeah so we the project is now couches even just a thing to attach it to the you know if you had a thing a pretty object to attach to the wall but that would really make it more expensive but it's only a plastic"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 763.47,
+"end_time": 764.5500000000001,
+"words": "yeah do"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 766.770875,
+"end_time": 769.930875,
+"words": "you think it needs to be bigger to not lose or"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 771.430875,
+"end_time": 775.050875,
+"words": "Well, it needs to be sort of... Hand-haused."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 777.5209374999998,
+"end_time": 780.0409374999999,
+"words": "Not huge, but... But definitely."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 781.4100000000001,
+"end_time": 787.6809999999999,
+"words": "It can't be that hard to put some kind of a noise on it. No, it can't be. No, it really would be. Or like a light."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 789.761,
+"end_time": 797.241,
+"words": "I don't know. Like a spaceship. Yeah. Or make it mobile so it runs around to come find you. Yeah."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 798.521,
+"end_time": 803.001,
+"words": "That would be really... I'm sure we could do that for 25 years. We'll have a homing device. Yeah."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 805.741,
+"end_time": 810.6299375000001,
+"words": "Okay, so what do we think this remote control should..."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 811.8000000000001,
+"end_time": 812.5710624999999,
+"words": "Five minutes?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 815.76,
+"end_time": 816.7199375,
+"words": "Let's see what we have left."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 818.5500000000001,
+"end_time": 826.7011874999998,
+"words": "I also think though that it shouldn't have too many buttons, because I hate that one, they have too many buttons. I mean, I know it has to have enough functions, but like,"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 828.21,
+"end_time": 847.5711874999997,
+"words": "it just has like 8,000 buttons, and you never use half of them. What if, it might be a little fancy, but what if it had like a little screen? So it has less buttons, but it still has all the functions. That would be cool. Like the way a mobile phone does. Yeah. I mean, it just seems like... So you could like..."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 848.8311874999997,
+"end_time": 859.7711874999998,
+"words": "Like if you have... I don't know if you have satellite, if you have 100 channels, you can... The way you do on your radio that you... What do you call it? Yeah, but you can program. So you can program like your favorite channels."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 860.8511874999997,
+"end_time": 865.6311874999998,
+"words": "So like if you had a... But would you have the screen on the thing or would you have it on the telly?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 866.9812499999998,
+"end_time": 871.0612499999999,
+"words": "That's something we could decide. I guess they would go together somehow. I don't know."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 874.0013124999998,
+"end_time": 877.4013124999998,
+"words": "I think it's expensive. If you use the Tele screen,"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 879.45,
+"end_time": 886.1813124999998,
+"words": "then you can sort of have a programming function, really easy, sort of arrow up and down on the remote."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 892.71,
+"end_time": 896.2813749999998,
+"words": "I'm thinking kind of... Something like, it's not on the button."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 901.4913749999997,
+"end_time": 921.7313749999997,
+"words": "You see those people, I'm thinking of celebrity cribs kind of things, when they have all these things at their house. Their entire house is so electronic, and they have this one master control, and it's like a handheld, turns on everything sort of control, and it has a screen. So I think it should be possible to have."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 924.2313749999997,
+"end_time": 926.3713749999997,
+"words": "It must be too expensive, though."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 927.7113749999997,
+"end_time": 936.1113749999997,
+"words": "But mobile phones have screens. Yeah, that's true. We have to remember our budget is $12.50"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 940.5,
+"end_time": 944.6114374999997,
+"words": "but it's something to think about we have to see how much"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 948.3000000000001,
+"end_time": 950.7514999999997,
+"words": "the internet how much it"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 953.7,
+"end_time": 957.1500000000001,
+"words": "yeah the other thing you said that thing about robust and what"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 960.5214999999997,
+"end_time": 962.0814999999998,
+"words": "was the word water resistant"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 963.6814999999998,
+"end_time": 968.7214999999998,
+"words": "I thought ah spot on good feel tactile"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 971.0214999999997,
+"end_time": 974.3214999999998,
+"words": "maybe something doesn't make your hands sweat a lot"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 975.3814999999997,
+"end_time": 976.1999375000001,
+"words": "that's quite"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 981.7415624999996,
+"end_time": 988.8299375,
+"words": "just like a simple thing to have a clip in it. So you can clip it to your... Like, that's another..."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 999.0116874999997,
+"end_time": 1004.8516874999997,
+"words": "We should probably start wrapping up. We've got some initial ideas that we can all look into"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1006.74,
+"end_time": 1011.3916874999996,
+"words": "and come up with some new ones for the next meeting, which will be in another 30 minutes."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1019.7917499999994,
+"end_time": 1022.6317499999996,
+"words": "The industrial designer? What does that stand for? Yeah."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1024.0317499999996,
+"end_time": 1030.5917499999996,
+"words": "is going to be looking more into the working design. So I guess you'd be looking at some of the things we discussed about screen and"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1035.06,
+"end_time": 1035.9517499999995,
+"words": "the..."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1037.6018124999996,
+"end_time": 1042.4018124999993,
+"words": "What is the UI? That's me. What does it say again? User Interface Design."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1044.0018124999995,
+"end_time": 1045.5218124999994,
+"words": "So it's going to be"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1047.6000000000001,
+"end_time": 1053.9818749999995,
+"words": "more technical. I guess maybe the working design has also to do with the physical."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1055.5218749999995,
+"end_time": 1058.6418749999996,
+"words": "The way it looks. The working design is the structure."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1060.4818749999995,
+"end_time": 1061.8418749999996,
+"words": "What is technical function?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1064.9518749999997,
+"end_time": 1071.3518749999996,
+"words": "I guess you'd have to find out. It says on that email. It was in the email. I just don't really. I wrote down what mine were."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1074.3300000000002,
+"end_time": 1077.2219374999997,
+"words": "It said. What effect should the thing have?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1078.4819374999997,
+"end_time": 1083.5819374999996,
+"words": "All right. Yeah, like. And working design. Okay. Be a medium between you and the teller. Yeah, yeah."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1085.4119999999996,
+"end_time": 1090.6919999999996,
+"words": "And how it works. Okay. All right. I'm on task. And the ME. What is the name?"
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1091.9119999999996,
+"end_time": 1093.0319999999997,
+"words": "Marketing. Marketing."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1096.71,
+"end_time": 1099.0719999999997,
+"words": "So we'll be working on the user requirements."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1102.17,
+"end_time": 1104.8919999999996,
+"words": "Yeah. Okay. So I guess that wraps it up."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1106.64,
+"end_time": 1108.4319999999998,
+"words": "I'll see you all in 30 minutes."
+},
+{
+"session_id": "ES2011a",
+"speaker": "x",
+"start_time": 1112.79,
+"end_time": 1113.7019999999993,
+"words": "I just did."
+}
+]

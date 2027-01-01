@@ -1,0 +1,450 @@
+[
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 30.689999675750734,
+"end_time": 36.76999927163124,
+"words": "Welcome back. Welcome back everybody."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 41.32999954223633,
+"end_time": 46.629999973773955,
+"words": "So this meeting agenda will be the detailed Design meeting"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 48.06999997138977,
+"end_time": 48.38999996423721,
+"words": "and"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 50.710000076293944,
+"end_time": 83.86999926805495,
+"words": "opening and PMs are sector of the meet minutes prototype presentation from Christine and Agni Agnes yes and evolution criteria the finance it's from my side from the management and production evolution evolution then uh closing so we have forty minutes to discuss and uh finalize and close the product and project and to move further okay so"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 88.69000000476836,
+"end_time": 95.00999987840652,
+"words": "Okay, let's talk about uh maybe first uh for the prototype."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 96.04999954223632,
+"end_time": 97.81000006914138,
+"words": "Okay. So I'll hand over to"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 99.0099995803833,
+"end_time": 104.92999877750873,
+"words": "I've done a presentation but it pretty much covers work that we've both done. So if I'm missing anything, Christine could"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 107.7299998474121,
+"end_time": 112.04999976575374,
+"words": "PowerPoint presentation. Good feeling. Okay, let's go to M I"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 113.52999997854232,
+"end_time": 116.56999991059303,
+"words": "It's not the biggest PowerPoint presentation in the world, but"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 118.57,
+"end_time": 120.40999982476234,
+"words": "in two or three or three."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 126.14999985694885,
+"end_time": 126.4699998497963,
+"words": "Um"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 129.3399999141693,
+"end_time": 131.65999999642372,
+"words": "It's I think it's the last one. Technical."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 132.85999965667725,
+"end_time": 133.09999997913837,
+"words": "No."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 134.37999963760376,
+"end_time": 139.81999999284744,
+"words": "Yeah, that one. Final design. It is named appropriately, you just couldn't see the name."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 140.9399995803833,
+"end_time": 143.7400000691414,
+"words": "Um okay can I have a match? Yes."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 145.02000045776367,
+"end_time": 146.37999938428402,
+"words": "Thanks."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 147.6599998474121,
+"end_time": 148.9399989247322,
+"words": "Alright, so"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 151.37999996900558,
+"end_time": 246.12999980211256,
+"words": "From when we were discussing specifying the case in the last meeting, We decided that we wanted an ergonomic shape, the material that we chose was wood, and that the color would be customizable because you can stain the wood whatever color. So in terms of function, you have to be able to turn the TV on and off, volume and channel control, menu control, voice recognition control. And we've incorporated the L C D screen on the flip panel as part of the design. If we figure out it's too expensive, well then you Then can. you just take it off. Um so to unveil our lovely product. This is our remote control with the flip panel as you can see. So if you lift up the panel, you can see the lovely yellow L C D display. Um this is actually hard to do. The yellow button you have is the on off button, so it's really big, hard to miss. You have the the red um triangles are the toggles for changing the volume. So up, volume up, down, volume down. The green are the channel changing. And it's one of those very light, very touchable displays. And then you have the numeric pad in the dark blue at the bottom. And on the right hand side you have the access to the menu on the TV and on the left hand side you have the the the the ability to turn off the voice recognition. So this is pretty much what we had on the whiteboard the last time."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 250.41999992370606,
+"end_time": 251.37999987244606,
+"words": "Um and uh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 253.45999988555909,
+"end_time": 279.7100000691414,
+"words": "additional feature on the back is that you can have your own customized backing and I suppose you could do the same thing on the flip case on the front. So that you can really make this a highly, highly customizable remote control. We haven't um uh specified where the speaker or the microphone will be placed. That depends on the s design of the circuit board inside and uh what room is left. Um"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 281.19999997615815,
+"end_time": 283.7599998742342,
+"words": "I think the microphone is on on the top, uh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 285.11999969482423,
+"end_time": 345.20999984204775,
+"words": "the under the flip. Uh huh. So that will be the safe. So any the chip it's not on the chip because uh you need to have microphone outside to I mean it depends on the design of the circuit board. Yes. But it shouldn't be under the flip either because you can have the remote control closed but you still might want to uh activate it by voice. Yeah, but uh uh my opinion I think it's better under the fliff because whenever you want to uh the talk, okay, so then you can speak, then you can close it. 'Cause if you put it on uh on the fliff, okay, then uh technical I don't think it's a feasible. 'Cause most of the time you speak then it will be recognized. But if you've already got the remote control in your hand and you to open the flip to use the voice, why use the voice? Why not just use your hand? I mean the whole point of the voice is that if the remote control is sitting there and I'm too lazy to reach over and pick it up I can just use my voice. Maybe I've got my hand in the popcorn bowl and I'm holding my cup of Coca Cola in the other hand. Yeah."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 347.20999961853033,
+"end_time": 348.16999995470053,
+"words": "Louder."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 349.92999988555914,
+"end_time": 354.24999870121485,
+"words": "I mean it doesn't have to be on the flip, it can be on the side somewhere. Yeah, sites movie is good."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 355.36999946594244,
+"end_time": 357.2899996167422,
+"words": "So I mean I can pass this around if Yes."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 359.20999961853033,
+"end_time": 361.92999922990805,
+"words": "Yeah. Better you pass it around with a napkin."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 364.44999986648565,
+"end_time": 386.60999953508383,
+"words": "No because you you can easily put a microphone on the side that would have no problem, would have be not be damaged or anything and it'd be accessible all the time to a voice. Yeah, exactly. So to move a good audience. It's um compliments to the artist? It's um you need to work on the weight a little bit. Yes."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 388.0099999284745,
+"end_time": 392.969999921918,
+"words": "And maybe the shape of the buttons, the little egg shapes aren't the most equal."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 394.1699996566773,
+"end_time": 406.08999907732016,
+"words": "It looks more heavy, but I think when it's come to the reality of it's less weight. Yeah. I mean this is plasticine, there's only so much you can do. We could have possibly made it a lot thinner as well. But"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 407.29999999284746,
+"end_time": 431.9399991589785,
+"words": "And part of the thing is a lot of people say that they don't like something that's too light because they don't feel like they have enough control over it. So I mean maybe this is excessively heavy, but I think it needs to have some weight. It needs to feel like you're still holding something. So that's pretty much it for our presentation actually. That's your prototype modus. Okay, that's good. Thank you very much. So any comments or"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 433.98,
+"end_time": 444.3799997675419,
+"words": "The prototype is is very well within the design and idea that we've we've talked about in the previous meetings. Now it goes into the next phase is the financial uh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 445.4999995040894,
+"end_time": 448.85999945878984,
+"words": "marketing uh I'll come back to the"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 456.80999991416934,
+"end_time": 474.81000030159953,
+"words": "Yes. So evolution criteria, I think uh that will be good. So then let's come to the finance. I have some uh calculations which I made uh as for uh the budget."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 476.28000000000003,
+"end_time": 514.2600001507998,
+"words": "So here you can look like uh the energy source and uh handy dynamo and uh kinetic and solar cells uh it's optional, some other optional and advanced chip on print, that's what we were talking about that. So then we have sample sensor and sample speaker, then we have the wood material, then special colour. And push button. So it's uh actually our budget was 12.5 euro but it's coming to 9.95 euro so we are under below the budget. Okay, so still we are saving some money."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 516.3099999964237,
+"end_time": 526.6299996167421,
+"words": "I think it's a good figure. Yes, great. I'm surprised. Congratulations. Thank you. Well we haven't come to mine yet, so we're gonna have a bit of a difference of opinion."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 530.15,
+"end_time": 536.5499999165535,
+"words": "So maybe for some money we can utilize for our uh marketing? For the sales, okay, and uh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 539.6099999946356,
+"end_time": 544.1700000119209,
+"words": "Well it just depends on if we're gonna add a uh uh on this pr"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 547.37,
+"end_time": 555.68999976933,
+"words": "provisionary cost analysis, we do not have an L C display. L C display is gonna be a very expensive. Yeah we do, but it's not filled in."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 558.1699992370606,
+"end_time": 562.8099988502264,
+"words": "Yeah, you're right, sorry. Yes. So if we add uh approximately two to three euro per"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 564.9299999892712,
+"end_time": 577.2499995350838,
+"words": "Remote. Now we're up around about twelve, twelve and a half as to what uh the company had initially uh requested. That means we can put the uh display in."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 578.370000076294,
+"end_time": 603.7900002253056,
+"words": "But as far as production, um I'm putting up a question because we're talking about profit also. And in mine you'll see uh Uh the problem with uh our survey, the the possibility of how many units can be sold, what percentage of the market, etc etc, because that has has to be taken in into consideration. Uh this is just production cost, it is not uh advertising cost, it's not transportation cost, uh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 605.3900004577637,
+"end_time": 657.4299987012148,
+"words": "Yes, so still uh we have two appoint five. And that will inflate quite a bit. The cost of the uh the cost of the unit for the company. So to come up with what the company wants is a fifty million pound profit, we're gonna have to go a long way. Yes. This we are talking about one unit, okay. So when it go into the quantity, okay, and uh cost will come down. Slightly. Although customization because this is being done, you know the on on order basis might be uh the the quantity won't won't uh the circuit board will you're right would be in produced in quantity but the cost of the case would uh be fixed at the uh you got some pretty cheap labor that can do this case for one euro. That's really that's the cost of material and it's really outstanding."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 659.9299999928475,
+"end_time": 684.2499994641543,
+"words": "But anyhow still we are under control. Okay, so what uh I will do is I will try to negotiate with the vendors okay to get uh the production cost less okay so that we can save some money Okay to put it into the our marketing or uh you know the promotions whatever okay so that uh I will look after. I will speak to the management and how to get uh you know some more uh cost down."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 690.0699999964237,
+"end_time": 699.3499998784065,
+"words": "If we can go to to my display and we'll come back to yours. Yes. Just to give everybody an idea of the market."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 701.2699996566772,
+"end_time": 704.2299999183416,
+"words": "So now I'm gonna scare everybody out of this project."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 708.1499997711181,
+"end_time": 712.3899996167421,
+"words": "If I'm still here, possib per You're in full? Yep."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 713.4999999964238,
+"end_time": 728.6999999547005,
+"words": "The four gives me it's gotta be uh trend watch. So it's the same one you did before? No. Okay. It shouldn't be. If it's not it's not the right one. No we get nope that's the same one. You have to go back and find another one."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 733.4999998474121,
+"end_time": 736.9399986976385,
+"words": "Whatever name it popped up under. Oh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 738.2499999964238,
+"end_time": 858.5099999201298,
+"words": "Functional, trifunctional, it might not be it either, but we'll see. It looks like it there's uh Yep, that's it. So we'll go screen by screen. Uh oh uh since uh we need to have some type of idea on the market, uh we had an independent study that says that this this market has an availability to absorb eight me eight million units per year. Okay. Our internal company evaluation puts it between eight to nine million, which is approximately the same as the independent study. So if we continue, we look at the findings. Next screen. Which means that uh if we have a target of two million w the company has to take twenty five percent of the market in the first year. Mm-hmm. Which is actually a tremendous amount. No kidding. No kidding. Maybe maybe they already expected some. So if we put an inflated price of fifty euro at a production cost that cannot exceed twenty five euro. Okay, we're already in that that price. Yes. Okay, with transport, promotion, labor because we haven't included the promotion and the cost. Transport to the stores or whatever, how however we're gonna break this down between our our retailers. Twenty five percent of the market to get to two million units, at two million units we have to have a profit of twenty five euro per unit to get to the fifty million unit euro profit. Yep. Okay. So obviously we won't I just did a rundown the evaluation of the form, the fan uh the fancy stylishness of the of the unit, the ease of use, speech recognition, cost. We've gone through these. Now the company must evaluate the feasibility of being able to take enough of the market to justify in production. Or we project this over two years. But being that the market changes very, very quickly, maybe there's no more interest in buying this thing in eighteen months from now. Yep. So now we have to come up with a decision. Can the company sell two million units? Can it sell it for fifty Euros? Could I go to findings uh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 859.9099999928475,
+"end_time": 904.2700003015995,
+"words": "Um I would uh like to explore the possibility of using um alternative um delivery and sales channel which would be um to use the internet I was thinking the same for promotion and ordering and then to drop ship the product to the customer's residence. That way you have no storage, you have no um you do have transportation. Still have the labor cost, but you don't have the transport to the uh point of sale. Yes. The point of sale is online. Yeah. You can do a shipping center somewhere. Or strategically placed shipping centers. Right. Like Amazon. We should sell through Amazon, don't you say? Or ebay or ebay, yes."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 906.1100003051757,
+"end_time": 912.2099999505282,
+"words": "There's an idea. Going with with the um To improve more profit and upscale technology."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 918.3699999618531,
+"end_time": 954.8399995350838,
+"words": "It actually makes more sense if we're gonna make it so highly customizable 'cause on the web people can look at the different options they have, see maybe what other people have done, what the range of possibilities as whereas if you're in a store, you can't Unless you're a highly imaginative person, you may not really know what it is you want. Whereas on the web, if you have a bunch of pictures, it can sort of trigger ideas and And you can even have a n a movie that you can rotate the object and look at the only thing that you're missing really is the the weight. The feel of the product, but we're getting used to that. It's not quite like trying on a shoe but"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 956.5499999946356,
+"end_time": 985.369999921918,
+"words": "People are getting used to buying things online that they can't touch. There's several that have gone through with the watches too. You can customize the watch. You can see how it is at the f at the end of the production. You can change it to there's a lot of online that that is doing this now. You you rotate it and you look behind, it look this way, uh it's possible to do with this. Maybe there's a possibility of selling more than two million units in one year, which could you know Feasibility feasibility, uh lower the price of the unit."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 987.7899999964238,
+"end_time": 1004.9099990773202,
+"words": "We can. Great. I don't think that's uh not possible. It's uh Okay then uh let's wait for the production. Okay then uh we can evaluate the product. So how it looks like technically and uh how it looked like uh the real. What turnaround time do we have?"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1006.1299999982119,
+"end_time": 1018.7699996113778,
+"words": "'Cause I mean production evaluation can be very, very quick or very, very little. It's it's it's very quick, of course. So it will uh come back in two weeks. Okay? It will we in two weeks. Works for me. For evolution, okay."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1019.890000152588,
+"end_time": 1037.1299998646975,
+"words": "Prototypes you mean? Yes, the prototype uh prototype product evolution. Probably should do some market tests uh once we have prototypes and just some orders and things like that and Test market it. It had to be thrown out on the market for people to get an idea to say. So you can take a minimum two weeks to a maximum four weeks."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1044.5699998474122,
+"end_time": 1053.1299996113778,
+"words": "It's not trivial tasks. Yeah, because we we are not going to do it in uh our factory, okay? So we can do it uh product shell. We definitely shouldn't do it in our factory."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1054.1399999999999,
+"end_time": 1062.059999822974,
+"words": "So we will do it at the other place and I don't think it's take more than four weeks time. Or uh"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1063.7399994277953,
+"end_time": 1210.9200000172852,
+"words": "Okay, so then the real production we will start once we product evolution, okay then uh it's approved from uh the technical team and uh your team okay. from the management, then we can launch in the market. Any outstanding So any any other uh questions or uh comments to be discuss? No at all. I think we pretty much covered everything. Okay. So the Did you have something I was just wondering about if we're gonna do product evaluation then what about time for redesign? if the users come back and tell us, No, this is bad, this is bad, we want this done differently. Okay. Uh let's take it like this. Let's proceed with this model, okay, for the for the market introduction. Okay? So no more changes will be made, okay, in this the basic design. Okay? So we will introduce m this model and uh let's introduce in the market and let's take the feedback from the customers, then we can uh go for the second generation. Second generation. Okay. There is no end, there is no limit. The problem is there may not be a second generation if the first generation flops for some silly reason. Well every customer, okay, they have their own ideas. They have their own taste. Okay. So there is no end. There's no limit. No, but there's a difference between releasing a product that has been minimally tested and fine tuned to suit a general range of requirements versus releasing a product that we think will work but we don't really have anything to back it. Very specific. Yeah, so that's the reason you're here for uh the design. Okay. I hope you made a good design. I'm not everybody. I mean the whole point of user evaluation is to see what real people need. We have our own motivations in mind, we have our own ideas in mind, but that doesn't mean that that's what's gonna sell. Yeah, but uh see we have to take uh a few considerations, okay? One is the price consideration, one is the future consideration, okay? Like uh you can eat uh you cannot eat more chili, I can eat more chili, okay? So i it s depends on the individual taste. You know? So we have we have to balance somewhere. Yeah, of course. I'm just trying to point out that I think that your evaluation and redesign turnaround time is too Short. Well you have no redesign. Not you personally, but and the project you have no"
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1212.1199997520446,
+"end_time": 1228.9599999600648,
+"words": "redesign time and Ed, d do you know what season of the year or time of the year is the most important for T V remote control sales? Would it be the Christmas season by any chance? The sports time. Sports season. Right before the year."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1230.800000038147,
+"end_time": 1312.8199994587899,
+"words": "World soccer. World Cup soccer. They need those things. They have their hands occupied and they need to be able to talk to the c remote control. So I think what we need to do is perhaps to synchronize the final the the launch of a user tested device with some special event. Yeah, that's a good idea. And then um so that gives us a little more time perhaps than we anticipated. Anticipated because I don't know when the World Cup is, but I'm sure there's gonna be one. Or any major sports Or another mo major sports event. Probably not the um the football game that's coming up the end of January. I think that might be a little too aggressive. Um but So I'm just uh pointing out a uh a strategy to uh do some additional user testing pro and then to launch um at a a major sports event or uh perhaps to uh That's a good place to advertise it too. And to work with motion pictures. Uh there might be some motion pictures that are coming out um that are coming out on DVD. that uh they need to have a n special remote control to work with it so we could maybe work out a campaign with uh with Sony pictures for example. Maybe some management has got uh relationships there we can leverage. Yes, that that of course uh I will convince the management to do that. Okay."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1314.1799997711182,
+"end_time": 1315.3799989247323,
+"words": "That's great."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1316.6399999999999,
+"end_time": 1376.1099999928474,
+"words": "It's just something to to keep in mind 'cause it's really, really important. A lot of products have gone out there without being properly user tested and completely flopped when in fact it gets re released a few years down the line with proper testing and it takes off like crazy. Disposable diapers is an example of that in fact. Really? Yes. It is one of the first consumer products that was launched about thirty years that was a disposable consumer product. And uh people the market hadn't really gotten on to the concept that you could use something and then throw it away. 'Cause it wasn't uh but then when they relaunched them thirty years later, they were virtually the same design. But people had gotten to throw away, you know, paper cups and napkin all kinds of things that they hadn't um so Yeah. You're right, timing is very important. But I think we've got a good product. Yeah. That's the reason Ed is here. I think he can promote the the brand value and the product value. It's gonna be very important to the company."
+},
+{
+"session_id": "IS1008d",
+"speaker": "x",
+"start_time": 1377.3100004577636,
+"end_time": 1437.059999960065,
+"words": "We are behind the scene and he's uh front screen, so. Yep. I'm the one that takes the heat. Exactly. Good luck then. It's a flop, it's the marketer. You look very relaxed considering you know the uh the weight on your shoulders. Yeah. Okay, so then uh let's come to the closing and celebration. And uh is the project evaluated? Okay, so that will uh come soon. Okay, for uh but uh time being, so thanks for all your efforts and great work and uh great design. And uh let's leave it to the ad for later for once production is over and the meantime let's celebrate. So let's meet up uh this evening to hang up for some party. Sounds good. Thank you. Nice working with you. Thank you very much. Thank you. Thank you again for all. And see you in the evening."
+}
+]

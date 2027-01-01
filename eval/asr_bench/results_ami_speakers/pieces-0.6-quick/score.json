@@ -1,0 +1,30 @@
+{
+ "ES2011a": {
+  "wer": 0.1881,
+  "cpwer": 0.6155,
+  "people": 4,
+  "labels_1pct": 10,
+  "labels": 11
+ },
+ "IS1008d": {
+  "wer": 0.1607,
+  "cpwer": 0.4532,
+  "people": 4,
+  "labels_1pct": 11,
+  "labels": 12
+ },
+ "TS3004a": {
+  "wer": 0.2275,
+  "cpwer": 0.8755,
+  "people": 4,
+  "labels_1pct": 13,
+  "labels": 13
+ },
+ "EN2009b": {
+  "wer": 0.2728,
+  "cpwer": 0.5785,
+  "people": 3,
+  "labels_1pct": 14,
+  "labels": 18
+ }
+}

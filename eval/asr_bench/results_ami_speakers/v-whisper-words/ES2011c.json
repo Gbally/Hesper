@@ -1,0 +1,975 @@
+[
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 74.38,
+"end_time": 76.48,
+"words": "everyone hope you had a nice lunch"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 79.5,
+"end_time": 85.4,
+"words": "alright we're moving on to conceptual design excuse me"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 88.3,
+"end_time": 91.28,
+"words": "I'll just review what we did in our last meeting"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 93.58,
+"end_time": 121.56,
+"words": "under marketing we targeted our audience and yeah that was generally how helpful that was then we considered some design options with how it should look we discussed an iPod like button system which we haven't concluded but so"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 126.4,
+"end_time": 141.26,
+"words": "if you all have presentations to do we can see what where you've come from our last does everyone have presentations? yes would anybody like to go first? sure"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 161.14000000000001,
+"end_time": 173.14,
+"words": "So I've been looking at the components design, mostly by consulting remote control diagrams from the internet and also by incorporating design ideas from the last project meeting."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 175.34,
+"end_time": 240.88,
+"words": "So we need some custom design parts and other parts we'll just use standard. I assume we'll be custom designing our case, probably a hard plastic or some other material case to protect the remote and the locator. And we'll need to custom design a circuit board because the circuit board has to take the button input and send it to the output. So you have to design that each time. But once we come up with a design, we'll send it to the circuit people and they'll just print it out. Standard parts include the buttons and the wheels, the iPod style wheel. The infrared LED is actually going to be included in the circuit board that comes with it. We need a radio sender and receiver. Those are standard. And we also need a beeper or buzzer or other sort of noise thing for locating the remote. So we have some material options. We can use rubber, plastic, wood, or titanium. I'd recommend against titanium because it can only be used in the flat cases and it's really heavy. And the rubber case requires rubber buttons, so if we definitely want plastic buttons, we shouldn't have a rubber case."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 243.52,
+"end_time": 244.48,
+"words": "And why not wood?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 244.76,
+"end_time": 245.82,
+"words": "And why not wood?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 247.74,
+"end_time": 267.16,
+"words": "Well, we can use wood. I don't know why we'd want to. And also we should note that if we want an iPod style wheel button, it's going to require a slightly more expensive chip. We can't use the minimal chip. We need the next higher grade, which is called regular. I don't think it's much more expensive, but it is more expensive. So that's what I've got on design."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 279.59999999999997,
+"end_time": 285.12,
+"words": "Can I do next because I have to say something about the material? Yeah. Which is quite shocking."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 310.76000000000005,
+"end_time": 346.56,
+"words": "Right, I have been searching the current trends both on the web and via fashion watches and the findings are that the first thing to aim for is a fashion fancy look and feel. Next comes technology and the innovations through that. And last thing is the easy to use factor. Fancy look and feel goes far beyond the functionality of the thing, but I suppose that is included in the ease of use."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 348.96000000000004,
+"end_time": 400.32,
+"words": "Our fashion watchers in Milan and Paris have decided, well, noticed that the fruit and vegetable theme is the current trend and therefore we need to go for that if we want, you know, whatever our motto is, for fashion we go for fashion. The fashion in electronics. So we want to put the fashion electronics, we need to go fruit and vegetables, and also go for a spongy field. So the question of our technology, what is industrial designer, as to the material should be limited to, I don't know how spongy can be, should discuss this together, I don't know how spongy can be achieved, but apparently that's the way to go."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 402.70000000000005,
+"end_time": 460.16,
+"words": "I have been thinking about this fruit and vegetable thing and I prefer fruits to vegetables but that's just a personal opinion. I think people like to have fruit instead of vegetables in their sitting room. Those are just suggestions and also we need to decide whether this should be printed. So that still has to do with the material discussion. should we print the fruit stuff or should the actual remote look like a fruit um and finally again with the spongy it has to be technologically innovative so maybe again our industrial designers should look into that or come up with a solution that's better than mine um yeah to summarize these are the points that need to be touched in order to get a good decision and hopefully our user interface has more to say about the matter."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S4",
+"start_time": 460.74,
+"end_time": 462.16,
+"words": "Thank you for your attention."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S4",
+"start_time": 480.48,
+"end_time": 482.44,
+"words": "I think it's so nice to blow up."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 489.56,
+"end_time": 499.32,
+"words": "Okay. Oh, so that fruit and vegetables thing, huh? I actually wasn't aware of the new trends in electronics."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 499.98,
+"end_time": 504.72,
+"words": "No, it was. Well, it's a trend in fashion, in clothing and fabrics."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 505.2,
+"end_time": 505.6,
+"words": "Yeah, but"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 505.6,
+"end_time": 507.44,
+"words": "you're not going to wear your remote control."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 507.96,
+"end_time": 560.32,
+"words": "So, okay, let me... Get this right. OK. OK. All right. Here we go. Conceptual user interface. We're going to try to talk about how people are actually going to be using this iPod-ish remote control based on fruit-vegetable design. And basically, so this is a touch-based graphical interface system. looking at this little screen kind of I mean I assume are we still on the screen idea oh we haven't discussed it because if we're gonna have to if we have this it just seems like in order to have someone going around and using the the wheel you need a screen you"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 560.32,
+"end_time": 560.32,
+"words": "it"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 560.32,
+"end_time": 561.72,
+"words": "seems like you would need a screen you need"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 561.72,
+"end_time": 568.1,
+"words": "a screen with music because you're looking for a specific song like you know that band or whatever but like if you think about it channels it's you know one two three"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 568.1,
+"end_time": 568.78,
+"words": "yeah but"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 571.16,
+"end_time": 574.32,
+"words": "you're going to have to switch to DVD and other things like that."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 575.12,
+"end_time": 581.3,
+"words": "We're actually not having DVD. That was one of... I was... I meant to update you on that."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 581.5,
+"end_time": 584.32,
+"words": "But the screen can come up on the telly. Okay."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 585.4200000000001,
+"end_time": 619.12,
+"words": "So anyway, we need to... So if we're not going to have a screen, I was thinking... So basically it's just going to be a wheel then. I mean, I think you're going to have to have some kind of a... Yeah, you can have it on the tablet. Yeah, you're going to have to be able to switch to a mode where you can, okay, well not choosing that, I guess. But choose channel control. Because people aren't going to be able to have channels 1, 2, 3, 4, 5, 6, 7, 8, 9. So people seem to be..."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 621.1400000000001,
+"end_time": 646.56,
+"words": "But you're going to have to scroll to get channels. so I guess that's why I was thinking you may need to have some kind of a screen so that people can go back and forth and choose. Then again, I guess I can see some kind of a thing where you sort of have the number come up on the TV, like what channel you're on, you just scroll and you can just get to 5 or 12."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 646.98,
+"end_time": 650.38,
+"words": "I thought I had one with a wheel and it did just show up on the TV. Oh, yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 651.4,
+"end_time": 658.14,
+"words": "But what if you have a satellite and you have like 200 channels? Then to get to channel 189, you have to... But you can quickly..."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 658.66,
+"end_time": 661.78,
+"words": "But I think the wheel goes through like 100 channels, at least on theirs."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 662.56,
+"end_time": 670.54,
+"words": "Yeah, if you do... So we basically just kind of need to figure out what kind of range we need to have on the wheel."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 672.86,
+"end_time": 718.62,
+"words": "And so you're either doing this motion to control the channels or like once you stop that, you can tap for different functions like volume, or you can tap just to get to different channels. Like if you just wanted to go from five to six, you could tap. And then there's also the concern about how do you get to the menu if you want to change the brightness of your television, or if you want to switch around, I don't know, like these different modes, like turn on the timer, or something like that."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 718.7,
+"end_time": 724.14,
+"words": "I mean, with that many options, I'd think that the screen would be better. I would think so, too."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 724.42,
+"end_time": 725.24,
+"words": "Because you have that menu option."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 726.22,
+"end_time": 726.42,
+"words": "So,"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 726.58,
+"end_time": 731.16,
+"words": "I mean, it does seem a little silly to have this screen if you hardly are ever using it."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 731.68,
+"end_time": 732.52,
+"words": "But then again, it"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 732.52,
+"end_time": 739.38,
+"words": "does make kind of, if the screen's sort of just like an option that like is just there and you're not really using it that's kind of yeah"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 739.38,
+"end_time": 749.34,
+"words": "it's more expensive yeah to the design people yeah that's the only thing you have to get a an advanced chip if you want to have a screen in which is more expensive than the regular chip which is more expensive than the yeah"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 749.34,
+"end_time": 771.34,
+"words": "so then basically it has to have some way to get to get to a mode on the television where you're doing um you can get to you know you can like maybe it'll be that central button that like then you hit that and then you can it brings up like the menu on the tv and you can just scroll around so the to do the timer to do that yeah yeah"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 771.34,
+"end_time": 777.5,
+"words": "so it would have all these different options yeah changing but the remote itself isn't really cluttered up"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 777.5,
+"end_time": 787.42,
+"words": "yeah well we don't want the screen i guess but um because that just it does seem like"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 789.86,
+"end_time": 796.92,
+"words": "I don't know and then so just really all you need is like this little wheel then you can control everything."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 805.64,
+"end_time": 824.48,
+"words": "What if, I mean if you're thinking of the design of it now like the physical attributes. Yeah. And you just have this, and it's like just a long silver thing or whatever. I mean, are you going to have any buttons on that besides power and this thing? Or?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 824.84,
+"end_time": 834.32,
+"words": "It doesn't seem that you would need anything besides, I mean, and the power button could even be like hold down the menu button for like longer than one second, and it turns on the TV."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 834.6,
+"end_time": 841.06,
+"words": "So can we imagine that this would be smaller than the remote controls that you showed us before? Yeah, yeah, definitely."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 841.98,
+"end_time": 870.22,
+"words": "looking at something that could be like, like even maybe like, I'm seeing almost like a circular sort of like handheld like thing. I mean, it needs to be easy to, somehow it needs to be easy to like manipulate and use your, I mean, how do, I'm not really, like when I use an iPod, I end up just kind of using my index finger to like control it. Yeah, I've seen some people just kind of like that. Yeah, or your thumb or something."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 870.3800625,
+"end_time": 875.3,
+"words": "When we had the wheelie remote control, it was on the top, I think. We held it like that. Yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 876.6,
+"end_time": 878.54,
+"words": "Yeah. Were there buttons on there as well?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 878.7,
+"end_time": 885.22,
+"words": "Yeah, well, it had the wheelie thing, and then it had those 18 different buttons that I don't know what they do. So we just used the top part. Yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 885.44,
+"end_time": 891.9,
+"words": "But I mean, I think it could be pretty small. I mean, you want it to be large enough that you can."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 892.1,
+"end_time": 913.78,
+"words": "What if you had a cover that went over buttons that you don't use very much? So you could slide it up if you needed to change the contrast or something like that? So the options are there, but they're not interfering with the design and the practicality of it. But can't you just get... Do you know what I'm talking about, though?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 914.26,
+"end_time": 916.12,
+"words": "Yeah, like maybe something on the side where"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 916.12,
+"end_time": 917.6,
+"words": "you flip a panel down."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 917.82,
+"end_time": 917.88,
+"words": "Yeah, they can flip over."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 918.46,
+"end_time": 925.94,
+"words": "But I mean, do you need that if you can get to, you know, so long as you're able to bring up the menu on the TV screen?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 926.06,
+"end_time": 927.42,
+"words": "Yeah, I mean, I guess that's the thing."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 928.54,
+"end_time": 930.76,
+"words": "If we can do this, that probably..."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 930.76,
+"end_time": 931.28,
+"words": "Yeah,"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 931.88,
+"end_time": 934.06,
+"words": "you wouldn't, I just don't think you would even need it. Yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 934.6,
+"end_time": 945.44,
+"words": "So I guess we have to look into the programming, how they actually program these things. Oh, how they make the menu show up on the"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 945.44,
+"end_time": 945.7,
+"words": "TV?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 946.98,
+"end_time": 947.88,
+"words": "I mean, you can do it."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 947.88,
+"end_time": 952.18,
+"words": "I mean, it doesn't seem that hard. It's got to be inside the TV and not inside the remote."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 953.52,
+"end_time": 957.7,
+"words": "I mean, I've never bought a remote. It sounds like this remote is going to be purchased separately from the television."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 957.96,
+"end_time": 959.12,
+"words": "Well, they usually are."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 959.72,
+"end_time": 962.7,
+"words": "I've never bought just a remote, so I don't really know."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 963.98,
+"end_time": 965.52,
+"words": "That's right. It almost comes with a TV."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 968.32,
+"end_time": 979.62,
+"words": "So I've never had a hard time with my remotes bringing up the menu screen if you need to change the date or whatever. And I don't think that should be too hard."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 979.7,
+"end_time": 989.48,
+"words": "Yeah. Most of the ones we've had have had the menu button. Because it's not like you need to have a button access to change the contrast or something. Yeah. It just didn't come up every day or something. Yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 989.48,
+"end_time": 1002.9,
+"words": "Yeah, well so, so do we need, I don't know. Well I guess we have to think about, but I mean you just basically need the output signal to be able to bring it up."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1004.0799999999999,
+"end_time": 1017.8,
+"words": "But also if you have it on the screen you can actually write everything out because the problem with buttons is like they have these sort of abbreviations and codes that you're supposed to have to start and I never get it."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1019.74,
+"end_time": 1038.98,
+"words": "So, but you mean if we have this screen like the iPod screen? On the tele. On the tele, okay, yeah. So, yeah, I think the touch-based graphical interface is a really cool idea because, you know, it is so obnoxious to, like, have to push those. Like, okay, now I hit this. You know, you have your little guide out and hit this button twice."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1040.1000000000001,
+"end_time": 1044.5,
+"words": "And it is technologically innovative in a way. So that fits with the..."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1044.5,
+"end_time": 1048.1,
+"words": "And it is trendy. The iPods are pretty hot right now."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1049.74,
+"end_time": 1051.54,
+"words": "Did they provide you with that picture?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1052.8600000000001,
+"end_time": 1054.38,
+"words": "Yeah, my web research."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1057.8,
+"end_time": 1060.88,
+"words": "What are we going to do without this vegetable thing?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1061.48,
+"end_time": 1073.42,
+"words": "Oh, I was going to say, you said people want spongy. One of the material options is sort of rubber that's not on the stress ball things. Oh, okay, that would be spongy."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1073.86,
+"end_time": 1077.06,
+"words": "Yeah, just nice feel that I have."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1077.9399999999998,
+"end_time": 1086.56,
+"words": "Yeah, that would be kind of, you know, usually like the touchpad things are kind of a hard plastic mouse type, you know, thing. I mean, definitely the area around it."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1086.58,
+"end_time": 1086.58,
+"words": "What if"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1086.58,
+"end_time": 1108.78,
+"words": "we had like a spongy sort of like stress ball? Yeah, I think it could work. Or what if we integrated the, what if the whole thing about the fruit and vegetables, we somehow made it tactilely, you know, tapped into that so like it feels like a vegetable. You just put a cover."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1109.76,
+"end_time": 1123.7,
+"words": "It's a small thing. Instead of creating an object for it that looks like a banana, which you might be particularly fond of, you could just have covers and then your mobile... It's like a mobile phone thing."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1124.02,
+"end_time": 1124.02,
+"words": "You"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1124.02,
+"end_time": 1126.8,
+"words": "know, there was a time when they had all these different covers."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1126.92,
+"end_time": 1134.28,
+"words": "You could do the computers where they have the grapefruit apple machine and they have the blueberry. All the colors were named after fruits."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1134.6,
+"end_time": 1145.54,
+"words": "You could name it after. And the colour can fit your sitting room. So if you have red sitting room, you can have strawberry. And then if you have the green one, you can have... Yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1146.68,
+"end_time": 1180.66,
+"words": "So what if... I'm just forming this idea in my head of how this thing is looking. If you have that stress ball material, kind of as what you're actually holding in your hand, so what you're feeling is comfortable, and then there's more of a hard plastic thing where that thing is. Yeah. And on that hard plastic thing, you can change either the color or the fruit or vegetable that's on there. Yeah. Is that kind of – because I'm thinking silver because those are our company colors. Yeah. Unfortunately, we don't have silver. I don't know."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1184.1200000000001,
+"end_time": 1194.12,
+"words": "I mean, how are you all envisioning by what we've just – the feedback we've just got about the – Maybe a bowl. A ball."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1196.0,
+"end_time": 1200.64,
+"words": "No, a squashy ball. A relaxing squashy ball."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1202.42,
+"end_time": 1204.82,
+"words": "That's in the shape of a fruit."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1205.64,
+"end_time": 1222.74,
+"words": "That you can, well, I, see you're thinking, it's weird, you're thinking the opposite of me. You're thinking you changed the hard thing. Yeah. And I'm thinking, how do you change the hard, would you put a sticker sort of? because I was thinking if you have a cover for the squashy bit like"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1224.4800000000002,
+"end_time": 1231.14,
+"words": "this is just okay say that's say that's the squashy bit squash yeah I"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1231.14,
+"end_time": 1232.9,
+"words": "was thinking of getting a cover for"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1232.9,
+"end_time": 1237.24,
+"words": "that see I was thinking this sorry I"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1237.24,
+"end_time": 1237.24,
+"words": "was"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1237.24,
+"end_time": 1250.94,
+"words": "thinking this bit here would be the cover and like that's your actual yeah and like this you could have like you could have like cherries and yeah things around there um but"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1250.94,
+"end_time": 1256.18,
+"words": "sort of a single ball shape i was thinking if it was like this because the way you were describing"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1256.18,
+"end_time": 1262.7,
+"words": "the the ipod and the the roll thing it's like it has to be yeah it's almost like your thumb is further up so if"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1262.7,
+"end_time": 1271.6,
+"words": "you could squish it lower yeah so it wouldn't be very big in either like how big this big and then you just do that what if yeah what"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1271.6,
+"end_time": 1271.6,
+"words": "What"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1271.6,
+"end_time": 1272.2,
+"words": "if the squishy,"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1272.34,
+"end_time": 1286.28,
+"words": "so you're saying the squishy part's like detachable and you can, so maybe one, you know, you can have like the broccoli squishy thing and then you can have like the banana squishy thing and you could get, you could have your choice, you know."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1286.28,
+"end_time": 1310.1,
+"words": "Well just, I can't just, like, contact me. Like, cover. But, well, the question is which one's easiest to change? And we can just contact our relevant department for that. And see what the cost is for covering that or covering that. For now we can do two prototypes maybe and then try and ask users what the best is."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1314.14,
+"end_time": 1318.14,
+"words": "That's nice. to have a drawing because it's neater."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1320.04,
+"end_time": 1322.5,
+"words": "Well, that's not very neat. Yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1322.9,
+"end_time": 1333.64,
+"words": "I mean, I think... And I think the handheld part is definitely... So you could make that into the food and vegetable part."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1333.86,
+"end_time": 1346.24,
+"words": "If it's a bit like those juggling balls, you can change shape according to the way you hold it. If it's got sand in it, maybe, or something, It just molds to your hand."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1346.5,
+"end_time": 1349.46,
+"words": "Yeah. So where are the fruit and vegetables now?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1350.82,
+"end_time": 1356.76,
+"words": "I guess it would be either in the color of that plastic face on the front or in the color of the squishy thing underneath."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1357.84,
+"end_time": 1361.8,
+"words": "And the rest is the company. The company color is silver."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1362.18,
+"end_time": 1364.96,
+"words": "It was silver and yellow, it looks like."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1366.32,
+"end_time": 1369.18,
+"words": "We could promote the banana one. Yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1372.0400000000002,
+"end_time": 1377.0,
+"words": "I mean, that's another question. Where are we going to... We should have the logo somewhere on it."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1378.3600000000001,
+"end_time": 1381.7,
+"words": "Should also fit the box and switch around. Oh, yeah."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1381.76,
+"end_time": 1395.0,
+"words": "I think the batteries would have to go right under the plastic case. Yeah, and that would... Especially if you're switching out the squishy part, then you need to have the other part just be sort of a single unit that you can snap off. Yeah, I think..."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S5",
+"start_time": 1399.08,
+"end_time": 1408.64,
+"words": "it would be interesting to have the squishy bit the part that you can change into the different trendy vegetables and fruits"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1411.4199999999998,
+"end_time": 1417.52,
+"words": "you spend so much time squishing it into your own personal hand you get a new one and you have to do it all over again yeah"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1419.26,
+"end_time": 1423.72,
+"words": "automatically I don't know"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1423.72,
+"end_time": 1444.5,
+"words": "what the rest of my notes mean because they were made for me. But if someone, components, concept, question mark, energy, question mark. Is that you? Yes. All right, yeah. So what do we know about energy? I mean, we're going to use batteries, right?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1444.5,
+"end_time": 1454.84,
+"words": "We actually had an option of batteries, solar power, and a dynamo, which is something I don't know what it is. Oh, dynamo is a bicycle."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1455.14,
+"end_time": 1460.96,
+"words": "It's a bicycle mechanism. It's like if something moves. Oh, okay."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1461.28,
+"end_time": 1481.14,
+"words": "Yeah, the other one was a kinetic thing where you basically have to wind it yourself. So I sort of picked battery. We could have talked about doing a wind-up or a dynamo or a solar power. But I think solar power is not available with a rubber case anyways. Batteries sound good. It's a little weird."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S3",
+"start_time": 1481.36,
+"end_time": 1502.96,
+"words": "The dynamo would be interesting. The fact with dynamo is the moment you move it, it creates energy on its own. What about kryptonite? So if you throw it, it's going to store loads of energy and you don't need to buy a battery. I find them annoying. But we need to find the cost. Yeah. I don't know what it costs."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1505.02,
+"end_time": 1515.28,
+"words": "Does anyone have costs on the web? All it said was it gave sort of relative, some chips are more expensive than others sort of things. It didn't give you any actual cost."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1518.46,
+"end_time": 1522.24,
+"words": "Most of the stuff is pretty cheap though, bought in bulk, so that's not much of a problem."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S2",
+"start_time": 1524.66,
+"end_time": 1544.64,
+"words": "Like the chip is probably the most expensive part. What does chip on print mean? For things like remote controls, I stamp out a chip, calculated too, I think. So you can mass produce them pretty cheap. But it's not like a computer. You can't reprogram your remote control. It's stamped onto the chip."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1545.2199999999998,
+"end_time": 1560.48,
+"words": "So chip on print just means like that, they're mass produced. And case? I guess that's what we've been talking about. Yeah, case. I was thinking of like syntactic case. Let's see."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1566.9,
+"end_time": 1576.72,
+"words": "Is there anything else we need to talk about? When we move on, you two are going to be playing with Play-Doh"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1579.68,
+"end_time": 1587.22,
+"words": "and working on the look and feel of design and user interface design. You're going to be doing product evaluation."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1589.68,
+"end_time": 1596.32,
+"words": "So you'll get more instructions from your personal coach. Okay. Cool. See you soon."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1598.66,
+"end_time": 1600.52,
+"words": "Does it matter that I end early?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S6",
+"start_time": 1601.42,
+"end_time": 1602.4,
+"words": "It's strange."
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1603.68,
+"end_time": 1605.36,
+"words": "How early is it?"
+},
+{
+"session_id": "ES2011c",
+"speaker": "S1",
+"start_time": 1609.18,
+"end_time": 1611.44,
+"words": "I didn't get a pop-up thing."
+}
+]

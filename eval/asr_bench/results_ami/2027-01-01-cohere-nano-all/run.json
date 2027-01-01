@@ -1,0 +1,78 @@
+{
+ "engine": "cohere-mlx",
+ "model": {
+  "name": "CohereLabs/cohere-transcribe-2.0-nano",
+  "runtime": "mlx-audio 0.6.13"
+ },
+ "settings": {
+  "language": "en",
+  "mode": "verbatim",
+  "mlx_cache_limit_gb": 1.0
+ },
+ "load_s": 1.6,
+ "note": "verbatim, language en, MLX cache 1 GB",
+ "started": "2027-01-01T10:51:12+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 25.2,
+   "peak_gb": 3.61,
+   "words": 2202
+  },
+  "ES2011c": {
+   "audio_min": 26.93,
+   "seconds": 42.0,
+   "peak_gb": 3.75,
+   "words": 4233
+  },
+  "IS1008b": {
+   "audio_min": 29.48,
+   "seconds": 39.1,
+   "peak_gb": 3.92,
+   "words": 4146
+  },
+  "IS1008d": {
+   "audio_min": 24.68,
+   "seconds": 34.2,
+   "peak_gb": 3.74,
+   "words": 3722
+  },
+  "TS3004a": {
+   "audio_min": 22.42,
+   "seconds": 27.3,
+   "peak_gb": 3.63,
+   "words": 2692
+  },
+  "TS3004c": {
+   "audio_min": 49.5,
+   "seconds": 90.8,
+   "peak_gb": 4.91,
+   "words": 4502
+  },
+  "IB4001": {
+   "audio_min": 29.68,
+   "seconds": 42.7,
+   "peak_gb": 3.99,
+   "words": 4076
+  },
+  "IB4004": {
+   "audio_min": 39.88,
+   "seconds": 73.1,
+   "peak_gb": 4.25,
+   "words": 6861
+  },
+  "EN2006a": {
+   "audio_min": 58.76,
+   "seconds": 111.5,
+   "peak_gb": 5.85,
+   "words": 7744
+  },
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 90.3,
+   "peak_gb": 4.76,
+   "words": 7728
+  }
+ }
+}

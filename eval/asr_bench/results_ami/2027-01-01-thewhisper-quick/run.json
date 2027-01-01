@@ -1,0 +1,40 @@
+{
+ "engine": "whisper-mlx",
+ "model": {
+  "name": "eval/asr_bench/work/models/thewhisper-turbo-mlx",
+  "code": "hesper.transcribe.transcribe (the app's own path)"
+ },
+ "settings": {
+  "language": "en"
+ },
+ "load_s": 0.4,
+ "note": "TheStageAI retrained turbo, Hesper path (silence fix, cache cap)",
+ "started": "2027-01-01T12:02:19+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 263.4,
+   "peak_gb": 3.29,
+   "words": 2135
+  },
+  "IS1008d": {
+   "audio_min": 24.68,
+   "seconds": 305.7,
+   "peak_gb": 3.66,
+   "words": 3704
+  },
+  "TS3004a": {
+   "audio_min": 22.42,
+   "seconds": 200.7,
+   "peak_gb": 3.41,
+   "words": 2524
+  },
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 793.5,
+   "peak_gb": 3.89,
+   "words": 7479
+  }
+ }
+}

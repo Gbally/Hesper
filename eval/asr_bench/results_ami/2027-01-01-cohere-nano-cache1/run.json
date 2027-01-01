@@ -1,0 +1,30 @@
+{
+ "engine": "cohere-mlx",
+ "model": {
+  "name": "CohereLabs/cohere-transcribe-2.0-nano",
+  "runtime": "mlx-audio 0.6.13"
+ },
+ "settings": {
+  "language": "en",
+  "mode": "verbatim",
+  "mlx_cache_limit_gb": 1.0
+ },
+ "load_s": 1.6,
+ "note": "MLX cache capped at 1 GB",
+ "started": "2027-01-01T10:43:38+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 81.4,
+   "peak_gb": 4.68,
+   "words": 7728
+  },
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 24.3,
+   "peak_gb": 3.95,
+   "words": 2202
+  }
+ }
+}

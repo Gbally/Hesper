@@ -1,0 +1,898 @@
+[
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 0.79,
+"end_time": 4.33,
+"words": "And we're supposed to change seats. Oh, I need to have a seat spot."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 5.47,
+"end_time": 7.15,
+"words": "You do? PowerPoint disappeared on me."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 8.37,
+"end_time": 17.29,
+"words": "I did a no-no somewhere. And it disappeared. And whose, whose thing I'm gonna jigger is this? There you go. I don't need to, that's for sure."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 34.48,
+"end_time": 39.19,
+"words": "Okay, uh, Agnes, you can help me for the slide when I tell you. Okay."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 40.92,
+"end_time": 41.96,
+"words": "Okay, welcome back."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 43.34,
+"end_time": 46.67,
+"words": "I hope, uh, you have, uh, fresh air and, uh, fresh time."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 48.92,
+"end_time": 52.89,
+"words": "Uh, now the meeting actually we gathering here"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 53.94,
+"end_time": 56.19,
+"words": "to discuss about the functional design"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 57.69,
+"end_time": 58.12,
+"words": "meeting."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 59.58,
+"end_time": 65.97,
+"words": "Okay, and, uh, we receive some information from, uh, all of you, and it's in the I think, uh."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 67.17,
+"end_time": 75.2,
+"words": "In the sharing folder, and I will invite, uh, the Christine and Ed and Agnes to discuss about on the various subjects."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 77.28,
+"end_time": 79.25,
+"words": "So, can you go to the next slide?"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 80.56,
+"end_time": 111.32,
+"words": "Yeah, uh, the agenda of the meeting is opening. Then, uh, I'm going to talk about, uh, the project management, what I'm going to do, and, uh, of course, I'm doing the project management and secretary both, okay, to take the minutes of the meeting. And there are three presentations. One is, uh, new project requirements. And the second one about decision on remote control functions. And finally, we are closing. Uh, and the meeting time will be 40 minutes. So you have to be very quick."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 112.91,
+"end_time": 124.33,
+"words": "And I have come up with, uh, management come with the new proposal. Okay, and I have to discuss a few points on this. Uh, board says new insights in the aim of your project."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 126.36,
+"end_time": 143.13,
+"words": "The one is, uh, the teletext becomes, uh, out model. Okay, because of, uh, because of the computer systems and, uh, new technology, so we don't need to consider really about the teletext and all in our new project design. And the second one is about, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 144.36,
+"end_time": 151.91,
+"words": "the remote control should be used only for the TV. That's what our management says."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 153.79,
+"end_time": 164.61,
+"words": "And the third point, it's very, very important to establish our, uh, marketing or corporate image. Okay, with this new project or new product."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 166.29,
+"end_time": 166.57,
+"words": "Okay."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 168.9,
+"end_time": 170.55,
+"words": "So I will invite, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 171.67,
+"end_time": 177.6,
+"words": "Agnes. Can you go to the third slide? No, this is the third slide. Okay. So"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 178.89,
+"end_time": 183.07,
+"words": "I'll invite, uh, Christine to discuss about, uh, the functional design."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 185.28,
+"end_time": 187.27,
+"words": "Okay. Do you want to open the,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 189.01,
+"end_time": 189.29,
+"words": "uh?"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 194.38,
+"end_time": 200.81,
+"words": "You're participants. I'm number two. Two? That's it."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 204.47,
+"end_time": 207.87,
+"words": "Do you want the mouse or do you want me to? I'll do the mouse, yeah. Thanks."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 211.56,
+"end_time": 212.77,
+"words": "So, um,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 213.82,
+"end_time": 243.31,
+"words": "well, I, I figured, uh, we should, um, identify some user requirements. And from my experience, I want to, uh, and from. Research I did, uh, the, the device has to turn the television on and off the first time you press on the big button. You can't, uh, can't have like waffling on this point, you know, really high, and needs to be able to be able to find it, because one of the biggest problems with remote controls is finding them."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 244.46,
+"end_time": 272.61,
+"words": "So, uh, I also, since we have to establish our corporate image on the basis of this new product, that we better look at things that are popular and go beyond those, and as I said in the first meeting Um, and then, uh, we might want to talk eventually about the materials that are appropriate to use in, uh, in the construction, especially in the, the, uh, the outside of the product, so that it gives the appearance and is reliable and so forth."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 273.69,
+"end_time": 295.23,
+"words": "I did a little history on, uh, the, the, uh, remote controls and when they were invented and so forth. So, I guess this guy at Zenith, uh, created the Flashmatic, which I kind of like the idea because it made me think of, um. Um, maybe the remote control made a big flash when, uh, you turn the TV on and off. That might be interesting. And, um,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 296.29,
+"end_time": 353.34,
+"words": "i so it was a highly directional flashlight that, uh, you could turn the picture on and off and the sound on and off and change channels. So I think, um, those are still requirements we have today, uh, fifty years later. And, uh, it was really a pioneering innovation, but it was, uh, sensitive to the sun so that, uh, it would get. It would start off by the, it would easily cause some problems. So, uh, I, in addition to, uh, looking at the, um, uh, the functional requirements, so all these devices are examples of where, uh, they represent examples that are available today, which I think the one in the middle is, um, really, uh, something to keep in mind. It'd be easy to find, and, um, it would, uh, you."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 354.58,
+"end_time": 362.7,
+"words": "You could throw it at things. If the TV didn't turn on and off, you could use it for something else. And since I'm not really"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 363.78,
+"end_time": 368.16,
+"words": "an industrial designer, I didn't really know what to do with this slide. But, um,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 369.16,
+"end_time": 449.36,
+"words": "I just took some different, uh, schematics and I put them into this. And I guess this is what a slide might look like if you were drawing a circuit board. I cannot, I, I don't know why, um, we were asked to do this. So, uh, Personal preferences. Um, I think we could. Uh, I'm really thinking outside the box here, and I think that we should consider perhaps having a, a, a size, a, a remote control that changes in size depending on the user preference. So something that's very, very flexible and inflatable, and then you could shrink it. I think, um, you could either be you could go either one extreme, be very colorful, or you could make it clear and, um, kind of blend in with things so you didn't have to, um, uh, have a problem with the, the, the decoration of the. Of the user's home, um, I think, uh, it needs to be waterproof because, uh, sometimes they fall into cups and, you know, or might be out by the swimming pool or something like that. Um, if you, uh, one of my requirements was about it needs to tell you when it's done its job or not because half the time I keep pushing on the remote control and I don't know if it's actually understood my message. So I think it should give you some sort of an oral cue, and, uh, of course I never want to replace the battery."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 450.62,
+"end_time": 489.12,
+"words": "So that's those are my preferences and that's my presentation. Yeah, let me, uh, interrupt you. Uh, if you can add other facility, other future like, uh, unbreakable. Yes. Okay, because, uh, especially today, you know, you have the family and the kids, okay, and the kids' throat and they, they play with their emotions. Run over it with a veneer. Yes. Okay, so if you can add the future, okay, for your, uh, fabric, whatever in your outline design, okay, with unbreakable, okay, I think that will give a lot of advantage for our product. Good idea. Good idea. I'll, I'll, uh, I'll. Maybe you can, uh, add it in that. Yes, very good."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 500.07,
+"end_time": 510.28,
+"words": "Okay, uh, thank you, Christine. And, uh, uh, any questions or, uh, clarifications or any discussion on the functional design?"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 513.3,
+"end_time": 525.57,
+"words": "Do you have any preconceived ideas in terms of materials? Because for example, in the unbreakable thing, doing something plastic would be harder, whereas having something like, I don't know, steel or titanium isn't"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 526.79,
+"end_time": 530.73,
+"words": "economically viable. Be heavy too. Yeah."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 533.14,
+"end_time": 543.13,
+"words": "No, I haven't really. Um, I wanted feedback. I think we need to rate rank these. Yeah. But we'll see what your, uh, personal preferences are and your. No, I'm just wondering whether that you had any."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 544.22,
+"end_time": 547.4,
+"words": "I like titanium. It's light. Yeah. Expensive."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 548.98,
+"end_time": 567.5,
+"words": "Yeah, the marketing comes. Who said, who said we were, you know, nobody told me how much what our financial objective is, so I'm. Yeah, it'd be hard to inflate something out made out of titanium. I'm sorry because, uh, the last meeting we supposed to discuss about the financial thing. Uh, let me go quickly, maybe if I can go back"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 568.52,
+"end_time": 570.86,
+"words": "and our project plan and the budget."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 575.83,
+"end_time": 577.27,
+"words": "So I can close this."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 618.43,
+"end_time": 621.21,
+"words": "So let me see where is this file."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 632.09,
+"end_time": 634.62,
+"words": "That's Christine's. This is Christine."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 651.38,
+"end_time": 652.01,
+"words": "That's mine."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 658.48,
+"end_time": 701.07,
+"words": "I don't know. I think verbally. I, I will send you mail. Okay, the project may be the, the project aim. Okay, or the end of the day, the company, uh, wants to make at least, uh, the 50 million euro. Okay. And, uh, of course, the price will be very reasonable on the, the sale side. Okay, that maybe ED will talk to you about, uh, how much the price and what's the how much it's cost for the manufacturing and how much it's going to be we sell in the market. Okay, then, uh, you can come back with your feedback. And I, I have one maybe the suggestion or opinion. This remote control, okay, it can be for like universal to use for any TV."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 702.62,
+"end_time": 709.32,
+"words": "Okay, and it will be slim. Okay, and, uh, not fat. Not fat. Not fat."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 711.97,
+"end_time": 713.18,
+"words": "Might be hard to find though."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 715.44,
+"end_time": 723.26,
+"words": "But let's try it. Okay, with the different, uh, the designs. Okay, the functional designs. Okay. So any other questions?"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 724.72,
+"end_time": 733.32,
+"words": "Uh, from her side, I don't think, uh, there's too many more questions. Okay. Thank you, Kristen, for, uh, time being. So then, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 734.48,
+"end_time": 742.54,
+"words": "Ed. Okay, from the marketing, yeah, from the marketing side, just to, to give an idea of what the management is looking for. They're looking for, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 743.61,
+"end_time": 745.0,
+"words": "a remote control to have a"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 747.66,
+"end_time": 749.69,
+"words": "have a sales price of €25"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 751.12,
+"end_time": 754.16,
+"words": "with a production price of, uh, twelve and a half euro."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 756.76,
+"end_time": 763.85,
+"words": "For what, uh, I think from what we're trying to find, which what we're looking for, I don't think that price is exactly in the market."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 764.97,
+"end_time": 768.92,
+"words": "Okay, I'll explain myself here now in the sense that, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 770.26,
+"end_time": 772.34,
+"words": "in, uh, in the recent surveys"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 773.34,
+"end_time": 779.47,
+"words": "Uh, from the ages from, from 15 to 35, 80% are willing to spend more money for something as fancy as trendy."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 780.61,
+"end_time": 787.05,
+"words": "25 euros, uh, that's, that's a pretty reasonable price. That's a market price right now. Now, if we're going to take a risk"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 788.3,
+"end_time": 814.98,
+"words": "and push this up a bit, make it more expensive, but give them added things that they don't have now, then it, it could possibly sell. Obviously, the risk is there. Too expensive, they're not going to buy. But I think, uh, there's one other thing interesting, two things that are interesting, uh, is that, uh. From the 15 to 35 year old group, which always spends more money on trendy new things, speech recognition is requested."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 816.51,
+"end_time": 819.34,
+"words": "We're talking between 75 to 90%"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 820.56,
+"end_time": 824.31,
+"words": "of this group is willing to pay for a speech recognition on a remote."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 825.51,
+"end_time": 829.75,
+"words": "Obviously, you can't make a remote into a computer, but maybe simple commands,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 830.9,
+"end_time": 834.78,
+"words": "I don't know, louder, softer, on, off."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 836.28,
+"end_time": 841.41,
+"words": "That might be a possibility, even though it costs more to be the first on the market to produce this."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 842.78,
+"end_time": 848.02,
+"words": "35% say they're too difficult to use. So we have to figure out a way of making it more user friendly."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 850.26,
+"end_time": 853.64,
+"words": "Uh, 50% say they can't find the remote half the time."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 855.46,
+"end_time": 864.8,
+"words": "So maybe one word speech recognition command, say remote, and there's a beep, beep, beep, and they can find it through, you know, 10 tons of newspapers, magazines, whatever you have at home."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 866.01,
+"end_time": 869.84,
+"words": "But in the cost that the, the management is looking for, that's not going to be possible."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 871.35,
+"end_time": 882.86,
+"words": "But if it's trendy, if it's fancy, it's got some color to it. If it's very easy, easy to use, if it's got simple remote speech remote, uh, control, like I said, louder, softer, change channel,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 883.9,
+"end_time": 891.3,
+"words": "on off, remote, it goes beep, beep. I can find my, my remote without spending half a day looking for it and getting all upset because I can't turn the TV on."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 892.43,
+"end_time": 899.15,
+"words": "So we have to look at it in, in this global idea with the ideas of the industrial, uh, design."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 901.1,
+"end_time": 903.69,
+"words": "But price obviously we have to talk about. Yeah."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 905.12,
+"end_time": 910.64,
+"words": "So what do you think about, uh? The design certificate. Do you think you can make it or, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 914.87,
+"end_time": 915.87,
+"words": "uh, I'm sorry."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 916.95,
+"end_time": 922.73,
+"words": "What do you think about, uh, the design, uh, what he was talking about? Speech recognition. Speech recognition."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 925.52,
+"end_time": 940.29,
+"words": "Well, uh, training is always an issue with, uh, commands. So, um, it might, uh, we can perhaps, um, do it. If the user is willing to"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 941.5,
+"end_time": 951.22,
+"words": "spend some time in the training process, uh, it could reduce the, the, the, the overall, um, cost. Not sure how."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 952.55,
+"end_time": 955.01,
+"words": "But, um, anyway, um,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 956.04,
+"end_time": 968.24,
+"words": "I, I think also that, uh, this might impact the battery life, and, um, so maybe what we'll have to do is, um, add something where you can, um,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 969.64,
+"end_time": 970.47,
+"words": "recharge it"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 971.6,
+"end_time": 972.38,
+"words": "wirelessly."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 973.6,
+"end_time": 976.59,
+"words": "So that, uh, you never send, send power to it,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 977.8,
+"end_time": 987.23,
+"words": "so or maybe, uh, set it out in the sun and it, uh, you know, gets a from the light, um, a, a solar cell inside there, so that, uh, you have enough,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 988.4,
+"end_time": 1023.38,
+"words": "uh, juice to do all these fancy things. It seems also like with the speech recognition, yeah, it's a great feature, but if you're watching TV, there's a lot of ambient sound and it's words. It's not just, you know, noise is like something hitting. It's. Actual speech, so then you have to make sure that the speech recognizer is good enough to filter out the TV speech and the, the user's speech. Otherwise, you can say remote, but if someone on the screen is saying the same thing, all of a sudden you have someone in a movie saying off and your screen dies because they've triggered the remote control and it's turned off your TV."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1025.37,
+"end_time": 1036.46,
+"words": "So I think if we can find a speech recognizer that can handle those types of problems, then yeah, it'd be a really good marketing gimmick, but. I think we seriously need to consider how that would impact"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1038.63,
+"end_time": 1094.64,
+"words": "the situation. Very good point. Because, uh, well, with speech recognition, uh, I'm not that good at that idea, but, uh, if it's a one word recognition, because I know with telephones in cars and things, I've seen it in the States, like a friend of mine says, Call mom, and it calls up mom. Yeah. Okay, the radio can be on and everything. Yeah. Because I think with speech recognition, if the, the, the remote or like the telephone, uh. It has a exact word that it has to hear. I don't think it would come through a sentence on a television. If somebody's speaking on the television, they're not going to stop and say remote. Okay? So I think that, uh, something could be designed to recognize single word. Oh, yeah, yeah. Like the, like the telephone. Yeah, if we can. Oh, because I, this is, this is years ago in the United States. We were driving down the East Call Home, and the telephone called immediately. So, well, that's kind of cute."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1099.44,
+"end_time": 1136.25,
+"words": "What, what I can, uh, suggest you, Christine, okay, uh, if you need some, uh, the technical feedback or some training, okay, about, uh, this facility, especially for the speech recognition, I can recommend you some companies like, uh, Intel or IBM, okay, because they're already in this, uh, speech recognition part, okay, and, uh, you can maybe have some, uh, technical backup from them, some kind of technical tie up. Okay, and, uh, if you want, I can coordinate. Okay, to get some information. Okay, and you can let me know. Okay, so what kind of, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1138.33,
+"end_time": 1142.55,
+"words": "the details you required. Okay, to add this future."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1144.23,
+"end_time": 1145.02,
+"words": "In this project."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1146.2,
+"end_time": 1148.27,
+"words": "I don't think it's, uh, the difficult."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1152.66,
+"end_time": 1156.08,
+"words": "And, uh, we need to know how much is the time frame you need to develop."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1157.87,
+"end_time": 1159.65,
+"words": "Apart from, uh, what you have today."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1161.55,
+"end_time": 1162.69,
+"words": "Okay, we'll find that out."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1164.33,
+"end_time": 1209.76,
+"words": "From, from your side, uh, you're gonna have to go back to management and be more precise. What do they want? Uh, a risk, take a risk on the market, something that's gonna cost more, but could very easily make a boom in the market. Because it has to be something totally different, has to be totally totally new, something that nobody has right now. It's gonna cost. But end of the day, you're the sales guy, so. I will come back and sit on your head because you're going to give your sales projection, okay? It's, uh, of course, it's, uh, good to, uh, tell the management how much it's cost us and how much we are going to benefit, okay? And, uh, so I don't mind to convince, okay, the management to spend some more money on the project, okay? If he can make out of."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1211.23,
+"end_time": 1256.26,
+"words": "Obviously. The money from the. If the bottom line is positive. Okay. I don't mind to convince the, the management, okay? The management says, okay, so they, they don't want certain facilities which. it's already old okay they want something, uh, new okay i think, uh, like a speech recognition definitely they will agree i don't think they say no for that okay and, uh, i hope i can convince the management on that okay so if you have any, uh, new ideas okay for, uh, you, you can always come up and you can tell me if you need any, uh, special okay coordination okay between any technical companies which you can, uh, hide the technology backup okay for your, uh, functional design or technical design okay then i am ready to do that"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1261.54,
+"end_time": 1264.0,
+"words": "And, uh, what's your comments about? Uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1266.14,
+"end_time": 1283.44,
+"words": "um, well, I mean, maybe if I go through my presentation, you can sort of see what the user perspective is and how it ties into the other two comments. Yeah, so you're finished, Ed. Uh, so I can. Uh, okay, I'll, uh, hand out to Agni. Sure. So can I close this?"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1287.1,
+"end_time": 1292.08,
+"words": "Uh, where are you? Here? Participant three. Participants three."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1298.02,
+"end_time": 1300.48,
+"words": "No. Here, John. Okay, sorry. Yeah."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1317.37,
+"end_time": 1317.62,
+"words": "Okay."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1318.8,
+"end_time": 1319.15,
+"words": "Can I just..."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1323.83,
+"end_time": 1325.76,
+"words": "Thanks. Is it okay? Yeah, that's fine."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1328.41,
+"end_time": 1329.72,
+"words": "Okay, so"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1330.89,
+"end_time": 1387.69,
+"words": "basically, the method that we usually use in user interface design is that we need to look at what people like and what people don't like about existing products. So, in our case, existing remote controls, and then what the good ideas are and what the bad ideas are, and why they're bad and good, which isn't always as obvious. We seem to have intuitions about why things are good or things are bad, but when you look Technically, at how it works, sometimes that's not the case. Then we need to decide what functionalities we really want to keep because that'll feed into both Ed's work and Christine's work. Um, and then what the remote control should look like, obviously, once we've got a good idea of what the functionalities are. So, in terms of the functionalities that we need, you obviously need to be able to turn the TV on and off. You need to change channels both by directly going to a specific channel or by channel surfing. You need to be able to control the volume and then control any menus on the TV. To regulate contrast or whatever."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1391.93,
+"end_time": 1414.9,
+"words": "So, the problems that people have expressed is that there's too many buttons on remote controls in general. The buttons, it's not clear what they're supposed to do. Um, often, you need to know specific button sequences to get certain functionalities done, um, which you don't necessarily always remember, especially if it's a functionality that you don't use very often, and that the buttons are too small."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1416.13,
+"end_time": 1459.07,
+"words": "So, here we've got two examples where Here on the left hand side, you can see a remote control that has lots and lots of buttons. The buttons, in a lot of cases, are tiny. Um, they're hard to see, and okay, they're labeled, but the labels don't necessarily tell you too much. Whereas on the other side, you have a much simpler remote control that I think basically has the minimum functionalities that are needed. And it sort of looks simpler and just less imposing when you first look at it. So I would be inclined to go sort of towards this. In terms of design, rather than this, and if there's specific functionalities that require more buttons, then we can figure out how to do it with existing,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1460.15,
+"end_time": 1477.91,
+"words": "um, buttons. So, my personal preferences are to keep the number of buttons to a limit or to a minimum. Sorry, make frequently used buttons bigger and more strategically placed. So, like the on button being really obvious when the channel changing and the volume, and to keep the design basically sleek and simple."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1479.43,
+"end_time": 1482.74,
+"words": "Which I think ties into what Christine and Ed have both said."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1483.86,
+"end_time": 1488.12,
+"words": "Fairly reasonably, um, so that's pretty much it. And"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1489.91,
+"end_time": 1493.34,
+"words": "I don't know if you guys have any questions or."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1497.77,
+"end_time": 1534.99,
+"words": "Oh, it seems very understandable. Clearly, your research and, uh, and ours, uh, heading in the same direction. And, um, uh, the only thing that I saw missing from, uh, your, your research that we found. Was this, uh, ability to find the doggone thing when you need it? Yes, that's true. So, uh, you know, but that's okay. That's why we're all here at the table. So that if we think of it and our research indicates certain things and, um, yeah, it's complementary. I also think that, um, uh,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1536.08,
+"end_time": 1568.13,
+"words": "the, the, the feel of it is, uh, when you hold it, is something that, um, uh, was expressed more in, in, in, in my, uh. Design, and that's logical and normal because those are the parameters that an industrial designer is more thinking about the, the look and the feel. And, uh, that's definitely a very important factor, especially to users who are going to be buying the thing and then using it almost on a daily basis in a lot of cases. I think."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1570.91,
+"end_time": 1573.72,
+"words": "Okay, so I don't have any questions. Sounds good."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1575.09,
+"end_time": 1575.65,
+"words": "So,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1576.79,
+"end_time": 1598.41,
+"words": "anybody need, uh, any help for time being on this, uh, subject? Okay, so. Please come back to me and, uh, Christian, maybe I can, uh, try to help you to get some, uh, the technical, uh, the companies to help you for, uh, make a design, uh, slim, okay, and to add some features like what we are talking about, uh, speech recognition and all."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1600.15,
+"end_time": 1606.42,
+"words": "Should we maybe make a decision about what features we actually want to include? Because we've thrown a lot of features onto the table, but"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1607.73,
+"end_time": 1610.97,
+"words": "do we actually want to incorporate all of them or"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1612.08,
+"end_time": 1617.64,
+"words": "have we missed anything? Do you want to go back and look at the closing slide? Maybe that would provide some guidance."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1618.67,
+"end_time": 1618.92,
+"words": "Sure."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1633.91,
+"end_time": 1663.49,
+"words": "Doesn't really tell us. So, not really. This one here. Well, it says individual actions. It says the user interface. So, I'm supposed to do the components concept. You're supposed to work on the user interface concept, and you're supposed to keep watching the trends, um. And specific instructions will be sent by our, our coach. I think we should do as many features as, uh, start with all of them right now and eliminate them later in the process. That's my suggestion."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1665.14,
+"end_time": 1666.17,
+"words": "Okay, that would be great."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1668.08,
+"end_time": 1674.83,
+"words": "And, uh, I'll send you the, the minutes. You can object if you want to. I'm just thinking in terms of time. She's objecting."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1675.91,
+"end_time": 1686.4,
+"words": "Yes, now I'm objecting. No, I mean, I was just thinking, is it really practical to start designing something with features that we're just going to end up throwing away? I mean, it takes a lot of. Time and effort"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1687.44,
+"end_time": 1692.3,
+"words": "for everyone to consider different features, um,"
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1693.44,
+"end_time": 1730.07,
+"words": "and if we spend that time and effort on features that we're not going to use, maybe it's better to spend it on the thinking more about features that we actually do want. But I think this would get us an action item for after the meeting because our meeting time has run out. Somebody else has got to use this room, and, you know, we can't hang out here and talk about this. So, okay, what we'll do is we'll take for lunch break. Okay, then, uh, we can discuss further more. Okay, with our ideas, and then we will come back again in the for the next meeting. So, thanks for coming, and, uh, I'll send you minutes of meeting, and, uh, please put your all information in the sharing folder so everybody can share the information."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1731.27,
+"end_time": 1733.64,
+"words": "Okay. Okay. So, let's go for lunch then."
+},
+{
+"session_id": "IS1008b",
+"speaker": "x",
+"start_time": 1735.03,
+"end_time": 1735.73,
+"words": "Agreed. Thank you very much."
+}
+]
