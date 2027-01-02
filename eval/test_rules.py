@@ -763,11 +763,12 @@ def test_average_linkage():
 def test_speakers_from_words():
     """Voices found from the transcript's pieces: each piece gets a voiceprint (a fake one here, from
     the audio's level), pieces group by voice, a short "yeah." joins the closest voice, a piece too
-    short for a print goes to the speaker before."""
+    short for a print goes to the speaker before; a short voice is merged only if it sounds like
+    someone else, never for speaking little."""
     import numpy as np
     from hesper import voices
-    from hesper.diarize import speakers_from_words
-    level = {1.0: [1, 0, 0, 0], -1.0: [0, 1, 0, 0], 0.5: [0, 0, 1, 0]}
+    from hesper.diarize import Turn, merge_small, speakers_from_words
+    level = {1.0: [1, 0, 0, 0], -1.0: [0, 1, 0, 0], 0.5: [0, 0, 1, 0], 0.9: [0.9, 0, 0, 0.44]}  # 0.9: like 1.0, other tone
 
     def fake_embed(a):
         v = np.array(level[round(float(np.median(a)), 1)], dtype=np.float32)
@@ -793,8 +794,21 @@ def test_speakers_from_words():
         assert sorted(prints) == [0, 1, 2]
         two, _ = speakers_from_words(audio, words, n=2)
         assert len({t.speaker for t in two}) == 2
-        few, _ = speakers_from_words(audio, words, small_share=0.15)  # the third voice has under 15 % of the speech
-        assert len({t.speaker for t in few}) == 2, few
+        # someone who only asks a question (two sentences, under 4 s, unlike everyone) keeps their own label
+        asks = audio.copy()
+        asks[16000 * 80: 16000 * 90] = 1.0
+        asks[16000 * 85: 16000 * 89] = 0.5
+        q, _ = speakers_from_words(asks, words)
+        who = lambda t: next(x.speaker for x in q if x.start <= t <= x.end)
+        assert len({t.speaker for t in q}) == 3 and who(86) == who(88) not in (who(10), who(45)), q
+        assert len({t.speaker for t in speakers_from_words(asks, words, distinct=None)[0]}) == 2  # the 5 s floor alone
+        # a small voice like a bigger one is that person in another tone: merged; one unlike everyone stays
+        tone = np.ones(16000 * 84, dtype=np.float32)
+        tone[16000 * 40: 16000 * 80] = -1.0
+        tone[16000 * 80: 16000 * 82] = 0.9
+        tone[16000 * 82: 16000 * 84] = 0.5
+        merged = merge_small(tone, [Turn(0, 40, 0), Turn(40, 80, 1), Turn(80, 82, 2), Turn(82, 84, 3)])
+        assert [t.speaker for t in merged] == [0, 1, 0, 3], merged
         shuffled = words[40:] + words[:40]                           # words out of time order: the same turns
         assert speakers_from_words(audio, shuffled)[0] == turns
     finally:

@@ -73,8 +73,22 @@
 "session_id": "IB4001",
 "speaker": "S1",
 "start_time": 320.8,
+"end_time": 324.06,
+"words": "A lot of people were saying that they wanted to have a reading room."
+},
+{
+"session_id": "IB4001",
+"speaker": "S4",
+"start_time": 324.58,
+"end_time": 325.46,
+"words": "That's a good idea."
+},
+{
+"session_id": "IB4001",
+"speaker": "S1",
+"start_time": 325.58,
 "end_time": 354.18,
-"words": "A lot of people were saying that they wanted to have a reading room. That's a good idea. So we should leave a space for that. And we can't because. Like I said, maximum 18 people in those rooms and there's only 15 of us. And I don't know if you noticed, but two of us are only here half the time. So Martin, David, um, are half the time at the UPFL and half the time in Geneva. So sort of keep that in mind, I guess, when you're doing the actual planning."
+"words": "So we should leave a space for that. And we can't because. Like I said, maximum 18 people in those rooms and there's only 15 of us. And I don't know if you noticed, but two of us are only here half the time. So Martin, David, um, are half the time at the UPFL and half the time in Geneva. So sort of keep that in mind, I guess, when you're doing the actual planning."
 },
 {
 "session_id": "IB4001",
@@ -178,8 +192,15 @@
 "session_id": "IB4001",
 "speaker": "S1",
 "start_time": 542.52,
+"end_time": 561.34,
+"words": "Well, the third option is just completely mix everyone up, which some people say is better sort of for a group environment so that you're not stuck only with the people who are working on your project, right? So if you share an office with someone who's on a completely different project, you find out about that project, but you also sort of interact with other people on a more regular basis."
+},
+{
+"session_id": "IB4001",
+"speaker": "S4",
+"start_time": 563.14,
 "end_time": 579.9,
-"words": "Well, the third option is just completely mix everyone up, which some people say is better sort of for a group environment so that you're not stuck only with the people who are working on your project, right? So if you share an office with someone who's on a completely different project, you find out about that project, but you also sort of interact with other people on a more regular basis. But still, I find it's quite easy if you are with people who work in the same project in the same world because you have the. meetings or people come and ask you, discuss things, maybe, I don't know if it's, uh, for other people who's not working the same project."
+"words": "But still, I find it's quite easy if you are with people who work in the same project in the same world because you have the. meetings or people come and ask you, discuss things, maybe, I don't know if it's, uh, for other people who's not working the same project."
 },
 {
 "session_id": "IB4001",
@@ -316,10 +337,17 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 800.14,
+"end_time": 808.68,
+"words": "Yeah, but if there are people coming in, I mean, we have these people working for two months who comes in the summertime or something."
+},
+{
+"session_id": "IB4001",
+"speaker": "S1",
+"start_time": 810.0,
 "end_time": 837.6,
-"words": "Yeah, but if there are people coming in, I mean, we have these people working for two months who comes in the summertime or something. we should reserve a little bit space for them to, so, um, yeah, that's a good point, because if we take the three-person room out as a reading room, it's quite big, then everyone has an office, right? Because it's maximum 18, so take away three spaces and you're down to your 15. And you're right, if we do have a stagia or whoever who comes in, then we have nowhere. Well, we can put them in the reading room, but that kind of defeats the purpose."
+"words": "we should reserve a little bit space for them to, so, um, yeah, that's a good point, because if we take the three-person room out as a reading room, it's quite big, then everyone has an office, right? Because it's maximum 18, so take away three spaces and you're down to your 15. And you're right, if we do have a stagia or whoever who comes in, then we have nowhere. Well, we can put them in the reading room, but that kind of defeats the purpose."
 },
 {
 "session_id": "IB4001",
@@ -339,15 +367,8 @@
 "session_id": "IB4001",
 "speaker": "S2",
 "start_time": 873.94,
-"end_time": 877.54,
-"words": "So for the reading room, we will have a two person room."
-},
-{
-"session_id": "IB4001",
-"speaker": "S1",
-"start_time": 877.88,
 "end_time": 878.84,
-"words": "Yeah, yeah, I think so."
+"words": "So for the reading room, we will have a two person room. Yeah, yeah, I think so."
 },
 {
 "session_id": "IB4001",
@@ -500,15 +521,8 @@
 "session_id": "IB4001",
 "speaker": "S1",
 "start_time": 1006.46,
-"end_time": 1009.06,
-"words": "Mini library, but not like a library system library."
-},
-{
-"session_id": "IB4001",
-"speaker": "S2",
-"start_time": 1009.2,
 "end_time": 1012.06,
-"words": "Just go and borrow your colleagues' books."
+"words": "Mini library, but not like a library system library. Just go and borrow your colleagues' books."
 },
 {
 "session_id": "IB4001",
@@ -603,7 +617,7 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S1",
+"speaker": "S3",
 "start_time": 1105.32,
 "end_time": 1105.84,
 "words": "There's..."
@@ -659,7 +673,7 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1167.18,
 "end_time": 1168.1,
 "words": "Person room."
@@ -703,15 +717,15 @@
 "session_id": "IB4001",
 "speaker": "S3",
 "start_time": 1200.86,
-"end_time": 1204.62,
-"words": "We could. I mean, I don't know how noisy she is. It's just a question."
+"end_time": 1203.08,
+"words": "We could. I mean, I don't know how noisy she is."
 },
 {
 "session_id": "IB4001",
 "speaker": "S2",
-"start_time": 1204.7,
+"start_time": 1203.74,
 "end_time": 1221.86,
-"words": "You always have the phone ringing, even if they have, even when she's not working. Yeah, yeah, but that's that's a good point from Nikos to say that she needs to be n near the mailbox and the printer and and the photography and stuff like that."
+"words": "It's just a question. You always have the phone ringing, even if they have, even when she's not working. Yeah, yeah, but that's that's a good point from Nikos to say that she needs to be n near the mailbox and the printer and and the photography and stuff like that."
 },
 {
 "session_id": "IB4001",
@@ -750,10 +764,17 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S2",
+"speaker": "S5",
 "start_time": 1277.76,
+"end_time": 1289.66,
+"words": "And the place where we all pass, kind of, yeah, that's true, because if we put the photography"
+},
+{
+"session_id": "IB4001",
+"speaker": "S2",
+"start_time": 1289.66,
 "end_time": 1293.52,
-"words": "And the place where we all pass, kind of, yeah, that's true, because if we put the photography near the mailbox and it seems to be the only place where the."
+"words": "near the mailbox and it seems to be the only place where the."
 },
 {
 "session_id": "IB4001",
@@ -771,7 +792,7 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S2",
+"speaker": "S5",
 "start_time": 1316.34,
 "end_time": 1317.58,
 "words": "Yeah, yeah, that's a good idea."
@@ -834,10 +855,17 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1418.14,
+"end_time": 1429.32,
+"words": "Yeah, but we can, uh, reserve. So if you reserve, uh, two people room, we can put the trainees for her own."
+},
+{
+"session_id": "IB4001",
+"speaker": "S1",
+"start_time": 1429.48,
 "end_time": 1430.98,
-"words": "Yeah, but we can, uh, reserve. So if you reserve, uh, two people room, we can put the trainees for her own. They're in the same room."
+"words": "They're in the same room."
 },
 {
 "session_id": "IB4001",
@@ -848,10 +876,17 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S2",
+"speaker": "S1",
 "start_time": 1444.34,
+"end_time": 1449.06,
+"words": "I don't know if this, if this map is, uh, well, southwest if that's north."
+},
+{
+"session_id": "IB4001",
+"speaker": "S2",
+"start_time": 1449.24,
 "end_time": 1453.54,
-"words": "I don't know if this, if this map is, uh, well, southwest if that's north. Okay, the map is north oriented. Okay, no, that."
+"words": "Okay, the map is north oriented. Okay, no, that."
 },
 {
 "session_id": "IB4001",
@@ -871,8 +906,15 @@
 "session_id": "IB4001",
 "speaker": "S1",
 "start_time": 1458.04,
+"end_time": 1459.3,
+"words": "But that's southeast anyways."
+},
+{
+"session_id": "IB4001",
+"speaker": "S4",
+"start_time": 1460.28,
 "end_time": 1461.0,
-"words": "But that's southeast anyways. Southeast, yeah."
+"words": "Southeast, yeah."
 },
 {
 "session_id": "IB4001",
@@ -1002,7 +1044,7 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1573.02,
 "end_time": 1574.82,
 "words": "Okay, good. So,"
@@ -1079,7 +1121,7 @@
 },
 {
 "session_id": "IB4001",
-"speaker": "S3",
+"speaker": "S2",
 "start_time": 1623.52,
 "end_time": 1630.74,
 "words": "14 places, which is for 14 people."
@@ -1088,8 +1130,15 @@
 "session_id": "IB4001",
 "speaker": "S1",
 "start_time": 1633.2800000000002,
+"end_time": 1637.4,
+"words": "Yeah, no, for 14, because Gisella's already got a room."
+},
+{
+"session_id": "IB4001",
+"speaker": "S4",
+"start_time": 1637.42,
 "end_time": 1638.3,
-"words": "Yeah, no, for 14, because Gisella's already got a room. Yeah, yeah,"
+"words": "Yeah, yeah,"
 },
 {
 "session_id": "IB4001",

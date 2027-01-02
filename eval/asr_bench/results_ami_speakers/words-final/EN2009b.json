@@ -225,17 +225,10 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S4",
-"start_time": 272.76,
-"end_time": 273.74,
-"words": "Oh yeah, she's good."
-},
-{
-"session_id": "EN2009b",
 "speaker": "S2",
-"start_time": 273.92,
+"start_time": 272.76,
 "end_time": 291.78,
-"words": "Yeah, you guys might actually have something in common, because she does. Well, you know, stuff in video coding and gesture, and and autism, and autism, yeah. So, okay, uh, right, what am I writing? Uh, okay, Nikki the volunteer."
+"words": "Oh yeah, she's good. Yeah, you guys might actually have something in common, because she does. Well, you know, stuff in video coding and gesture, and and autism, and autism, yeah. So, okay, uh, right, what am I writing? Uh, okay, Nikki the volunteer."
 },
 {
 "session_id": "EN2009b",
@@ -339,15 +332,15 @@
 "session_id": "EN2009b",
 "speaker": "S1",
 "start_time": 426.26,
-"end_time": 432.34,
-"words": "Rather than just a blob, uh, anyone wanted something that looked more like an eye, so that you that was the eye."
+"end_time": 435.44,
+"words": "Rather than just a blob, uh, anyone wanted something that looked more like an eye, so that you that was the eye. Oh, really? Yeah. Oh, okay. Yeah. So, so."
 },
 {
 "session_id": "EN2009b",
 "speaker": "S3",
-"start_time": 433.02,
+"start_time": 435.62,
 "end_time": 445.3,
-"words": "Oh, really? Yeah. Oh, okay. Yeah. So, so. So we've got like a a big circle with a white circle in the middle, uh, for an eye, and we've got like a rectangle with two like rectangle buttons on it for a mouse. Uh-huh. Okay. So."
+"words": "So we've got like a a big circle with a white circle in the middle, uh, for an eye, and we've got like a rectangle with two like rectangle buttons on it for a mouse. Uh-huh. Okay. So."
 },
 {
 "session_id": "EN2009b",
@@ -1207,15 +1200,15 @@
 "session_id": "EN2009b",
 "speaker": "S3",
 "start_time": 1586.34,
-"end_time": 1586.86,
-"words": "Uh, um,"
+"end_time": 1589.62,
+"words": "Uh, um, it's not, uh, yeah, it's, it."
 },
 {
 "session_id": "EN2009b",
 "speaker": "S1",
-"start_time": 1587.36,
+"start_time": 1589.76,
 "end_time": 1593.36,
-"words": "it's not, uh, yeah, it's, it. Well, actually, I could probably just photocopy the manual."
+"words": "Well, actually, I could probably just photocopy the manual."
 },
 {
 "session_id": "EN2009b",
@@ -1331,17 +1324,10 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S3",
-"start_time": 1709.88,
-"end_time": 1710.38,
-"words": "I wouldn't either."
-},
-{
-"session_id": "EN2009b",
 "speaker": "S2",
-"start_time": 1710.5,
+"start_time": 1709.88,
 "end_time": 1711.06,
-"words": "What about him?"
+"words": "I wouldn't either. What about him?"
 },
 {
 "session_id": "EN2009b",
@@ -1401,17 +1387,10 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S2",
-"start_time": 1747.84,
-"end_time": 1749.4,
-"words": "Uh, do people still use down curves?"
-},
-{
-"session_id": "EN2009b",
 "speaker": "S1",
-"start_time": 1750.2,
+"start_time": 1747.84,
 "end_time": 1751.94,
-"words": "Um, I've not encountered them."
+"words": "Uh, do people still use down curves? Um, I've not encountered them."
 },
 {
 "session_id": "EN2009b",
@@ -1485,7 +1464,7 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S4",
+"speaker": "S1",
 "start_time": 1874.4,
 "end_time": 1875.04,
 "words": "So, so."
@@ -1681,7 +1660,7 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S4",
+"speaker": "S1",
 "start_time": 2087.4,
 "end_time": 2088.7,
 "words": "Yeah, so. Yeah, good thing."
@@ -1821,7 +1800,7 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 2258.7600625,
 "end_time": 2260.5000625,
 "words": "uh, it's better than that, but right, okay."
@@ -1842,10 +1821,31 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 2306.5,
+"end_time": 2320.68,
+"words": "If it takes up the sort of Uber and it's sounding like, yeah, well, I mean, I'm going to play it with some different, um, information how it's standing, it's not too much, but I mean, it's like standing on a third, yeah, no, or big eyes, right?"
+},
+{
+"session_id": "EN2009b",
+"speaker": "S4",
+"start_time": 2320.8,
+"end_time": 2323.3,
+"words": "And so, you can't read it."
+},
+{
+"session_id": "EN2009b",
+"speaker": "S5",
+"start_time": 2323.32,
+"end_time": 2324.82,
+"words": "I mean, yeah, you can go on camera,"
+},
+{
+"session_id": "EN2009b",
+"speaker": "S4",
+"start_time": 2325.44,
 "end_time": 2335.02,
-"words": "If it takes up the sort of Uber and it's sounding like, yeah, well, I mean, I'm going to play it with some different, um, information how it's standing, it's not too much, but I mean, it's like standing on a third, yeah, no, or big eyes, right? And so, you can't read it. I mean, yeah, you can go on camera, but it doesn't mean quite similar, so, but usually not the TV, you know, it's not the one."
+"words": "but it doesn't mean quite similar, so, but usually not the TV, you know, it's not the one."
 },
 {
 "session_id": "EN2009b",
@@ -1858,8 +1858,15 @@
 "session_id": "EN2009b",
 "speaker": "S4",
 "start_time": 2347.8,
+"end_time": 2371.7,
+"words": "So I'm thinking, but we didn't have anything, um, nine, and duck. What did you say? Yeah, and duck. Okay. Um, so I took the nine, and, and, uh, and which you did that? I was going to, yeah, and I got the field format, so, um, but, uh, you know, I didn't even use like, uh, too, uh,"
+},
+{
+"session_id": "EN2009b",
+"speaker": "S5",
+"start_time": 2373.24,
 "end_time": 2374.78,
-"words": "So I'm thinking, but we didn't have anything, um, nine, and duck. What did you say? Yeah, and duck. Okay. Um, so I took the nine, and, and, uh, and which you did that? I was going to, yeah, and I got the field format, so, um, but, uh, you know, I didn't even use like, uh, too, uh, so it was a new format, right?"
+"words": "so it was a new format, right?"
 },
 {
 "session_id": "EN2009b",
@@ -1877,7 +1884,7 @@
 },
 {
 "session_id": "EN2009b",
-"speaker": "S1",
+"speaker": "S5",
 "start_time": 2412.14,
 "end_time": 2414.7,
 "words": "Well, I I'm looking for a 1, 2, 3 times."

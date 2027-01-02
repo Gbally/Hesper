@@ -50,7 +50,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 99.0,
 "end_time": 106.52,
 "words": "I've done a presentation, but it pretty much covers work that we've both done. So if I'm missing anything, Christine can just correct me."
@@ -71,7 +71,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 113.58,
 "end_time": 119.76,
 "words": "It's not the biggest PowerPoint presentation in the world, but I mean, so in two or three or?"
@@ -85,56 +85,56 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 128.66,
 "end_time": 130.92,
 "words": "Um, it's, I think it's the last one."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 131.14,
 "end_time": 132.94,
 "words": "Technical, apparently, I would say."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 133.04,
 "end_time": 142.82,
 "words": "No, then this is the, yeah, that one. Final design. It is named appropriately. You just couldn't see the name. Um, okay. Can I have a mouse?"
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 145.12,
 "end_time": 145.42,
 "words": "Thanks."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 147.52,
 "end_time": 148.62,
 "words": "All right. So,"
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 151.66,
 "end_time": 186.32,
 "words": "from when we were discussing specifying the case in the last meeting, we decided. that we wanted an ergonomic shape. The material that we chose was wood and that the color would be customizable because you can stain the wood, whatever color. Um, so in terms of function, you have to be able to turn the TV on and off, volume and channel control, menu control, voice recognition control. And we've incorporated the LCD screen on the flip panel as part of the design. If we figure out it's too expensive, well then you just take it off. Um, so to unveil our lovely."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S1",
 "start_time": 189.11999999999998,
 "end_time": 189.7,
 "words": "product."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 189.7,
 "end_time": 245.56,
 "words": "This is our remote control with the flip panel as you can see. So if you lift up the panel you can see the lovely yellow LCD display. Um this is actually hard to do. The yellow button you have is the on-off button so it's really big hard to miss. You have the the red um triangles or the toggles for changing the volume so up volume up, down, volume down. The green are the channel changing and it's one of those very light, very touchable displays. And then you have the numeric pad in the dark blue at the bottom and on the right hand side you have the access to the menu on the TV and on the left hand side you have the the the ability to turn off the voice recognition. So this is pretty much what we had on the whiteboard the last time."
@@ -148,7 +148,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 253.34,
 "end_time": 265.28,
 "words": "Additional feature on the back is that you can have your own customized backing. And I suppose you could do the same thing on the flip case on the front so that you can really make this a highly, highly customizable remote control."
@@ -176,7 +176,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 297.82,
 "end_time": 306.22,
 "words": "But it shouldn't be under the flip either because you can have the remote control closed, but you still might want to activate it by voice. Yeah, but."
@@ -190,7 +190,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 324.78,
 "end_time": 338.22,
 "words": "But if you've already got the remote control in your hand and you need to open the flip to use the voice, why use the voice? why not just use your hand? I mean, the whole point of the voice is that if the remote control is sitting there and I'm too lazy to reach over and pick it up. I can just use my voice."
@@ -204,14 +204,14 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 345.34,
 "end_time": 347.54,
 "words": "You don't want to let go of either one. Louder."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 349.76000000000005,
 "end_time": 352.6,
 "words": "I mean, it doesn't have to be on the flip. It can be on the side somewhere."
@@ -225,7 +225,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 355.36,
 "end_time": 358.76,
 "words": "So, I mean, I can pass this around if yes, it's a good idea."
@@ -239,21 +239,21 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 364.56,
 "end_time": 372.2,
 "words": "No, because you can easily put a mic. phone on the side that would have no problem, would have be not be damaged or anything, and it'd be accessible all the time to a voice."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 372.48,
 "end_time": 373.24,
 "words": "Yeah, exactly."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 375.9,
 "end_time": 376.02,
 "words": "Yeah."
@@ -274,7 +274,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 387.88,
 "end_time": 393.1,
 "words": "And maybe the shape of the buttons, the little egg shapes aren't the most economical."
@@ -288,14 +288,14 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 399.09999999999997,
 "end_time": 419.94,
 "words": "Yeah, I mean, this is plasticine. There's only so much you can do. We could have possibly made it a lot thinner as well. But, and part of the thing is a lot of people say that they don't like something that's too light because they don't feel like they have enough control over it. So, I mean, maybe this is excessively heavy, but I think it needs to have some weight. It needs to feel like you're still holding something."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 422.9,
 "end_time": 426.22,
 "words": "So that's pretty much it for our presentation."
@@ -309,7 +309,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 430.84,
 "end_time": 448.5,
 "words": "So any comments or, uh, well, the prototype is is very well within the design and idea that we've we've talked about in the previous meetings. Now it goes into this next phase is the financial, uh, marketing, uh, so I'll come back to the."
@@ -337,7 +337,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 522.94,
 "end_time": 526.66,
 "words": "Oh, we haven't come to mind yet, so we're going to have a bit of a difference of opinion."
@@ -358,35 +358,35 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 536.02,
 "end_time": 543.32,
 "words": "And uh well, it just depends on if we're going to add on this."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 548.0999999999999,
 "end_time": 554.14,
 "words": "Provisionary cost analysis. We do not have an LC display. LC display is going to be very expensive."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 554.16,
 "end_time": 556.78,
 "words": "No, we do, but it's not filled in. It's not. That's what I'm saying."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 556.8,
 "end_time": 562.94,
 "words": "We don't have the price up there. Yeah. Okay. Sorry. Yes. So, if we add approximately 2 to 3 euro per"
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 564.9799999999999,
 "end_time": 573.6,
 "words": "remote, now we're up around about 12, 12 and a half as to what uh the company had initially uh requested."
@@ -400,7 +400,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 576.34,
 "end_time": 618.26,
 "words": "Display in. Yeah. But as far as production, I'm, I'm putting up a question because we're talking about profit also. And in mine, you'll see, uh, the problem with, uh, our survey, the, the possibility of how many units can be sold, what percentage of the market, et cetera, et cetera, because that all has to be taken in into consideration. Uh, this is just production cost. It is not, uh, advertising cost. It's not transportation cost. Uh, Yes. we have 2.5 and that will inflate yes quite a bit the cost of the cost of the unit for the company so to come up with what the company wants is a 50 million pound"
@@ -428,21 +428,21 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 689.5700625000001,
 "end_time": 697.84,
 "words": "If we can go to to my display and we'll come back to yours, just to give every everybody an idea of the market."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 701.14,
 "end_time": 703.6,
 "words": "So now I'm going to scare everybody out of this project."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 708.12,
 "end_time": 710.62,
 "words": "If I'm still here, press a minute."
@@ -456,7 +456,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 713.36,
 "end_time": 716.74,
 "words": "The four gives me, it's got to be trend watch."
@@ -470,52 +470,52 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 722.42,
-"end_time": 724.36,
-"words": "It shouldn't be. If not, it's not the right one."
-},
-{
-"session_id": "IS1008d",
-"speaker": "S1",
-"start_time": 724.86,
-"end_time": 726.32,
-"words": "No, no, we're good. No, that's the same one."
-},
-{
-"session_id": "IS1008d",
-"speaker": "S4",
-"start_time": 727.34,
 "end_time": 728.08,
-"words": "can find another one."
+"words": "It shouldn't be. If not, it's not the right one. No, no, we're good. No, that's the same one. can find another one."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 733.62,
 "end_time": 735.28,
 "words": "Whatever name it popped up under."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 738.28,
 "end_time": 741.08,
 "words": "Functional. Try functional. It might not be it either, but we'll see."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 742.18,
 "end_time": 744.36,
 "words": "It looks like it. There's..."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 744.36,
+"end_time": 781.44,
+"words": "Yep, that's it. So it goes screen by screen. Alors, since we need to have some type of idea on the market, we had an independent study that says that this market has an availability to absorb 8 million units per year. Okay, our internal company evaluation puts it between 8 to 9 million, which is approximately the same as the independent study. So if we continue, we look at the findings, next screen, which means that if we have a target of 2 million, the company has to take 25 percent of the market in the first year, which is actually a tremendous amount."
+},
+{
+"session_id": "IS1008d",
+"speaker": "S1",
+"start_time": 781.58,
+"end_time": 782.4,
+"words": "No kidding."
+},
+{
+"session_id": "IS1008d",
+"speaker": "S5",
+"start_time": 782.88,
 "end_time": 783.5,
-"words": "Yep, that's it. So it goes screen by screen. Alors, since we need to have some type of idea on the market, we had an independent study that says that this market has an availability to absorb 8 million units per year. Okay, our internal company evaluation puts it between 8 to 9 million, which is approximately the same as the independent study. So if we continue, we look at the findings, next screen, which means that if we have a target of 2 million, the company has to take 25 percent of the market in the first year, which is actually a tremendous amount. No kidding. No kidding."
+"words": "No kidding."
 },
 {
 "session_id": "IS1008d",
@@ -526,7 +526,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 785.8,
 "end_time": 856.02,
 "words": "So if we put an inflation, price of 50 euro at a production cost that cannot exceed 25 euro. Okay, we're already in that that price. Yes. Okay, with transport, promotion, labor, because we haven't included the promotion in the cost, transport for the material to the stores or whatever, how how we're going to break this down between our our retailers. 25 percent of the market to get to 2 million units, at 2 million units, we have to have a profit of 25 euro per unit to get to the 50 million unit. Euro profit. Yep. Okay. So obviously we want, I just did a rundown of the evaluation of the form, the fancy stylishness of the, of the unit, the ease of use, speech recognition, cost. We've gone through these. Now the company must evaluate the feasibility of being able to take enough of the market to justify production. Or we project this over two years, but being that the market changes very, very quickly, maybe there's no more interest in buying this thing in. 18 months from now. So now we have to come up with a decision. Can the company sell 2 million units? Can it sell it for 50 euros?"
@@ -540,7 +540,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 894.42,
 "end_time": 900.34,
 "words": "You can do a shipping center somewhere or strategically place shipping centers to minimize distance costs."
@@ -554,7 +554,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S2",
+"speaker": "S5",
 "start_time": 907.34,
 "end_time": 912.12,
 "words": "with a um to improve more profit and upscale technology."
@@ -575,7 +575,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 917.38,
 "end_time": 937.26,
 "words": "it actually makes more sense if we're going to make it so highly customizable because on the web people can look at the different options they have, see maybe what other people have done, what the range of possibilities as. Whereas if you're in a store, you can't, unless you're a highly imaginative person, you may not really know what it is you want. Whereas,"
@@ -589,7 +589,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 960.34,
 "end_time": 985.32,
 "words": "There's several that have gone through with the watches, too. You can customize the watch. You can see how it is at the at the end of the production. You can change it to. There's a lot of online that that is doing this now. You're rotating, you look behind, you look this way. It's possible to do with this. Maybe there's a possibility of selling more than 2 million units in one year, which could, you know, feasibility feasibility, uh, lower the price of the unit."
@@ -603,7 +603,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1005.8000000000001,
 "end_time": 1010.0,
 "words": "Because, I mean, production evaluation can be very, very quick or very, very long."
@@ -652,7 +652,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 1031.62,
 "end_time": 1034.8,
 "words": "It have to be thrown out on the market for people to get an idea to see."
@@ -666,7 +666,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 1034.84,
 "end_time": 1034.84,
 "words": "you can"
@@ -680,7 +680,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1037.48,
 "end_time": 1046.38,
 "words": "Minimum two weeks if we're going to develop prototypes and then try to take them to different places and see how people use. It's not trivial tasks."
@@ -694,7 +694,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1050.84,
 "end_time": 1053.2,
 "words": "We definitely shouldn't do it in our factory. Yes."
@@ -722,7 +722,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 1091.0,
 "end_time": 1093.86,
 "words": "Because I think we pretty much covered everything."
@@ -736,7 +736,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1095.92,
 "end_time": 1106.74,
 "words": "Well, I was just wondering about if we're gonna do product evaluation, then what about time for redesign? If the users come back and tell us, no, this is bad, this is bad, we want this done differently."
@@ -750,7 +750,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1137.94,
 "end_time": 1143.8700625,
 "words": "Every, every customer, generation of the first generation flops for some silly reason that we have them flops."
@@ -764,7 +764,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1152.52,
 "end_time": 1165.52,
 "words": "No, but there's a difference between releasing a product that has been minimally tested and fine-tuned to suit a general range of requirements versus releasing a product that we think will work, but we don't really have anything to back it out. That's very specific."
@@ -778,7 +778,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1170.2,
 "end_time": 1170.3,
 "words": "Yes,"
@@ -792,7 +792,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1170.3,
 "end_time": 1181.52,
 "words": "I'm not everybody. I mean, the whole point of user evaluation is to see what real people need. We have our own motivations in mind. We have our own ideas in mind, but that doesn't mean that that's what's gonna sell."
@@ -806,7 +806,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1198.66,
 "end_time": 1213.44,
 "words": "Yeah, of course. I'm just trying to point out that I think that your evaluation and redesign turnaround time is too short. Well, you have no redesign. Not you personally, but in the project, we have no redesign time. And"
@@ -834,7 +834,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 1227.8,
 "end_time": 1238.12,
 "words": "Right before the year, the World Cup. Football. World soccer. World Cup soccer. They need those things that they have their hands occupied and they need to be able to talk to the remote control."
@@ -848,7 +848,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1247.36,
 "end_time": 1248.32,
 "words": "Yeah, that's a good idea."
@@ -862,7 +862,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 1257.7,
 "end_time": 1258.68,
 "words": "Or any major sports."
@@ -876,7 +876,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1284.88,
 "end_time": 1286.28,
 "words": "That's a good place to advertise it too."
@@ -892,8 +892,15 @@
 "session_id": "IS1008d",
 "speaker": "S2",
 "start_time": 1308.26,
+"end_time": 1311.36,
+"words": "Yes, that that of course I will convince the management to do that."
+},
+{
+"session_id": "IS1008d",
+"speaker": "S1",
+"start_time": 1311.9,
 "end_time": 1312.44,
-"words": "Yes, that that of course I will convince the management to do that. Okay."
+"words": "Okay."
 },
 {
 "session_id": "IS1008d",
@@ -904,7 +911,7 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 1316.42,
 "end_time": 1330.26,
 "words": "It's just something to to keep in mind because it's really, really important. A lot of products have gone out there without being properly user tested and completely flopped when in fact it gets re-released a few years down the line with proper. testing and it takes off like crazy."
@@ -934,15 +941,29 @@
 "session_id": "IS1008d",
 "speaker": "S2",
 "start_time": 1377.26,
+"end_time": 1380.72,
+"words": "We are behind the scene and he's the front screen. So, yep."
+},
+{
+"session_id": "IS1008d",
+"speaker": "S5",
+"start_time": 1381.64,
 "end_time": 1383.94,
-"words": "We are behind the scene and he's the front screen. So, yep. I'm the one that takes the heat. Exactly."
+"words": "I'm the one that takes the heat. Exactly."
 },
 {
 "session_id": "IS1008d",
 "speaker": "S4",
 "start_time": 1384.88,
+"end_time": 1385.72,
+"words": "Good luck, Ed."
+},
+{
+"session_id": "IS1008d",
+"speaker": "S5",
+"start_time": 1385.74,
 "end_time": 1387.74,
-"words": "Good luck, Ed. If it's a flop, it's the marketer."
+"words": "If it's a flop, it's the marketer."
 },
 {
 "session_id": "IS1008d",
@@ -967,10 +988,17 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 1431.96,
+"end_time": 1432.74,
+"words": "Thank you very much."
+},
+{
+"session_id": "IS1008d",
+"speaker": "S1",
+"start_time": 1432.92,
 "end_time": 1433.48,
-"words": "Thank you very much. Thank you."
+"words": "Thank you."
 },
 {
 "session_id": "IS1008d",
@@ -981,14 +1009,14 @@
 },
 {
 "session_id": "IS1008d",
-"speaker": "S4",
+"speaker": "S5",
 "start_time": 1438.28,
 "end_time": 1439.14,
 "words": "See you later on."
 },
 {
 "session_id": "IS1008d",
-"speaker": "S2",
+"speaker": "S1",
 "start_time": 1477.8999999999999,
 "end_time": 1479.3,
 "words": "Okay."

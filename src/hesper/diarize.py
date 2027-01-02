@@ -204,9 +204,13 @@ SENTENCE_END = (".", "?", "!", "。", "？", "！")
 # 0.85), and the extra splits of noisy audio (AMI: one person's pieces 0.5–0.6) are merged after.
 SAME_PIECE = 0.65
 SAME_VOICE = 0.7      # voices whose minute-long voiceprints are this alike are one person (consolidate's)
-SMALL_VOICE = 5.0     # seconds: a "voice" with less is a few pieces of a main voice in another tone
-SMALL_SHARE = 0.03    # …or with under this share of the meeting's speech: without it, 8 of 10 AMI meetings had a
-                      # phantom person holding 1–3 % of the words (eval/asr_bench/results_ami_speakers, ss-*)
+SMALL_VOICE = 5.0     # seconds: a "voice" with less is usually a few pieces of a main voice in another tone…
+DISTINCT = 0.35       # …unless it sounds like none of them (cosine below this to each) over DISTINCT_MIN s or more:
+DISTINCT_MIN = 1.5    # someone who only asks a question
+SMALL_LABEL = 0.05    # at the end, a voice with under this share of the speech joins the closest bigger one if their
+SMALL_SAME = 0.65     # voiceprints are this alike: the same person in another tone. Never for speaking little alone
+                      # (AMI: a person's extra voices sit at a median 0.63 from their main one, other people at 0.35;
+                      # a 3 % share rule tried before kept 1 quiet person in 80, eval/asr_bench/ami_quiet.py).
 
 
 def word_pieces(words: list, gap: float = PIECE_GAP, longest: float = PIECE_LONGEST) -> list[tuple[int, int]]:
@@ -265,20 +269,63 @@ def average_linkage(x: np.ndarray, cut: float = 1.0, clusters: int = 0) -> list[
     return label
 
 
+def merge_small(audio: np.ndarray, turns: list[Turn], same: float = SMALL_SAME, share: float = SMALL_LABEL,
+                cache: dict | None = None) -> list[Turn]:
+    """A voice with under `share` of the speech joins the closest bigger voice if their voiceprints
+    are `same` alike (cosine), the smallest first, one at a time (the merged voice gets a new print).
+    A small voice unlike everyone stays: a quiet person is not merged for speaking little. `cache`
+    keeps each voice's print by its turns (the turns of one transcript don't overlap, so a voice's
+    print depends on its own turns only)."""
+    from .voices import speaker_prints
+
+    cache = {} if cache is None else cache
+
+    def print_of(spk):
+        mine = [t for t in turns if t.speaker == spk]
+        key = tuple((t.start, t.end) for t in mine)
+        if key not in cache:
+            v = speaker_prints(audio, mine).get(spk)
+            cache[key] = None if v is None or not np.linalg.norm(v) else v / np.linalg.norm(v)
+        return cache[key]
+
+    while True:
+        size: dict[int, float] = {}
+        for t in turns:
+            size[t.speaker] = size.get(t.speaker, 0.0) + t.end - t.start
+        if len(size) < 2:
+            return turns
+        pair = None
+        for g in sorted(size, key=size.get):
+            if size[g] >= share * sum(size.values()):
+                break
+            mine = print_of(g)
+            close = [(float(mine @ print_of(h)), h) for h in size
+                     if size[h] > size[g] and mine is not None and print_of(h) is not None]
+            if close and max(close)[0] >= same:
+                pair = (g, max(close)[1])
+                break
+        if pair is None:
+            return turns
+        turns = [Turn(t.start, t.end, pair[1] if t.speaker == pair[0] else t.speaker) for t in turns]
+
+
 def speakers_from_words(audio: np.ndarray, words: list, n: int = 0, cap: int = 0, same_piece: float = SAME_PIECE,
-                        same_voice: float | None = SAME_VOICE, small_share: float = SMALL_SHARE) -> tuple[list[Turn], dict]:
+                        same_voice: float | None = SAME_VOICE, small_same: float | None = SMALL_SAME,
+                        distinct: float | None = DISTINCT) -> tuple[list[Turn], dict]:
     """Who spoke when, found from the transcript (the default since 2027-01): the words are cut into
     pieces where speech breaks (word_pieces); each piece of a second or more gets a voiceprint, and
     the pieces are grouped by voice (average_linkage, cosine ≥ `same_piece`). Pieces of 0.5–1 s join
-    the closest voice; shorter ones, the speaker before. A voice with under SMALL_VOICE s, or under
-    `small_share` of the speech, is a few pieces of a main voice in another tone: it joins the closest
-    one. Then, as with segmentation, voices whose minute-long prints match are merged (consolidate:
-    `same_voice`, at most `cap` people; None skips this). n > 0: exactly n speakers. A change of
-    speaker can only fall where speech breaks. On 10 AMI meetings (TheWhisper's words), words given to
-    the wrong person went from 10.4 to 3.7 % of all words, with the right number of people in 8 (9
-    for segmentation), in seconds and about 1.3 GB, against minutes and up to 7 GB for segmentation
-    (eval/asr_bench/ami_speakers.py, 2027-01); on the synthetic calls (eval/notes_bench), no one was
-    merged. Returns the turns and a voiceprint per speaker."""
+    the closest voice; shorter ones, the speaker before. A voice with under SMALL_VOICE s is a few
+    pieces of a main voice in another tone and joins the closest one, unless it sounds like none of
+    them (cosine < `distinct`). Then, as with segmentation, voices whose minute-long prints match are
+    merged (consolidate: `same_voice`, at most `cap` people; None skips this), and a voice with little
+    speech joins a bigger one only if their prints are alike (merge_small: `small_same`): never for
+    speaking little alone, so someone who only asks a question keeps their label. n > 0: exactly n
+    speakers. A change of speaker can only fall where speech breaks. On 10 AMI meetings (TheWhisper's
+    words), words given to the wrong person: 10.4 % of all words with segmentation, 5.1 % with this,
+    in seconds and about 1.3 GB, against minutes and up to 7 GB (eval/asr_bench/ami_speakers.py);
+    with one person cut to a few seconds, they keep a label of their own (eval/asr_bench/ami_quiet.py,
+    2027-01). Returns the turns and a voiceprint per speaker."""
     from .voices import embed, speaker_prints
 
     if not words:
@@ -292,8 +339,13 @@ def speakers_from_words(audio: np.ndarray, words: list, n: int = 0, cap: int = 0
     for k, g in label.items():
         size[g] = size.get(g, 0.0) + spans[k][1] - spans[k][0]
     centre = {g: np.mean([prints[k] for k in label if label[k] == g], axis=0) for g in size}
-    small = max(SMALL_VOICE, small_share * sum(size.values()))
-    main = [g for g in size if n > 0 or size[g] >= small] or list(size)
+    main = [g for g in size if n > 0 or size[g] >= SMALL_VOICE]
+    if n <= 0 and distinct is not None and main:  # a short voice unlike all the others: someone, not a tone
+        unit = {g: c / (np.linalg.norm(c) or 1) for g, c in centre.items()}
+        for g in sorted(size, key=size.get, reverse=True):
+            if g not in main and size[g] >= DISTINCT_MIN and max(float(unit[g] @ unit[h]) for h in main) < distinct:
+                main.append(g)
+    main = main or list(size)
     for k in prints:
         if label.get(k) not in main and main:
             label[k] = max(main, key=lambda g: float(prints[k] @ centre[g]))
@@ -303,6 +355,8 @@ def speakers_from_words(audio: np.ndarray, words: list, n: int = 0, cap: int = 0
         turns.append(Turn(a, b, prev))
     if n <= 0 and same_voice is not None and len({t.speaker for t in turns}) > 1:
         turns = consolidate(turns, speaker_prints(audio, turns), max_speakers=cap, same=same_voice)
+    if n <= 0 and small_same is not None:
+        turns = merge_small(audio, turns, small_same)
     order: dict[int, int] = {}
     turns = [Turn(t.start, t.end, order.setdefault(t.speaker, len(order))) for t in turns]
     return turns, speaker_prints(audio, turns)

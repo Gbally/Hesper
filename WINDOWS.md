@@ -287,8 +287,9 @@ the Linux workflow on push is the first build):
   meanwhile is kept; anyone on another model is left alone. Called from `EveryMinute` and when the download ends.
 - **Speakers from the words** (`diarize.speakers_from_words`, config `speaker_method = "words"`): after Whisper, a
   voiceprint per piece of transcript between pauses, grouped by voice, then voices merged. No second process beside
-  Whisper any more; a voice with under 3 % of the speech joins the closest one. On 10 AMI meetings, words given to the
-  wrong person 10.4 → 3.7 points, and much less memory. `speaker_method = "segmentation"` in config.toml gives the old
+  Whisper any more. A small voice joins a bigger one only if it sounds like it (the same person in another tone), never
+  for speaking little: someone who only asks a question keeps their label. On 10 AMI meetings, words given to the
+  wrong person 10.4 → 5.1 points, and much less memory. `speaker_method = "segmentation"` in config.toml gives the old
   method back. With it, three fixes: a word Whisper stretched across the silence cut out stays in its stretch
   (`audio.condense`; one came out 274 s long), a voiceprint reads at most 100 s (`voices.embed`; the speaker model
   failed past ~2 min and stopped the meeting's processing), and `transcribe` returns the words in time order (out of

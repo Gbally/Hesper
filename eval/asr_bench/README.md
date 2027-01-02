@@ -240,12 +240,21 @@ The synthetic meetings above couldn't show it (clean voices, no crosstalk).
 - **Speakers from the words** (`diarize.speakers_from_words`, the default from 0.8.0): a voiceprint per piece
   of transcript between pauses, the pieces grouped by voice (0.65), then voices merged (0.7). The two
   thresholds were chosen on the 4 quick meetings and checked on the 6 others. On the 10 meetings, with
-  TheWhisper's words: words given to the wrong person (cpWER − WER) 10.4 points with segmentation, **3.7**
-  with the words method; the right number of people in 8 meetings (9 with segmentation, which also leaves 51
-  labels holding under 1 % of the words, against 1); 2.5 min for the 10 meetings instead of 28, about 1.3 GB
-  instead of up to 7. A voice with under 3 % of the speech joins the closest one (`SMALL_SHARE`): without
-  that, 8 of the 10 meetings had a phantom person holding 1–3 % of the words; on the 6 held-out meetings it
-  takes 7.5 → 4.9 points and the right count from 2 to 5 (`ss-*` runs).
+  TheWhisper's words: words given to the wrong person (cpWER − WER) 10.4 points with segmentation, **5.1**
+  with the words method; 6 labels holding under 1 % of the words, against 51; 3 min for the 10 meetings
+  instead of 28, about 1.3 GB instead of up to 7 (`words-final`, `segmentation-final`).
+- **Someone who barely speaks** (`ami_quiet.py`, results in `results_ami_quiet/`). A first draft merged every
+  voice under 3 % of the speech into the closest one (`ss-*` runs: 3.7 points, the right number of people in 8
+  meetings): AMI's participants all talk a lot, so it looked free. With one of the two quietest participants
+  cut to about 4, 8, 15 or 30 s of speech, it kept them apart in 1 case of 80; in the meetings as recorded it
+  lost 2 real people (one with 8.8 % of the speech, split into small voices). Now a voice is never merged for
+  speaking little: one under 5 % of the speech joins a bigger one only if their voiceprints are alike (≥ 0.65;
+  a person's extra voices sit at a median 0.63 from their main one, other people at 0.35), and a voice under 5
+  s is kept if it sounds like no one else (< 0.35). The quiet person keeps a label of their own in **4/20
+  cases at 4 s, 14/20 at 8 s, 17/20 at 15 s, 19/20 at 30 s**, no real person is lost, and the synthetic calls
+  are unchanged (0.1 %, the right number in all 15, no extra label). The price: labels too many (13 across the
+  10 meetings as recorded, against 1), which the app joins when two are given the same name. Four seconds
+  remain hard: a print of so little speech is often closer to someone else's.
 - **Memory on a 59-minute meeting** (EN2006a, `mem_probe.py`, all processes): 8.8 GB the 0.7.6 way (Whisper's
   cache not capped, speakers by segmentation in a second process, 31 of them); **3.75 GB** with 0.8.0's
   (TheWhisper, the cache cap, speakers from the words: 4, the right number), and 10.3 min instead of 14.5. (In

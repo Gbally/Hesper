@@ -526,7 +526,7 @@
 },
 {
 "session_id": "IB4004",
-"speaker": "S1",
+"speaker": "S4",
 "start_time": 990.2,
 "end_time": 991.08,
 "words": "So, Mhm."
@@ -547,7 +547,7 @@
 },
 {
 "session_id": "IB4004",
-"speaker": "S1",
+"speaker": "S2",
 "start_time": 1006.0,
 "end_time": 1011.06,
 "words": "I I don't think, yeah, yeah. Yeah."
@@ -759,8 +759,22 @@
 "session_id": "IB4004",
 "speaker": "S1",
 "start_time": 1306.14,
+"end_time": 1307.34,
+"words": "And where is the lounge?"
+},
+{
+"session_id": "IB4004",
+"speaker": "S3",
+"start_time": 1307.66,
+"end_time": 1309.34,
+"words": "No, no, no, no."
+},
+{
+"session_id": "IB4004",
+"speaker": "S1",
+"start_time": 1309.34,
 "end_time": 1313.02,
-"words": "And where is the lounge? No, no, no, no. We no way. I'll, I'll have my head cut off if we don't have a lounge."
+"words": "We no way. I'll, I'll have my head cut off if we don't have a lounge."
 },
 {
 "session_id": "IB4004",
@@ -801,15 +815,8 @@
 "session_id": "IB4004",
 "speaker": "S1",
 "start_time": 1340.24,
-"end_time": 1359.22,
-"words": "have the visitors first. Okay. So what we need is a new and two frees. So I think we can put what Maria or Yalina? I don't want to separate them really, but, uh, or myself, I don't like that office, actually."
-},
-{
-"session_id": "IB4004",
-"speaker": "S4",
-"start_time": 1360.3999999999999,
 "end_time": 1366.3,
-"words": "Um, so I was thinking to put here, it could be Nikos, for instance, could put, you can can switch."
+"words": "have the visitors first. Okay. So what we need is a new and two frees. So I think we can put what Maria or Yalina? I don't want to separate them really, but, uh, or myself, I don't like that office, actually. Um, so I was thinking to put here, it could be Nikos, for instance, could put, you can can switch."
 },
 {
 "session_id": "IB4004",
@@ -1149,10 +1156,17 @@
 },
 {
 "session_id": "IB4004",
-"speaker": "S4",
+"speaker": "S1",
 "start_time": 1662.9,
+"end_time": 1663.62,
+"words": "Ah, okay."
+},
+{
+"session_id": "IB4004",
+"speaker": "S4",
+"start_time": 1663.76,
 "end_time": 1664.62,
-"words": "Ah, okay. Ah, it has two doors."
+"words": "Ah, it has two doors."
 },
 {
 "session_id": "IB4004",
@@ -1235,15 +1249,8 @@
 "session_id": "IB4004",
 "speaker": "S1",
 "start_time": 1732.1399999999999,
-"end_time": 1733.8,
-"words": "Uh, what did we say here?"
-},
-{
-"session_id": "IB4004",
-"speaker": "S3",
-"start_time": 1733.92,
 "end_time": 1734.48,
-"words": "This one."
+"words": "Uh, what did we say here? This one."
 },
 {
 "session_id": "IB4004",

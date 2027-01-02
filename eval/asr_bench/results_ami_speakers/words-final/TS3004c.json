@@ -15,17 +15,10 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S2",
-"start_time": 56.53,
-"end_time": 57.03,
-"words": "Why?"
-},
-{
-"session_id": "TS3004c",
 "speaker": "S1",
-"start_time": 57.41000000000001,
+"start_time": 56.53,
 "end_time": 60.63000000000001,
-"words": "No, I just came in here and normally I was one of them."
+"words": "Why? No, I just came in here and normally I was one of them."
 },
 {
 "session_id": "TS3004c",
@@ -169,7 +162,7 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S2",
+"speaker": "S5",
 "start_time": 244.67999999999998,
 "end_time": 245.82006249999998,
 "words": "okay, I"
@@ -304,8 +297,22 @@
 "session_id": "TS3004c",
 "speaker": "S1",
 "start_time": 647.6700000000001,
+"end_time": 665.1200000000001,
+"words": "I had, uh, to make a sort of a design, so I did some searching on the internet. I watched the old remote controls and new remote controls. I think we should, um, this is one of the modern remote controls of of the moment."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S6",
+"start_time": 665.2,
+"end_time": 673.2400000000001,
+"words": "I think we should go more to the iPod and MP3 players, mobile phones, more than, but still a basic."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S1",
+"start_time": 673.3800000000001,
 "end_time": 704.6400000000001,
-"words": "I had, uh, to make a sort of a design, so I did some searching on the internet. I watched the old remote controls and new remote controls. I think we should, um, this is one of the modern remote controls of of the moment. I think we should go more to the iPod and MP3 players, mobile phones, more than, but still a basic. Yes, um, you probably have to make it a bit. bigger and a bit smaller, because on a remote control, you can see it here. You have to bo reach both out both sides, and here you just have one few buttons, so that's that's the main difference. But it looks, I definitely think we should go like this and then changeable funds, so that's the most important part, I think. But on the home basis, something like that, something simple."
+"words": "Yes, um, you probably have to make it a bit. bigger and a bit smaller, because on a remote control, you can see it here. You have to bo reach both out both sides, and here you just have one few buttons, so that's that's the main difference. But it looks, I definitely think we should go like this and then changeable funds, so that's the most important part, I think. But on the home basis, something like that, something simple."
 },
 {
 "session_id": "TS3004c",
@@ -743,7 +750,7 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S1",
+"speaker": "S6",
 "start_time": 1249.9603125,
 "end_time": 1253.0003125,
 "words": "So if you put, you can just make them around the buttons."
@@ -836,8 +843,22 @@
 "session_id": "TS3004c",
 "speaker": "S1",
 "start_time": 1290.5403125,
+"end_time": 1292.3003125,
+"words": "it's it's more impor, more expensive."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S6",
+"start_time": 1292.6003125,
+"end_time": 1294.2003125,
+"words": "I think it's, no, just on the LED."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S1",
+"start_time": 1294.4003125,
 "end_time": 1297.4803125,
-"words": "it's it's more impor, more expensive. I think it's, no, just on the LED. I have a blinking light on my phone and I can change the colour of it."
+"words": "I have a blinking light on my phone and I can change the colour of it."
 },
 {
 "session_id": "TS3004c",
@@ -913,22 +934,8 @@
 "session_id": "TS3004c",
 "speaker": "S1",
 "start_time": 1364.8103749999998,
-"end_time": 1370.9103749999997,
-"words": "Accu re rechargeable batteries. Batteries."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S3",
-"start_time": 1371.0103749999998,
-"end_time": 1371.9703749999999,
-"words": "Yes, rechargeable batteries."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S1",
-"start_time": 1372.3303749999998,
 "end_time": 1372.8503749999998,
-"words": "I think it's best."
+"words": "Accu re rechargeable batteries. Batteries. Yes, rechargeable batteries. I think it's best."
 },
 {
 "session_id": "TS3004c",
@@ -948,22 +955,8 @@
 "session_id": "TS3004c",
 "speaker": "S3",
 "start_time": 1375.950375,
-"end_time": 1394.5103749999998,
-"words": "And, uh, a chip. That's this one. Then, uh, I received some possibilities. Um, for the energy source, we can use batteries or a kinetic, uh, like with the pulse watch, so it operates on your wrist."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S4",
-"start_time": 1394.8103749999998,
-"end_time": 1399.8703749999997,
-"words": "Kind of, but normally you put a remote control on the table or on the couch."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S3",
-"start_time": 1399.8703749999997,
 "end_time": 1405.0503749999998,
-"words": "Yeah, I don't think it will work. And we can also use solar cells, but you mostly use it indoors, so."
+"words": "And, uh, a chip. That's this one. Then, uh, I received some possibilities. Um, for the energy source, we can use batteries or a kinetic, uh, like with the pulse watch, so it operates on your wrist. Kind of, but normally you put a remote control on the table or on the couch. Yeah, I don't think it will work. And we can also use solar cells, but you mostly use it indoors, so."
 },
 {
 "session_id": "TS3004c",
@@ -1086,31 +1079,10 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S3",
+"speaker": "S2",
 "start_time": 1497.6104375,
-"end_time": 1501.9304375,
-"words": "It's, uh, I don't think a rubber case, but we have to do something about the trend."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S2",
-"start_time": 1502.5504375,
-"end_time": 1510.0304375,
-"words": "The trend is, uh, spongy, spongy, uh, and, uh, fruit or fresh, fresh."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S3",
-"start_time": 1510.0304375,
-"end_time": 1511.3904375,
-"words": "Yeah, okay, that, uh, fruit and fresh."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S2",
-"start_time": 1511.3904375,
 "end_time": 1513.7504374999999,
-"words": "And now we have nothing about, uh, about those, those two."
+"words": "It's, uh, I don't think a rubber case, but we have to do something about the trend. The trend is, uh, spongy, spongy, uh, and, uh, fruit or fresh, fresh. Yeah, okay, that, uh, fruit and fresh. And now we have nothing about, uh, about those, those two."
 },
 {
 "session_id": "TS3004c",
@@ -1254,7 +1226,7 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S3",
+"speaker": "S6",
 "start_time": 1621.9504375,
 "end_time": 1626.3504374999998,
 "words": "So we should do that here, so we're staying here, or should we do it in the next meeting?"
@@ -1501,8 +1473,15 @@
 "session_id": "TS3004c",
 "speaker": "S4",
 "start_time": 1838.0604374999998,
+"end_time": 1842.4904999999999,
+"words": "So, hmm, what did? What else we have to discuss about?"
+},
+{
+"session_id": "TS3004c",
+"speaker": "S5",
+"start_time": 1842.6104999999998,
 "end_time": 1843.4505,
-"words": "So, hmm, what did? What else we have to discuss about? I don't know."
+"words": "I don't know."
 },
 {
 "session_id": "TS3004c",
@@ -1564,15 +1543,8 @@
 "session_id": "TS3004c",
 "speaker": "S2",
 "start_time": 1906.5204999999996,
-"end_time": 1914.6204999999998,
-"words": "And, uh, uh, at, uh, by the product you buy, you get one, an or basic, or you can choose one."
-},
-{
-"session_id": "TS3004c",
-"speaker": "S3",
-"start_time": 1914.6204999999998,
 "end_time": 1917.9404999999997,
-"words": "uh, if you buy the project, that's your choice, I think."
+"words": "And, uh, uh, at, uh, by the product you buy, you get one, an or basic, or you can choose one. uh, if you buy the project, that's your choice, I think."
 },
 {
 "session_id": "TS3004c",
@@ -1604,7 +1576,7 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S4",
+"speaker": "S2",
 "start_time": 1933.2204999999997,
 "end_time": 1935.3204999999998,
 "words": "Yeah, uh, the docking station."
@@ -1828,24 +1800,17 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S3",
+"speaker": "S6",
 "start_time": 2104.7504999999996,
 "end_time": 2105.4704999999994,
 "words": "Curves, curves."
 },
 {
 "session_id": "TS3004c",
-"speaker": "S1",
-"start_time": 2106.7704999999996,
-"end_time": 2109.7104999999997,
-"words": "Yeah, even more, uh, there as well."
-},
-{
-"session_id": "TS3004c",
 "speaker": "S3",
-"start_time": 2109.9304999999995,
+"start_time": 2106.7704999999996,
 "end_time": 2110.6504999999997,
-"words": "Yeah, okay."
+"words": "Yeah, even more, uh, there as well. Yeah, okay."
 },
 {
 "session_id": "TS3004c",
@@ -2010,10 +1975,17 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S1",
+"speaker": "S6",
 "start_time": 2258.1403124999997,
+"end_time": 2259.4403125,
+"words": "I think, oh, that's right."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S1",
+"start_time": 2260.7803124999996,
 "end_time": 2275.1803124999997,
-"words": "I think, oh, that's right. I think the scroll wheel. Won't be very big, since if you put it somewhere, the chances that it will scroll are too big, so it will just be a small small scroll wheel, so it won't, uh, stick out much."
+"words": "I think the scroll wheel. Won't be very big, since if you put it somewhere, the chances that it will scroll are too big, so it will just be a small small scroll wheel, so it won't, uh, stick out much."
 },
 {
 "session_id": "TS3004c",
@@ -2033,8 +2005,15 @@
 "session_id": "TS3004c",
 "speaker": "S1",
 "start_time": 2290.3801874999995,
+"end_time": 2293.7801874999996,
+"words": "Maybe you can just open images there and I'll paint in paint."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S4",
+"start_time": 2294.1601874999997,
 "end_time": 2296.0801874999997,
-"words": "Maybe you can just open images there and I'll paint in paint. Okay, yeah, that's probably."
+"words": "Okay, yeah, that's probably."
 },
 {
 "session_id": "TS3004c",
@@ -2227,7 +2206,7 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S1",
+"speaker": "S6",
 "start_time": 2447.8502499999995,
 "end_time": 2451.0302499999993,
 "words": "No, no worries about cost, et cetera, and there's a chip in it."
@@ -2262,7 +2241,7 @@
 },
 {
 "session_id": "TS3004c",
-"speaker": "S3",
+"speaker": "S5",
 "start_time": 2875.1595625,
 "end_time": 2879.6595625,
 "words": "I have even pen and smartboard calibreed."
@@ -2271,8 +2250,22 @@
 "session_id": "TS3004c",
 "speaker": "S1",
 "start_time": 2880.4595625,
+"end_time": 2881.3595625000003,
+"words": "Doet hij het heel goed."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S5",
+"start_time": 2882.2795625000003,
+"end_time": 2883.1395625,
+"words": "Dus die kun je ook gebruiken."
+},
+{
+"session_id": "TS3004c",
+"speaker": "S1",
+"start_time": 2883.4195625,
 "end_time": 2883.9995625,
-"words": "Doet hij het heel goed. Dus die kun je ook gebruiken. Oké, ja."
+"words": "Oké, ja."
 },
 {
 "session_id": "TS3004c",

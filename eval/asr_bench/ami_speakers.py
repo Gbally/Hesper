@@ -45,14 +45,14 @@ def _speaker_step(m, embedding, threshold):
     return [[t.start, t.end, t.speaker] for t in turns]
 
 
-def _words_step(m, words_run, embedding, same_piece, same_voice, small_share):
+def _words_step(m, words_run, embedding, same_piece, same_voice, small_same, distinct):
     """hesper.diarize.speakers_from_words on an AMI meeting, in its own process."""
     from hesper import diarize, voices
     from hesper.transcribe import Word
     if embedding:
         diarize.EMBEDDING_MODEL = voices.EMBEDDING_MODEL = Path(embedding).resolve()
     words = [Word(*w) for w in json.loads((ami.WORK / "words" / words_run / f"{m}.json").read_text())]
-    turns, _ = diarize.speakers_from_words(ami.load(m), words, 0, 0, same_piece, same_voice, small_share)
+    turns, _ = diarize.speakers_from_words(ami.load(m), words, 0, 0, same_piece, same_voice, small_same, distinct)
     return [[t.start, t.end, t.speaker] for t in turns]
 
 
@@ -88,11 +88,13 @@ def cmd_run(a):
         a.threshold = diarize.SAME_PIECE if a.method == "words" else 0.6
     if a.method == "words":
         a.merge = None if a.no_merge else diarize.SAME_VOICE if a.merge is None else a.merge
-        a.small_share = diarize.SMALL_SHARE if a.small_share is None else a.small_share
+        a.small_same = None if a.no_small_merge else diarize.SMALL_SAME if a.small_same is None else a.small_same
+        a.distinct = None if a.no_distinct else diarize.DISTINCT if a.distinct is None else a.distinct
     out = RESULTS / a.tag
     out.mkdir(parents=True, exist_ok=True)
     meta = {"words_from": a.words, "embedding": Path(diarize.EMBEDDING_MODEL).name, "threshold": a.threshold,
-            "turns_from": a.turns_from, "snap_to_sentences": not a.no_snap, "tie": a.tie, "method": a.method, "merge": a.merge, "small_share": a.small_share,
+            "turns_from": a.turns_from, "snap_to_sentences": not a.no_snap, "tie": a.tie, "method": a.method, "merge": a.merge,
+            "small_same": getattr(a, "small_same", None), "distinct": getattr(a, "distinct", None),
             "note": a.note, "meetings": {}}
     if a.turns_from:  # the speaker step of an earlier run, only the words' assignment changes
         old_meta = json.loads((RESULTS / a.turns_from / "run.json").read_text())
@@ -108,7 +110,7 @@ def cmd_run(a):
             else:
                 import multiprocessing as mp
                 with mp.get_context("spawn").Pool(1) as pool:
-                    job = (_words_step, (m, a.words, a.embedding, a.threshold, a.merge, a.small_share)) if a.method == "words" else \
+                    job = (_words_step, (m, a.words, a.embedding, a.threshold, a.merge, a.small_same, a.distinct)) if a.method == "words" else \
                         (_speaker_step, (m, a.embedding, a.threshold))
                     turns = [diarize.Turn(*t) for t in pool.apply(*job)]
         dt = time.time() - t0
@@ -156,7 +158,9 @@ def cmd_score(a):
              "threshold-merge in the name), `words-*`: a voiceprint per piece of transcript between pauses, the "
              "app's method since 2027-01 (threshold = how alike two pieces must be). Its settings were chosen on "
              "the 4 quick meetings (`-quick`) and checked on the 6 others (`-heldout`; `app-heldout` = segmentation "
-             "on those 6). `ss-*`: a voice with under that share of the speech joins the closest one (0.03 kept). "
+             "on those 6). `ss-*`: a voice with under that share of the speech joins the closest one (tried for 0.8.0, "
+             "dropped: it merged real people who spoke little, see `ami_quiet.py`; 0.8.0 merges a small voice only if "
+             "it sounds like a bigger one). "
              "`words-final`, `segmentation-final`: 0.8.0's method and 0.7.6's, on the words of 0.8.0's code "
              "(TheWhisper). `v-*`: segmentation's turns (from `small-0.6-turns`), words assigned another way.", "",
              "| Run | Method | Embedding | Threshold | Merge | WER | cpWER | cpWER − WER | Right count | Small labels | Time |",
@@ -215,8 +219,12 @@ def main():
     r.add_argument("--merge", type=float, help="words: how alike two voices' minute-long voiceprints must be to merge "
                    "(default diarize.SAME_VOICE)")
     r.add_argument("--no-merge", action="store_true", help="words: skip merging voices")
-    r.add_argument("--small-share", type=float, help="words: a voice with less than this share of the meeting's speech "
-                   "joins the closest one (default diarize.SMALL_SHARE)")
+    r.add_argument("--small-same", type=float, help="words: a voice with under diarize.SMALL_LABEL of the speech joins "
+                   "the closest bigger one if their voiceprints are this alike (default diarize.SMALL_SAME)")
+    r.add_argument("--no-small-merge", action="store_true", help="words: skip that")
+    r.add_argument("--distinct", type=float, help="words: a voice under diarize.SMALL_VOICE s is kept if it is less alike "
+                   "than this to every other (default diarize.DISTINCT)")
+    r.add_argument("--no-distinct", action="store_true", help="words: skip that (the 5 s floor alone)")
     r.add_argument("--tie", default="first", choices=["first", "shorter"],
                    help="a word two turns cover as much: the app's (the turn that started first) or the shorter turn")
     r.set_defaults(f=cmd_run)
