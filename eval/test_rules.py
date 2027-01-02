@@ -589,7 +589,8 @@ def test_dropped_speech_transcribed_again():
     goes through it once more, on its own; a short hole doesn't, nor a transcript without holes. A word or
     two written over noise (music, typing) isn't kept: real speech gives 2 to 3 words a second. A track
     with hardly a word is a wrong language, not a dropped turn: left alone. Language left to Whisper: the
-    hole goes in the language heard in it (a French turn in an English call); a language given: in it."""
+    hole goes in the language heard in it (a French turn in an English call); a language given: in it.
+    A stray word left in a dropped turn, or a word timed over it, doesn't hide it (PC test of 0.8.0)."""
     import numpy as np
     from hesper import transcribe as T
     sr = 16000
@@ -602,6 +603,18 @@ def test_dropped_speech_transcribed_again():
     assert len(gaps) == 1 and abs(gaps[0][0] - 5.7) < 0.1 and abs(gaps[0][1] - 12.3) < 0.1, gaps
     assert abs(gaps[0][2] - 6) < 0.1, gaps  # seconds of speech in it
     assert T.speech_gaps(audio, said + [T.Word(s, s + 0.4, " mot", "fr") for s in np.arange(6.1, 11.6, 0.5)]) == []
+    # the dropped turn kept a stray word ("Moi,"): still one hole, 2.8 + 2.8 s of speech around the word
+    stray = T.Word(8.8, 9.2, " Moi,", "fr")
+    gaps = T.speech_gaps(audio, sorted(said + [stray], key=lambda w: w.start))
+    assert len(gaps) == 1 and abs(gaps[0][0] - 5.7) < 0.1 and abs(gaps[0][1] - 12.3) < 0.1, gaps
+    assert abs(gaps[0][2] - 5.6) < 0.1, gaps
+    three = [T.Word(s, s + 0.4, " mot", "fr") for s in (8.0, 8.5, 9.0)]  # three words: a real bit of the turn
+    assert T.speech_gaps(audio, sorted(said + three, key=lambda w: w.start)) == []
+    # a word timed over the turn (Whisper stretched it over speech it didn't write): it covers 1.5 s
+    long = T.Word(6.0, 12.0, " idea.", "en")
+    gaps = T.speech_gaps(audio, sorted(said + [long], key=lambda w: w.start))
+    assert len(gaps) == 1 and abs(gaps[0][0] - 7.5) < 0.1 and abs(gaps[0][1] - 12.3) < 0.1, gaps
+    assert abs(gaps[0][2] - 4.5) < 0.1, gaps
     calls, second = [], []
 
     def whisper(clip, model, language, vocabulary):
@@ -619,6 +632,11 @@ def test_dropped_speech_transcribed_again():
         found = [round(w.start, 1) for w in words if w.text == " retrouvé"]
         assert len(found) == 12 and found[0] == 6.2 and found[-1] <= 12.3, found
         assert [w.start for w in words] == sorted(w.start for w in words)
+        said.append(stray)  # a stray word in the dropped turn: written again by the second pass, so it goes
+        said.sort(key=lambda w: w.start)
+        words, _ = T._transcribe(audio, "m", None, "")
+        assert stray not in words and sum(w.text == " retrouvé" for w in words) == 12, words
+        said.remove(stray)
         calls.clear()
         heard.update(fr=0.2, en=0.8)  # a turn in another language: transcribed in it
         T._transcribe(audio, "m", None, "")

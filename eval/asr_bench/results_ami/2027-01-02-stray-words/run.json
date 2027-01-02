@@ -1,0 +1,76 @@
+{
+ "engine": "whisper-mlx",
+ "model": {
+  "name": "Nibjorg/thewhisper-large-v3-turbo-mlx",
+  "code": "hesper.transcribe.transcribe (the app's own path)"
+ },
+ "settings": {
+  "language": "en"
+ },
+ "load_s": 0.2,
+ "note": "0.8.0 + holes across stray words and overlong words (speech_gaps), holes in the language heard",
+ "started": "2027-01-02T14:11:04+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 141.9,
+   "peak_gb": 3.29,
+   "words": 2125
+  },
+  "ES2011c": {
+   "audio_min": 26.93,
+   "seconds": 444.2,
+   "peak_gb": 3.57,
+   "words": 4079
+  },
+  "IS1008b": {
+   "audio_min": 29.48,
+   "seconds": 320.5,
+   "peak_gb": 3.88,
+   "words": 4087
+  },
+  "IS1008d": {
+   "audio_min": 24.68,
+   "seconds": 318.6,
+   "peak_gb": 3.58,
+   "words": 3702
+  },
+  "TS3004a": {
+   "audio_min": 22.42,
+   "seconds": 210.3,
+   "peak_gb": 3.46,
+   "words": 2525
+  },
+  "TS3004c": {
+   "audio_min": 49.5,
+   "seconds": 416.0,
+   "peak_gb": 3.99,
+   "words": 5776
+  },
+  "IB4001": {
+   "audio_min": 29.68,
+   "seconds": 232.3,
+   "peak_gb": 3.81,
+   "words": 3899
+  },
+  "IB4004": {
+   "audio_min": 39.88,
+   "seconds": 321.4,
+   "peak_gb": 3.71,
+   "words": 6671
+  },
+  "EN2006a": {
+   "audio_min": 58.76,
+   "seconds": 551.4,
+   "peak_gb": 4.07,
+   "words": 7483
+  },
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 546.1,
+   "peak_gb": 3.76,
+   "words": 7448
+  }
+ }
+}

@@ -274,9 +274,16 @@ The synthetic meetings above couldn't show it (clean voices, no crosstalk).
   transcribed in the language of its first 30 s. The old turbo wrote a French turn of an English call in
   English or French anyway; TheWhisper on the PC path (CTranslate2) leaves it out (found on the PC, synthetic
   call `workshop`, remote track: 3 of its 19 turns lost, 44 % of the French words wrong; the Mac's path wrote
-  them, 8.1 %). The speech without words already went through Whisper again, but in the track's language; now
-  each hole is cut at its silences and each turn goes in the language heard in it
-  (`transcribe._gap_languages`, the small detection model). On that track, PC path: English words wrong 12.8 →
-  5.8 %, French 44.4 → 9.4 %, no turn lost (the old turbo: 7.1 % and 43.1 %; with `language = "en,fr"`,
-  TheWhisper 7.5 % and 10.6 %). Tracks without holes don't change (standup, kunde_de, client_bilingue,
-  allhands, and `workshop` on the Mac: word for word the same).
+  them). The speech without words already went through Whisper again, but in the track's language; now each
+  hole is cut at its silences and each turn goes in the language heard in it (`transcribe._gap_languages`, the
+  small detection model). The PC's second test found two more turns lost on its GPU: the first pass had left a
+  stray "Moi," in the middle of one (two bits of speech under 3 s each, so no hole) and timed a word over 9 s
+  across the other. Now one or two words with a second of speech without words on each side don't split a
+  hole, a word covers at most 1.5 s when looking for holes, and a stray word the second pass writes again is
+  replaced (`transcribe.speech_gaps`). The attendees' names as vocabulary (as `process` gives them) change the
+  first pass: reproduce with them. The Mac's CPU in float32 matches the PC's GPU run (the same 25 s of holes,
+  70 words found again, 322 words; the CPU's int8 is the PC without NVIDIA). That track, with the names,
+  French / English words wrong: GPU-like 35.6 → 8.8 % / 8.8 → 8.0 %, CPU int8 36.9 → 10.0 % / 8.4 %, no turn
+  lost (Mac path 9.4 / 7.5 %, unchanged). Of the 15 synthetic calls, both tracks, Mac and PC paths (58
+  tracks), only that one track changes. AMI (10 meetings, Mac path, language "en"): 22.2 → 22.1 %, no meeting
+  moves more than 0.1 point (`results_ami/2027-01-02-stray-words`).

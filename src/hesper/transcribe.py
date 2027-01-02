@@ -157,7 +157,7 @@ def _transcribe(audio, model, language, vocabulary) -> tuple[list[Word], str]:
     if not gaps:
         return words, lang
     print(f"   {sum(e - s for s, e, _ in gaps):.0f} s of speech without words: transcribing it again", flush=True)
-    found = []
+    found, filled = [], []
     for lg, part in sorted(_gap_languages(audio, model, gaps, language, lang).items()):
         short, original = condense(audio, [(s, e) for s, e, _ in part])
         again, _ = _whisper(short, model, lg, vocabulary)
@@ -169,8 +169,10 @@ def _transcribe(audio, model, language, vocabulary) -> tuple[list[Word], str]:
             inside = [w for w in again if s <= w.start <= e]
             if len(inside) >= speech:
                 found += inside
+                filled.append((s, e))
     print(f"   {len(found)} words found again", flush=True)
-    return sorted(words + found, key=lambda w: w.start), lang
+    kept = [w for w in words if not any(s <= w.start < e for s, e in filled)]  # a stray word, written again
+    return sorted(kept + found, key=lambda w: w.start), lang
 
 
 def _gap_languages(audio: np.ndarray, model: str, gaps: list, language, lang: str) -> dict[str, list]:
@@ -218,21 +220,41 @@ def _gap_languages(audio: np.ndarray, model: str, gaps: list, language, lang: st
     return out
 
 
+LONGEST_WORD = 1.5  # seconds: a word timed longer is stretched over speech Whisper didn't write (9 s seen)
+STRAY = 2           # words: at most this many alone amid speech without words don't end a hole
+
+
 def speech_gaps(audio: np.ndarray, words: list[Word], least: float = 3.0) -> list[tuple[float, float, float]]:
     """Stretches between two words (or before the first, after the last) holding at least `least`
     seconds of speech: [(start, end, seconds of speech)], cut to the speech in them. Whisper's dropped
-    turns hold 10–20 s; the holes of a normal transcript, under 2 s (measured on eval/asr_bench)."""
+    turns hold 10–20 s; the holes of a normal transcript, under 2 s (measured on eval/asr_bench).
+    A dropped turn may keep a stray word or two: one or two words with a second of speech without
+    words on each side don't split it, and a word timed over many seconds covers only its first
+    LONGEST_WORD (both seen on a French turn of an English call, PC test of 0.8.0)."""
     total = len(audio) / SR
     regions = speech_regions(audio)
-    edges = [0.0] + [t for w in sorted(words, key=lambda w: w.start) for t in (w.start, w.end)] + [total]
-    gaps = []
+    spans = [(w.start, min(w.end, w.start + LONGEST_WORD)) for w in sorted(words, key=lambda w: w.start)]
+    edges = [0.0] + [t for span in spans for t in span] + [total]
+    holes = []  # between word i-1 and word i: (start, end, speech pieces, seconds of speech)
     for s, e in zip(edges[::2], edges[1::2]):
         inside = [(max(a, s), min(b, e)) for a, b in regions if b > s and a < e]
         # a bit of speech against a word is that word's own end (its timing stops a little early)
         inside = [(a, b) for a, b in inside if b - a >= 0.5 or s < a and b < e]
-        speech = sum(b - a for a, b in inside)
+        holes.append((s, e, inside, sum(b - a for a, b in inside)))
+    big = [i for i, h in enumerate(holes) if h[3] >= 1.0]
+    runs: list[list[int]] = []  # holes joined across stray words
+    for i in big:
+        if runs and i - runs[-1][-1] <= STRAY:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+    gaps = []
+    for run in runs:
+        part = holes[run[0]: run[-1] + 1]
+        speech = sum(h[3] for h in part)
         if speech >= least:
-            gaps.append((max(s, inside[0][0] - 0.3), min(e, inside[-1][1] + 0.3), speech))
+            pieces = [x for h in part for x in h[2]]
+            gaps.append((max(part[0][0], pieces[0][0] - 0.3), min(part[-1][1], pieces[-1][1] + 0.3), speech))
     return gaps
 
 

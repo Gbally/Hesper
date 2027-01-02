@@ -16,6 +16,7 @@ Written by `ami.py score`. Word error rate over all the meetings run (words weig
 | 2027-01-01-whisper-fixed-all | whisper-mlx: mlx-community/whisper-large-v3-turbo | 10 | **27.2%** | 23.6% | 20.7% | 4.9% | 1.7% | 9.5 | 4.06 GB |
 | 2027-01-01-whisper-mlx | whisper-mlx: mlx-community/whisper-large-v3-turbo | 4 | **38.2%** | 39.3% | 31.2% | 5.3% | 1.6% | 6.8 | 6.27 GB |
 | 2027-01-01-whisper-mlx-adaptive-silence | whisper-mlx: mlx-community/whisper-large-v3-turbo | 4 | **29.0%** | 24.4% | 21.0% | 5.7% | 2.3% | 10.3 | 6.06 GB |
+| 2027-01-02-stray-words | whisper-mlx: Nibjorg/thewhisper-large-v3-turbo-mlx | 10 | **22.1%** | 20.0% | 15.1% | 4.6% | 2.5% | 10.3 | 4.07 GB |
 | 2027-01-02-thewhisper-ct2-cpu-quick | whisper-faster: eval/asr_bench/work/models/thewhisper-turbo-ct2 | 4 | **24.0%** | 21.3% | 15.1% | 5.6% | 3.3% | 25.7 | 4.78 GB |
 | 2027-01-02-thewhisper-final | whisper-mlx: Nibjorg/thewhisper-large-v3-turbo-mlx | 10 | **22.2%** | 20.0% | 15.1% | 4.6% | 2.5% | 10.4 | 4.62 GB |
 | 2027-01-02-whisper-faster-cpu-quick | whisper-faster: large-v3-turbo | 4 | **28.1%** | 23.3% | 20.2% | 5.6% | 2.3% | 24.5 | 4.76 GB |
@@ -36,6 +37,7 @@ Written by `ami.py score`. Word error rate over all the meetings run (words weig
 | 2027-01-01-whisper-fixed-all | 25.7% | 24.0% | 12.9% | 20.1% | 29.2% | 29.0% | 20.0% | 25.9% | 35.3% | 34.4% |
 | 2027-01-01-whisper-mlx | 32.0% | — | — | 20.1% | 71.8% | — | — | — | — | 36.9% |
 | 2027-01-01-whisper-mlx-adaptive-silence | 25.7% | — | — | 20.1% | 29.2% | — | — | — | — | 34.4% |
+| 2027-01-02-stray-words | 21.1% | 19.3% | 11.4% | 16.7% | 25.8% | 24.9% | 18.8% | 20.8% | 27.0% | 26.4% |
 | 2027-01-02-thewhisper-ct2-cpu-quick | 22.3% | — | — | 17.5% | 25.5% | — | — | — | — | 27.1% |
 | 2027-01-02-thewhisper-final | 21.1% | 19.4% | 11.4% | 16.7% | 25.9% | 24.9% | 18.8% | 20.7% | 27.1% | 26.4% |
 | 2027-01-02-whisper-faster-cpu-quick | 24.9% | — | — | 18.1% | 29.3% | — | — | — | — | 33.6% |

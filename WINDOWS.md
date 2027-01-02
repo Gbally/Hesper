@@ -296,8 +296,10 @@ the Linux workflow on push is the first build):
   order, a line ran backwards).
 - **A turn in another language** (`transcribe._gap_languages`): with the language on automatic, TheWhisper left out
   the French turns of an English call (the old turbo wrote them in English); the speech without words is now
-  transcribed again turn by turn, each in the language heard in it. Found by the PC test of 2027-01-02 (synthetic
-  `workshop`): French words wrong 44 → 9 %, no turn lost.
+  transcribed again turn by turn, each in the language heard in it; a stray word left in a lost turn, or a word
+  timed over it, no longer hides it (`speech_gaps`). Found by the PC tests of 2027-01-02 (synthetic `workshop`,
+  names as vocabulary): French words wrong on the GPU 36 → 9 %, on the CPU 37 → 10 %, no turn lost; AMI unchanged
+  (22.2 → 22.1 %).
 - **Silence cut** (`transcribe.py`, 1043a07): the bar follows each recording's background noise (a fixed one cut most
   of the speech of quiet recordings). Greeting words are no longer taken for names.
 - **Credits** (About → Credits, `app.js` + `i18n-windows.json`): "Speech: TheWhisper by TheStage AI (CC BY 4.0), based on
