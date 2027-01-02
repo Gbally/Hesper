@@ -157,19 +157,65 @@ def _transcribe(audio, model, language, vocabulary) -> tuple[list[Word], str]:
     if not gaps:
         return words, lang
     print(f"   {sum(e - s for s, e, _ in gaps):.0f} s of speech without words: transcribing it again", flush=True)
-    short, original = condense(audio, [(s, e) for s, e, _ in gaps])
-    again, _ = _whisper(short, model, language or lang, vocabulary)
-    for w in again:
-        w.start, w.end = original(w.start, w.end, word=True)  # stays within its stretch
-    # Over noise (music, typing, a hum) Whisper may write a word or two ("I don't know."): a stretch's
-    # words count only if there are as many as speech has (2 to 3 a second; at least 1 is asked).
     found = []
-    for s, e, speech in gaps:
-        inside = [w for w in again if s <= w.start <= e]
-        if len(inside) >= speech:
-            found += inside
+    for lg, part in sorted(_gap_languages(audio, model, gaps, language, lang).items()):
+        short, original = condense(audio, [(s, e) for s, e, _ in part])
+        again, _ = _whisper(short, model, lg, vocabulary)
+        for w in again:
+            w.start, w.end = original(w.start, w.end, word=True)  # stays within its stretch
+        # Over noise (music, typing, a hum) Whisper may write a word or two ("I don't know."): a stretch's
+        # words count only if there are as many as speech has (2 to 3 a second; at least 1 is asked).
+        for s, e, speech in part:
+            inside = [w for w in again if s <= w.start <= e]
+            if len(inside) >= speech:
+                found += inside
     print(f"   {len(found)} words found again", flush=True)
     return sorted(words + found, key=lambda w: w.start), lang
+
+
+def _gap_languages(audio: np.ndarray, model: str, gaps: list, language, lang: str) -> dict[str, list]:
+    """The holes to transcribe again, by language. A language given (Settings, or this stretch's in a
+    mixed meeting): all in it. Left to Whisper, which took the track's language from its first 30 s: a
+    hole may hold turns in another language — TheWhisper leaves those out rather than write them in the
+    track's (a call in English, its French turns: 2 of 6 lost, 2027-01) — so a hole is cut at its
+    silences (1 s or more) and each turn goes in the language heard in it, when that is clear (≥ 0.5),
+    else in the track's; neighbouring turns in one language stay one stretch."""
+    if language:
+        return {language: list(gaps)}
+    try:
+        detect = _language_probs(model)
+    except Exception:  # no detection model (offline, not downloaded): as before
+        return {lang: list(gaps)}
+    regions = speech_regions(audio)
+    out: dict[str, list] = {}
+    for s, e, _ in gaps:
+        turns: list[list[float]] = []
+        for a, b in regions:
+            a, b = max(a, s), min(b, e)
+            if b <= a:
+                continue
+            if turns and a - turns[-1][1] < 1.0:
+                turns[-1][1] = b
+            else:
+                turns.append([a, b])
+        said, prev = [], lang
+        for a, b in turns:
+            heard = {}
+            if b - a >= 1.0:
+                try:
+                    heard = dict(detect(audio[int(a * SR): int(b * SR)]))
+                except Exception:
+                    pass
+            best = max(heard, key=heard.get) if heard else prev
+            prev = best if not heard or heard[best] >= 0.5 else lang
+            if said and said[-1][0] == prev:
+                said[-1][2] = b
+                said[-1][3] += b - a
+            else:
+                said.append([prev, a, b, b - a])
+        for lg, a, b, speech in said:
+            out.setdefault(lg, []).append((max(s, a - 0.3), min(e, b + 0.3), speech))
+    return out
 
 
 def speech_gaps(audio: np.ndarray, words: list[Word], least: float = 3.0) -> list[tuple[float, float, float]]:

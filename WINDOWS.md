@@ -294,6 +294,10 @@ the Linux workflow on push is the first build):
   (`audio.condense`; one came out 274 s long), a voiceprint reads at most 100 s (`voices.embed`; the speaker model
   failed past ~2 min and stopped the meeting's processing), and `transcribe` returns the words in time order (out of
   order, a line ran backwards).
+- **A turn in another language** (`transcribe._gap_languages`): with the language on automatic, TheWhisper left out
+  the French turns of an English call (the old turbo wrote them in English); the speech without words is now
+  transcribed again turn by turn, each in the language heard in it. Found by the PC test of 2027-01-02 (synthetic
+  `workshop`): French words wrong 44 → 9 %, no turn lost.
 - **Silence cut** (`transcribe.py`, 1043a07): the bar follows each recording's background noise (a fixed one cut most
   of the speech of quiet recordings). Greeting words are no longer taken for names.
 - **Credits** (About → Credits, `app.js` + `i18n-windows.json`): "Speech: TheWhisper by TheStage AI (CC BY 4.0), based on

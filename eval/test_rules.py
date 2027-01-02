@@ -588,7 +588,8 @@ def test_dropped_speech_transcribed_again():
     """Whisper dropped a whole turn (eval/asr_bench, "Longest gap"): the stretch with speech but no words
     goes through it once more, on its own; a short hole doesn't, nor a transcript without holes. A word or
     two written over noise (music, typing) isn't kept: real speech gives 2 to 3 words a second. A track
-    with hardly a word is a wrong language, not a dropped turn: left alone."""
+    with hardly a word is a wrong language, not a dropped turn: left alone. Language left to Whisper: the
+    hole goes in the language heard in it (a French turn in an English call); a language given: in it."""
     import numpy as np
     from hesper import transcribe as T
     sr = 16000
@@ -607,22 +608,35 @@ def test_dropped_speech_transcribed_again():
         calls.append((round(len(clip) / sr, 1), language))
         return (list(said), "fr") if len(calls) % 2 else (list(second), language)
 
-    real = T._whisper
+    heard = {"fr": 0.9, "en": 0.1}  # the language the detection model hears in a hole
+    real, real_probs = T._whisper, T._language_probs
     try:
         T._whisper = whisper
+        T._language_probs = lambda model, small=True: (lambda clip: heard)
         second[:] = [T.Word(s, s + 0.4, " retrouvé", "fr") for s in np.arange(0.5, 6.4, 0.5)]  # 12 words in 6 s
         words, lang = T._transcribe(audio, "m", None, "")
         assert lang == "fr" and calls == [(24.0, None), (7.2, "fr")], calls  # the detected language, again
         found = [round(w.start, 1) for w in words if w.text == " retrouvé"]
         assert len(found) == 12 and found[0] == 6.2 and found[-1] <= 12.3, found
         assert [w.start for w in words] == sorted(w.start for w in words)
+        calls.clear()
+        heard.update(fr=0.2, en=0.8)  # a turn in another language: transcribed in it
+        T._transcribe(audio, "m", None, "")
+        assert calls == [(24.0, None), (7.2, "en")], calls
+        calls.clear()
+        T._transcribe(audio, "m", "fr", "")  # a language given in Settings: the hole in it, whatever is heard
+        assert calls == [(24.0, "fr"), (7.2, "fr")], calls
+        heard.update(fr=0.45, en=0.4)  # not clear: the track's language
+        calls.clear()
+        T._transcribe(audio, "m", None, "")
+        assert calls == [(24.0, None), (7.2, "fr")], calls
         second[:] = [T.Word(2.0, 2.3, " I", "fr"), T.Word(4.0, 4.6, " don't know.", "fr")]  # over noise
         assert T._transcribe(audio, "m", None, "") == (said, "fr")
         calls.clear()
         said[:] = said[:3]  # hardly a word on the whole track: a wrong language, left to _other_language
         assert T._transcribe(audio, "m", "en", "") == (said, "fr") and len(calls) == 1
     finally:
-        T._whisper = real
+        T._whisper, T._language_probs = real, real_probs
 
 
 def test_split_caption_names():

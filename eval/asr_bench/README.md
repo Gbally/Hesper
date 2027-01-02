@@ -254,7 +254,8 @@ The synthetic meetings above couldn't show it (clean voices, no crosstalk).
   cases at 4 s, 14/20 at 8 s, 17/20 at 15 s, 19/20 at 30 s**, no real person is lost, and the synthetic calls
   are unchanged (0.1 %, the right number in all 15, no extra label). The price: labels too many (13 across the
   10 meetings as recorded, against 1), which the app joins when two are given the same name. Four seconds
-  remain hard: a print of so little speech is often closer to someone else's.
+  remain hard: a print of so little speech is often closer to someone else's, and keeping voices under 10 s
+  apart as well (consolidate's crumbs, 5 s or none) finds no more of them and adds 6–7 labels.
 - **Memory on a 59-minute meeting** (EN2006a, `mem_probe.py`, all processes): 8.8 GB the 0.7.6 way (Whisper's
   cache not capped, speakers by segmentation in a second process, 31 of them); **3.75 GB** with 0.8.0's
   (TheWhisper, the cache cap, speakers from the words: 4, the right number), and 10.3 min instead of 14.5. (In
@@ -269,3 +270,13 @@ The synthetic meetings above couldn't show it (clean voices, no crosstalk).
   than 100 s (`voices.embed`). And words now leave `transcribe` in time order, which nothing guaranteed: in
   one synthetic call (French and English) a word came out before earlier ones, and the speaker step made a
   piece that ran backwards.
+- **A turn in another language, lost.** With the language left to Whisper (the default), each track is
+  transcribed in the language of its first 30 s. The old turbo wrote a French turn of an English call in
+  English or French anyway; TheWhisper on the PC path (CTranslate2) leaves it out (found on the PC, synthetic
+  call `workshop`, remote track: 3 of its 19 turns lost, 44 % of the French words wrong; the Mac's path wrote
+  them, 8.1 %). The speech without words already went through Whisper again, but in the track's language; now
+  each hole is cut at its silences and each turn goes in the language heard in it
+  (`transcribe._gap_languages`, the small detection model). On that track, PC path: English words wrong 12.8 →
+  5.8 %, French 44.4 → 9.4 %, no turn lost (the old turbo: 7.1 % and 43.1 %; with `language = "en,fr"`,
+  TheWhisper 7.5 % and 10.6 %). Tracks without holes don't change (standup, kunde_de, client_bilingue,
+  allhands, and `workshop` on the Mac: word for word the same).
