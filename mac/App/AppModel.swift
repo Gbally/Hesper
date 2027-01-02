@@ -211,7 +211,7 @@ final class AppModel: ObservableObject {
             settings.customFolderPath = folder
             settings.myName = name
             settings.llmModel = "mlx-community/Qwen3.5-4B-4bit"  // the recommended models, as a new user sees them
-            settings.whisperModel = "mlx-community/whisper-large-v3-turbo"
+            settings.whisperModel = Self.theWhisper
         }
         // Open at login is on by default — applied once, so turning it off in Settings sticks.
         if !UserDefaults.standard.bool(forKey: "loginItemDefaultApplied") {
@@ -270,6 +270,7 @@ final class AppModel: ObservableObject {
                 model.cleanUpOldAudio()
                 model.writeLaterNotes()
                 await model.refreshCatalogDaily()
+                model.moveToTheWhisperIfNeeded()
             }
         }
         refreshCalendar()
@@ -1019,11 +1020,43 @@ final class AppModel: ObservableObject {
                    let dict = try? JSONDecoder().decode([String: Double].self, from: data) { found = dict }
             }
             installedModels = found
+            moveToTheWhisperIfNeeded()
         }
     }
 
-    /// Switch to a model, downloading it first if needed.
-    func useModel(_ model: CatalogModel, speech: Bool) {
+    static let oldSpeechDefault = "mlx-community/whisper-large-v3-turbo"
+    static let theWhisper = "Nibjorg/thewhisper-large-v3-turbo-mlx"
+
+    /// 0.8.0: people still on the old default speech model move to TheWhisper (fewer missed words in real
+    /// meetings), downloaded in the background like a switch in Settings (not during a recording, so a call
+    /// keeps its bandwidth); once it is in use, the old model is deleted (1.6 GB). Once only: a model chosen
+    /// later in Settings is kept. If the download fails, nothing changes and it is tried again at the next launch.
+    private var theWhisperTried = false
+    func moveToTheWhisperIfNeeded() {
+        let defaults = UserDefaults.standard
+        guard Self.demo == nil, phase == .ready, !installedModels.isEmpty, !defaults.bool(forKey: "movedToTheWhisper") else { return }
+        if settings.whisperModel == Self.theWhisper && defaults.bool(forKey: "movingToTheWhisper") {
+            // A job started before the switch may still be reading the old model: delete it once nothing runs.
+            guard currentJob == nil, queue.isEmpty, !isRecording else { return }
+            defaults.set(true, forKey: "movedToTheWhisper")
+            if installedModels[Self.oldSpeechDefault] != nil { deleteModel(Self.oldSpeechDefault) }
+            return
+        }
+        guard settings.whisperModel == Self.oldSpeechDefault else {  // a new install, or another model chosen
+            if settings.whisperModel != nil { defaults.set(true, forKey: "movedToTheWhisper") }
+            return
+        }
+        guard !theWhisperTried, !isRecording, modelDownload == nil,
+              let model = catalog.speech.first(where: { $0.repo == Self.theWhisper }), model.fits(.current) else { return }
+        theWhisperTried = true  // once per launch: a failed download waits for the next one
+        defaults.set(true, forKey: "movingToTheWhisper")
+        useModel(model, speech: true, download: true, quiet: true)
+    }
+
+    /// Switch to a model, downloading it first if needed. `download`: through the engine's download even when
+    /// the model looks installed (one cut short earlier leaves a folder; the engine completes it, or finds
+    /// nothing missing, quickly). `quiet`: a download the app started by itself says nothing if it fails.
+    func useModel(_ model: CatalogModel, speech: Bool, download: Bool = false, quiet: Bool = false) {
         let apply = { [weak self] in
             guard let self else { return }
             if speech { self.settings.whisperModel = model.repo } else { self.settings.llmModel = model.repo }
@@ -1031,10 +1064,11 @@ final class AppModel: ObservableObject {
             Engine.writeConfig(self.settings)
         }
         // Before the one-time setup, the choice is only noted: the setup downloads that model.
-        if installedModels[model.repo] != nil || phase == .needsSetup { apply(); return }
+        if (installedModels[model.repo] != nil && !download) || phase == .needsSetup { apply(); return }
         guard modelDownload == nil, phase == .ready else { return }
         modelDownloadError = nil
         modelDownload = (model.repo, nil, tr("Starting download…"))
+        let before = speech ? settings.whisperModel : settings.llmModel
         Task {
             let result = await Engine.hesper(["models", "download", model.repo]) { [weak self] line in
                 guard let self, var d = self.modelDownload else { return }
@@ -1044,8 +1078,10 @@ final class AppModel: ObservableObject {
             }
             modelDownload = nil
             if result.ok {
-                Uninstaller.rememberDownload(model.repo); apply()
-            } else {
+                Uninstaller.rememberDownload(model.repo)
+                // A switch the app started by itself gives way to a model chosen in Settings meanwhile.
+                if !quiet || (speech ? settings.whisperModel : settings.llmModel) == before { apply() }
+            } else if !quiet {
                 modelDownloadError = tr("Download failed: %@", Self.withNetworkHint(result.errorTail))  // shown in Settings
                 show(tr("Download failed: %@", result.errorTail))
             }

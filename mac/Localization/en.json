@@ -473,7 +473,7 @@
  "Source code": "Source code",
  "Sources": "Sources",
  "Speech model": "Speech model",
- "Speech: OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.": "Speech: OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.",
+ "Speech: TheWhisper by TheStage AI (CC BY 4.0), based on OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.": "Speech: TheWhisper by TheStage AI (CC BY 4.0), based on OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.",
  "Stand-up": "Stand-up",
  "Standard": "Standard",
  "Star on GitHub": "Star on GitHub",

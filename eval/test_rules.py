@@ -712,6 +712,96 @@ def test_overlap_crumbs():
     assert drop_overlap_crumbs([Turn(0, 5, 0), Turn(0, 5, 1)]) == [Turn(0, 5, 0), Turn(0, 5, 1)]  # not everyone
 
 
+def test_condense_word_in_one_stretch():
+    """Times put back after the silence is cut out: a word stays in its stretch however long Whisper
+    made it (one came out 274 s long), while a speaker turn may run over several."""
+    import numpy as np
+    from hesper.audio import condense
+    audio = np.zeros(16000 * 320, dtype=np.float32)
+    _, original = condense(audio, [(0, 10), (300, 310)])  # in the short audio: 0-10, then 10.6-20.6
+    assert original(8.0, 12.0, word=True) == (8.0, 10.0)
+    assert original(8.0, 12.0) == (8.0, 301.4)             # a turn: each end in its own stretch
+    assert original(2.0, 3.0, word=True) == (2.0, 3.0)
+    assert original(11.0, 11.5, word=True) == (300.4, 300.9)
+
+
+def test_word_pieces():
+    """The transcript is cut where speech breaks: a pause, an end of sentence, or 12 s of talk."""
+    from hesper.diarize import word_pieces
+    words = [Word(0, 0.4, " So"), Word(0.5, 0.9, " we"), Word(1.0, 1.4, " agreed."),   # end of sentence
+             Word(1.5, 1.9, " Yes"), Word(2.6, 3.0, " and"),                             # 0.7 s pause
+             Word(3.1, 3.5, " then"), Word(3.6, 4.0, " what？")]                        # a Chinese-style stop
+    assert word_pieces(words) == [(0, 3), (3, 4), (4, 7)]
+    talk = [Word(0.5 * i, 0.5 * i + 0.4, " la") for i in range(40)]                     # 20 s without a break
+    assert [j - i for i, j in word_pieces(talk)] == [24, 16]
+    assert word_pieces([]) == []
+
+
+def test_average_linkage():
+    """Grouping voiceprints without scipy: the same groups as its average linkage."""
+    import numpy as np
+    from hesper.diarize import average_linkage
+    rng = np.random.default_rng(1)
+    centres = np.eye(8)[:3]
+    x = np.concatenate([c + 0.15 * rng.standard_normal((20, 8)) for c in centres])
+    x /= np.linalg.norm(x, axis=1, keepdims=True)
+    got = average_linkage(x, cut=0.55)
+    assert len(set(got)) == 3 and all(len(set(got[i:i + 20])) == 1 for i in (0, 20, 40)), got
+    assert len(set(average_linkage(x, clusters=2))) == 2
+    assert average_linkage(x[:1]) == [0]
+    try:
+        from scipy.cluster.hierarchy import fcluster, linkage
+    except ImportError:  # the PCs don't ship scipy
+        return
+    y = rng.standard_normal((200, 16))
+    y /= np.linalg.norm(y, axis=1, keepdims=True)
+    for cut in (0.6, 0.9, 1.0):
+        ours, theirs = average_linkage(y, cut), fcluster(linkage(y, "average", metric="cosine"), cut, "distance")
+        assert len({(a, b) for a, b in zip(ours, theirs)}) == len(set(ours)) == len(set(theirs)), cut
+
+
+def test_speakers_from_words():
+    """Voices found from the transcript's pieces: each piece gets a voiceprint (a fake one here, from
+    the audio's level), pieces group by voice, a short "yeah." joins the closest voice, a piece too
+    short for a print goes to the speaker before."""
+    import numpy as np
+    from hesper import voices
+    from hesper.diarize import speakers_from_words
+    level = {1.0: [1, 0, 0, 0], -1.0: [0, 1, 0, 0], 0.5: [0, 0, 1, 0]}
+
+    def fake_embed(a):
+        v = np.array(level[round(float(np.median(a)), 1)], dtype=np.float32)
+        return v / np.linalg.norm(v)
+
+    audio = np.ones(16000 * 90, dtype=np.float32)
+    audio[16000 * 30: 16000 * 60] = -1.0           # someone else from 30 to 60 s
+    audio[16000 * 80: 16000 * 90] = 0.5            # a third voice at the end
+    words = []
+    for start, end in ((0, 29), (31, 59), (61, 79), (81, 89)):
+        t = float(start)
+        while t + 2 <= end:                        # sentences of 2 s
+            words += [Word(t, t + 0.9, " one"), Word(t + 1, t + 1.9, " two.")]
+            t += 2
+    words.insert(0, Word(30.2, 30.6, " hm."))     # 0.4 s: no print, the speaker before
+    words.sort(key=lambda w: w.start)
+    real = voices.embed
+    voices.embed = fake_embed
+    try:
+        turns, prints = speakers_from_words(audio, words)
+        who = lambda t: next(x.speaker for x in turns if x.start <= t <= x.end)
+        assert (who(10), who(30.4), who(45), who(70), who(85)) == (0, 0, 1, 0, 2), turns
+        assert sorted(prints) == [0, 1, 2]
+        two, _ = speakers_from_words(audio, words, n=2)
+        assert len({t.speaker for t in two}) == 2
+        few, _ = speakers_from_words(audio, words, small_share=0.15)  # the third voice has under 15 % of the speech
+        assert len({t.speaker for t in few}) == 2, few
+        shuffled = words[40:] + words[:40]                           # words out of time order: the same turns
+        assert speakers_from_words(audio, shuffled)[0] == turns
+    finally:
+        voices.embed = real
+    assert speakers_from_words(audio, []) == ([], {})
+
+
 def test_judge_actions():
     """The judge drops the to-dos it's fairly sure aren't ones, keeps the rest; off, or a backend that
     can't tell (None), keeps them all."""

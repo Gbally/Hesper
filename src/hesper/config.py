@@ -25,15 +25,22 @@ class Config:
     app: str = ""
 
     # Speech-to-text: an MLX Whisper repo on a Mac; elsewhere a faster-whisper model (a name it
-    # knows, like "large-v3-turbo", or a CTranslate2 repo on Hugging Face).
-    whisper_model: str = "mlx-community/whisper-large-v3-turbo" if IS_MAC else "large-v3-turbo"
+    # knows, like "large-v3-turbo", or a CTranslate2 repo on Hugging Face). TheWhisper, TheStage AI's
+    # retrained turbo, converted for Hesper: on 10 AMI meetings 22.1 % of words wrong instead of
+    # 27.2 % on a Mac (eval/asr_bench/results_ami).
+    whisper_model: str = ("Nibjorg/thewhisper-large-v3-turbo-mlx" if IS_MAC
+                          else "Nibjorg/thewhisper-large-v3-turbo-ct2")
     # "" = auto-detect (one language per track); "en" = English only; "en,fr" = the meeting
     # may switch between these languages (detected every few seconds).
     language: str = ""
     # Names / jargon that Whisper should spell correctly, e.g. "FlagQuest, Supabase, Kubernetes".
     vocabulary: str = ""
 
-    # Speaker separation: clustering threshold (lower = more speakers), 0 < x < 1. Fine enough
+    # Speaker separation. "words" (default since 2027-01): voiceprints of the transcript's pieces of
+    # speech, grouped by voice (diarize.speakers_from_words). "segmentation": the method before, a
+    # speech-segmentation model + clustering, run beside Whisper.
+    speaker_method: str = "words"
+    # For "segmentation" only: clustering threshold (lower = more speakers), 0 < x < 1. Fine enough
     # not to glue two people together (0.7 did, with 4+ voices); the extra splits are merged
     # back afterwards (matching voiceprints, the calendar's head count).
     diarization_threshold: float = 0.6

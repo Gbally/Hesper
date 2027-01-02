@@ -172,8 +172,10 @@ def consolidate(turns: list[Turn], prints: dict, max_speakers: int = 0, same: fl
 
 
 def speakers(audio: np.ndarray, n: int, threshold: float, cap: int = 0) -> tuple[list[Turn], dict]:
-    """Who spoke when, cleaned up, with one voiceprint per speaker. Run in its own process
-    (see cli): sherpa-onnx holds Python's lock while it works, which would stall Whisper."""
+    """Who spoke when, cleaned up, with one voiceprint per speaker: the segmentation method, used
+    before 2027-01 (config speaker_method = "segmentation"; the default is speakers_from_words). Run
+    in its own process (see cli): sherpa-onnx holds Python's lock while it works, which would stall
+    Whisper."""
     from .audio import condense
     from .transcribe import speech_pieces
     from .voices import speaker_prints
@@ -188,4 +190,119 @@ def speakers(audio: np.ndarray, n: int, threshold: float, cap: int = 0) -> tuple
     if n <= 0 and len({t.speaker for t in turns}) > 1:
         turns = drop_overlap_crumbs(turns)
         turns = consolidate(turns, speaker_prints(audio, turns), max_speakers=cap)
+    return turns, speaker_prints(audio, turns)
+
+
+# ---------------------------------------------------------------- speakers from the words (default)
+
+SR = 16_000
+PIECE_GAP = 0.5       # seconds without words that end a piece of speech
+PIECE_LONGEST = 12.0  # longer stretches are cut, so a piece rarely holds two voices
+SENTENCE_END = (".", "?", "!", "。", "？", "！")
+# Pieces whose voiceprints are this alike (cosine, on average) are one voice: strict, because clean
+# audio makes different voices alike too (two synthetic voices: 0.58 piece to piece, the same voice
+# 0.85), and the extra splits of noisy audio (AMI: one person's pieces 0.5–0.6) are merged after.
+SAME_PIECE = 0.65
+SAME_VOICE = 0.7      # voices whose minute-long voiceprints are this alike are one person (consolidate's)
+SMALL_VOICE = 5.0     # seconds: a "voice" with less is a few pieces of a main voice in another tone
+SMALL_SHARE = 0.03    # …or with under this share of the meeting's speech: without it, 8 of 10 AMI meetings had a
+                      # phantom person holding 1–3 % of the words (eval/asr_bench/results_ami_speakers, ss-*)
+
+
+def word_pieces(words: list, gap: float = PIECE_GAP, longest: float = PIECE_LONGEST) -> list[tuple[int, int]]:
+    """The words cut into pieces of speech, as index ranges [i, j): at pauses of `gap` s or more, at
+    ends of sentence, and when a piece would pass `longest` s. People take turns where speech breaks,
+    so one piece is almost always one voice."""
+    out, first = [], 0
+    for i in range(1, len(words)):
+        prev, w = words[i - 1], words[i]
+        if (w.start - prev.end >= gap or prev.text.rstrip().endswith(SENTENCE_END)
+                or w.end - words[first].start > longest):
+            out.append((first, i))
+            first = i
+    if words:
+        out.append((first, len(words)))
+    return out
+
+
+def average_linkage(x: np.ndarray, cut: float = 1.0, clusters: int = 0) -> list[int]:
+    """Groups the rows of `x` (unit vectors) by average cosine distance: the two closest groups merge
+    while they are at most `cut` apart, or, when `clusters` > 0, until that many are left. The same
+    groups as scipy's average linkage cut at that height (the PCs don't ship scipy). A group number
+    per row."""
+    n = len(x)
+    if n < 2:
+        return [0] * n
+    d = 1.0 - x.astype(np.float64) @ x.astype(np.float64).T
+    np.fill_diagonal(d, np.inf)
+    size = np.ones(n)
+    alive = np.ones(n, dtype=bool)
+    members = {i: [i] for i in range(n)}
+    nearest = d.argmin(axis=1)
+    best = d[np.arange(n), nearest]
+    while len(members) > max(clusters, 1):
+        a = int(np.argmin(best))
+        b = int(nearest[a])
+        if not clusters and best[a] > cut:
+            break
+        new = (size[a] * d[a] + size[b] * d[b]) / (size[a] + size[b])
+        d[a], d[:, a] = new, new
+        d[a, a] = np.inf
+        d[b], d[:, b] = np.inf, np.inf
+        size[a] += size[b]
+        alive[b] = False
+        best[b] = np.inf
+        members[a] += members.pop(b)
+        closer = alive & (d[a] < best)
+        nearest[closer], best[closer] = a, d[a][closer]
+        for i in np.flatnonzero(alive & ((nearest == a) | (nearest == b))).tolist() + [a]:
+            nearest[i] = int(np.argmin(d[i]))
+            best[i] = d[i, nearest[i]]
+    label = [0] * n
+    for g, (_, rows) in enumerate(sorted(members.items())):
+        for r in rows:
+            label[r] = g
+    return label
+
+
+def speakers_from_words(audio: np.ndarray, words: list, n: int = 0, cap: int = 0, same_piece: float = SAME_PIECE,
+                        same_voice: float | None = SAME_VOICE, small_share: float = SMALL_SHARE) -> tuple[list[Turn], dict]:
+    """Who spoke when, found from the transcript (the default since 2027-01): the words are cut into
+    pieces where speech breaks (word_pieces); each piece of a second or more gets a voiceprint, and
+    the pieces are grouped by voice (average_linkage, cosine ≥ `same_piece`). Pieces of 0.5–1 s join
+    the closest voice; shorter ones, the speaker before. A voice with under SMALL_VOICE s, or under
+    `small_share` of the speech, is a few pieces of a main voice in another tone: it joins the closest
+    one. Then, as with segmentation, voices whose minute-long prints match are merged (consolidate:
+    `same_voice`, at most `cap` people; None skips this). n > 0: exactly n speakers. A change of
+    speaker can only fall where speech breaks. On 10 AMI meetings (TheWhisper's words), words given to
+    the wrong person went from 10.4 to 3.7 % of all words, with the right number of people in 8 (9
+    for segmentation), in seconds and about 1.3 GB, against minutes and up to 7 GB for segmentation
+    (eval/asr_bench/ami_speakers.py, 2027-01); on the synthetic calls (eval/notes_bench), no one was
+    merged. Returns the turns and a voiceprint per speaker."""
+    from .voices import embed, speaker_prints
+
+    if not words:
+        return [], {}
+    words = sorted(words, key=lambda w: w.start)  # pieces follow the words' order: in time, or a piece runs backwards
+    spans = [(words[i].start, words[j - 1].end) for i, j in word_pieces(words)]
+    prints = {k: embed(audio[int(a * SR): int(b * SR)]) for k, (a, b) in enumerate(spans) if b - a >= 0.5}
+    long = [k for k in prints if spans[k][1] - spans[k][0] >= 1.0]
+    label = dict(zip(long, average_linkage(np.stack([prints[k] for k in long]), 1 - same_piece, n))) if long else {}
+    size: dict[int, float] = {}
+    for k, g in label.items():
+        size[g] = size.get(g, 0.0) + spans[k][1] - spans[k][0]
+    centre = {g: np.mean([prints[k] for k in label if label[k] == g], axis=0) for g in size}
+    small = max(SMALL_VOICE, small_share * sum(size.values()))
+    main = [g for g in size if n > 0 or size[g] >= small] or list(size)
+    for k in prints:
+        if label.get(k) not in main and main:
+            label[k] = max(main, key=lambda g: float(prints[k] @ centre[g]))
+    turns, prev = [], main[0] if main else 0
+    for k, (a, b) in enumerate(spans):
+        prev = label.get(k, prev)
+        turns.append(Turn(a, b, prev))
+    if n <= 0 and same_voice is not None and len({t.speaker for t in turns}) > 1:
+        turns = consolidate(turns, speaker_prints(audio, turns), max_speakers=cap, same=same_voice)
+    order: dict[int, int] = {}
+    turns = [Turn(t.start, t.end, order.setdefault(t.speaker, len(order))) for t in turns]
     return turns, speaker_prints(audio, turns)

@@ -158,9 +158,11 @@ downloads, and email drafts if you choose a web mail — see [PRIVACY.md](PRIVAC
 ## How it works
 
 ```
-Meeting audio (ScreenCaptureKit) ─┐                 ┌─ Whisper large-v3-turbo (MLX, GPU)
-                                  ├─ 2 tracks ──────┤
-Your microphone (AVAudioEngine)   ┘                 └─ speaker separation (sherpa-onnx, CPU)
+Meeting audio (ScreenCaptureKit) ─┐
+                                  ├─ 2 tracks ── TheWhisper large-v3-turbo (MLX, GPU)
+Your microphone (AVAudioEngine)   ┘                        │
+                                   speaker separation: a voiceprint per piece of
+                                   the transcript, grouped by voice (TitaNet, CPU)
                                                             │
                        transcript.md ◄── merge + echo removal ┘
                        notes.md      ◄── Qwen3 (MLX): summary, decisions, to-dos
@@ -258,7 +260,8 @@ Each meeting gets a folder in `~/Documents/MeetingNotes/` with `notes.md`,
   wrong on short French bits, or leave it empty to auto-detect.
 - Better notes: `llm_model = "mlx-community/Qwen3.5-9B-4bit"` (≈6 GB; fine on 16 GB if
   you're not running much else). Or point `llm_backend = "openai"` at Ollama / LM Studio.
-- Too many / too few speakers? Pass `--speakers N`, or tune `diarization_threshold`.
+- Too many / too few speakers? Pass `--speakers N`. `speaker_method = "segmentation"` brings back
+  the method used before 2027-01 (tuned with `diarization_threshold`).
 
 ## Translations
 
@@ -293,5 +296,5 @@ Pull requests welcome — please keep `python3 scripts/i18n.py extract` clean.
 
 ## License
 
-[MIT](LICENSE) © 2026 Gbally. Hesper builds on Whisper, Qwen, pyannote, NVIDIA TitaNet, MLX and
+[MIT](LICENSE) © 2026 Gbally. Hesper builds on Whisper, TheWhisper (TheStage AI), Qwen, pyannote, NVIDIA TitaNet, MLX and
 mlx-lm, faster-whisper, llama.cpp, sherpa-onnx and more — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

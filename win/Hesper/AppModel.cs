@@ -33,7 +33,8 @@ sealed class AppModel
     /// Kind: process, import, summarize, later (notes when the PC is free), copy (notes with another
     /// model, in a copy), rename, render, organize (notes typed without recording, put in order), ask,
     /// model, check. Model: the notes model for this job only.
-    record Job(string Kind, string Folder, string[] Args, bool NewMeeting = false, string? Model = null);
+    // Quiet: a model download Hesper started by itself (0.8.0's move to TheWhisper) shows no error if it fails.
+    record Job(string Kind, string Folder, string[] Args, bool NewMeeting = false, string? Model = null, bool Quiet = false);
     readonly Queue<Job> queue = new();
     Job? current;
     string jobStep = "";
@@ -543,6 +544,41 @@ sealed class AppModel
         if (changed) Settings.Save();
     }
 
+    const string OldSpeechDefault = "large-v3-turbo";
+    const string TheWhisper = "Nibjorg/thewhisper-large-v3-turbo-ct2";
+    bool theWhisperTried;
+
+    /// 0.8.0: PCs still on the old default speech model move to TheWhisper (fewer missed words in real
+    /// meetings), downloaded as a switch in Settings would, when nothing is recorded or processed (the engine
+    /// runs one job at a time: a download would hold up a meeting's notes); once it is in use, the old model
+    /// is deleted (1.6 GB). Once only: a model chosen later in Settings is kept. A failed download is tried
+    /// again at the next launch. As on the Mac (AppModel.moveToTheWhisperIfNeeded).
+    void MoveToTheWhisper()
+    {
+        if (!Ready || Paths.Demo || Settings.MovedToTheWhisper) return;
+        if (Settings.WhisperModel == TheWhisper && Settings.MovingToTheWhisper)
+        {
+            Settings.MovedToTheWhisper = true;
+            Settings.Save();
+            if (InstalledModels().ContainsKey(OldSpeechDefault))
+                Enqueue(new("model", Paths.Home, ["models", "delete", OldSpeechDefault], Model: OldSpeechDefault));
+            return;
+        }
+        if (Settings.WhisperModel != OldSpeechDefault)  // a new install, or another model chosen
+        {
+            if (Settings.WhisperModel.Length > 0) { Settings.MovedToTheWhisper = true; Settings.Save(); }
+            return;
+        }
+        if (theWhisperTried || Recorder != null || current != null || queue.Count > 0 || catalog.Speech.All(m => m.Repo != TheWhisper)) return;
+        theWhisperTried = true;  // once per launch
+        Settings.MovingToTheWhisper = true;
+        Settings.Save();
+        // Always through the engine's download, not UseModel's "already there": a download cut short earlier
+        // leaves a folder that looks installed; the engine completes it (or finds nothing missing, quickly).
+        pendingModel = new(TheWhisper, true);
+        Enqueue(new("model", Paths.Home, ["models", "download", TheWhisper], Model: TheWhisper, Quiet: true));
+    }
+
     /// Recordings never processed (Hesper quit, crashed or was updated meanwhile) are processed
     /// now, once per launch, as on the Mac. One still in Hesper's own folder without notes too, even with
     /// its transcript: Hesper quit while its notes were written (a finished one is in the notes folder).
@@ -842,7 +878,7 @@ sealed class AppModel
                 answer = new JsonObject { ["question"] = job.Args.Last(), ["busy"] = false, ["result"] = null, ["error"] = error };
                 break;
             case "model" or "check":
-                modelJob = new JsonObject { ["error"] = error, ["repo"] = job.Model, ["speech"] = job.Args.Contains("speech") };
+                modelJob = job.Quiet ? null : new JsonObject { ["error"] = error, ["repo"] = job.Model, ["speech"] = job.Args.Contains("speech") };
                 pendingModel = null;
                 break;
             default: Notify?.Invoke(T("Couldn't process the meeting"), error, null); break;
@@ -870,9 +906,12 @@ sealed class AppModel
                 };
                 return;
             case "model":
-                modelJob = r.Ok ? null : new JsonObject { ["error"] = r.ErrorTail, ["repo"] = job.Model };
-                if (r.Ok && job.Args[1] == "download" && pendingModel is { } pm && pm.Repo == job.Model) ApplyModel(pm.Repo, pm.Speech);
+                modelJob = r.Ok || job.Quiet ? null : new JsonObject { ["error"] = r.ErrorTail, ["repo"] = job.Model };
+                // The app's own switch gives way to a model chosen in Settings while it downloaded.
+                if (r.Ok && job.Args[1] == "download" && pendingModel is { } pm && pm.Repo == job.Model
+                    && (!job.Quiet || Settings.WhisperModel == OldSpeechDefault)) ApplyModel(pm.Repo, pm.Speech);
                 pendingModel = null;
+                if (job.Model == TheWhisper) MoveToTheWhisper();  // switched: the old model goes
                 return;
             case "check":
                 modelJob = new JsonObject { ["check"] = result != null ? JsonNode.Parse(result) : null, ["repo"] = job.Model,
@@ -1038,6 +1077,7 @@ sealed class AppModel
     void EveryMinute()
     {
         if (Settings.DueReminders) DueReminders();
+        MoveToTheWhisper();
         if (Settings.Briefs && Settings.UseCalendar && Ready) CheckBriefs();
         CheckWeeklyRecap();
         _ = RefreshCalendarLink(force: false);

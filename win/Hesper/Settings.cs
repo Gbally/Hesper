@@ -50,6 +50,8 @@ sealed class AppSettings
     // AI models ("" = the catalog's recommendation for this PC)
     public string LlmModel { get; set; } = "";
     public string WhisperModel { get; set; } = "";
+    public bool MovingToTheWhisper { get; set; }  // 0.8.0's one-time move from Whisper turbo (AppModel.MoveToTheWhisper)
+    public bool MovedToTheWhisper { get; set; }
     // Notifications
     public bool NotifyWhenReady { get; set; } = true;
     public bool CallReminders { get; set; } = true;
@@ -115,7 +117,7 @@ sealed class AppSettings
         static string Q(string v) => "\"" + string.Concat(v.Select(c => c is '\\' or '"' ? "\\" + c : char.IsControl(c) ? $"\\u{(int)c:X4}" : c.ToString())) + "\"";
         var catalog = Catalog.Load();
         var notesModel = llm ?? (LlmModel.Length > 0 ? LlmModel : catalog.Recommended(false)?.Repo ?? "unsloth/Qwen3.5-4B-GGUF:Q4_K_M");
-        var speechModel = WhisperModel.Length > 0 ? WhisperModel : catalog.Recommended(true)?.Repo ?? "large-v3-turbo";
+        var speechModel = WhisperModel.Length > 0 ? WhisperModel : catalog.Recommended(true)?.Repo ?? "Nibjorg/thewhisper-large-v3-turbo-ct2";
         var toml = new StringBuilder()
             .AppendLine($"notes_dir = {Q(NotesFolder)}")
             .AppendLine($"me = {Q(MyName.Trim().Length > 0 ? MyName.Trim() : "Me")}")

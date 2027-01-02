@@ -165,7 +165,7 @@ enum Engine {
         let catalog = ModelCatalog.load()
         let llm = s.llmModel ?? ModelCatalog.recommended(catalog.notes, for: .current)?.repo ?? "mlx-community/Qwen3-8B-4bit"
         let whisper = s.whisperModel ?? ModelCatalog.recommended(catalog.speech, for: .current)?.repo
-            ?? "mlx-community/whisper-large-v3-turbo"
+            ?? "Nibjorg/thewhisper-large-v3-turbo-mlx"
         // A TOML string: a line break pasted in a field, say, is escaped too (the engine couldn't read the file).
         func q(_ v: String) -> String {
             var out = ""

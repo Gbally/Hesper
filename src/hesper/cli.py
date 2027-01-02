@@ -78,6 +78,7 @@ def process_session(session: Path, cfg: Config, title: str, room: bool, speakers
                     audio_file: Path | None = None, summary: bool = True):
     from .audio import is_silent, load_audio
     from .diarize import speakers as diarized_speakers
+    from .diarize import speakers_from_words
     from .transcribe import transcribe
     from .transcript import (drop_caption_names, drop_echo, drop_faint, drop_speaker_echo, group_words, merge, save_json,
                              speaker_for)
@@ -103,15 +104,20 @@ def process_session(session: Path, cfg: Config, title: str, room: bool, speakers
 
     def diarized_track(audio, prefix: str, n: int, stage: str, exclude: set[str] = frozenset(), guess_me: bool = False,
                        cap: int = 0):
-        # Diarization (+ voiceprints) runs on the CPU, in another process, while Whisper uses the GPU.
-        # Voices re-recorded through laptop speakers sound alike less: be stricter (fewer splits).
-        threshold = max(cfg.diarization_threshold, 0.8) if guess_me else cfg.diarization_threshold
-
         progress.start(stage)
-        with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as pool:
-            fut = pool.submit(diarized_speakers, audio, n, threshold, cap)
+        if cfg.speaker_method == "segmentation":
+            # Diarization (+ voiceprints) runs on the CPU, in another process, while Whisper uses the GPU.
+            # Voices re-recorded through laptop speakers sound alike less: be stricter (fewer splits).
+            threshold = max(cfg.diarization_threshold, 0.8) if guess_me else cfg.diarization_threshold
+            with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as pool:
+                fut = pool.submit(diarized_speakers, audio, n, threshold, cap)
+                words, lang = transcribe(audio, cfg.whisper_model, cfg.language, vocabulary)
+                turns, prints = fut.result()
+        else:
+            # The voices come from the transcript's pieces of speech, after Whisper: seconds of work and
+            # about 1 GB, so no second process (diarize.speakers_from_words).
             words, lang = transcribe(audio, cfg.whisper_model, cfg.language, vocabulary)
-            turns, prints = fut.result()
+            turns, prints = speakers_from_words(audio, words, n, cap)
         languages.add(lang)
         known = identify(prints, exclude)
         labels = {spk: known[spk][0] if spk in known else f"{prefix}{spk + 1}" for spk in {t.speaker for t in turns}}

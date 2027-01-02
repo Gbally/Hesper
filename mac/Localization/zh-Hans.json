@@ -473,7 +473,7 @@
  "Source code": "源代码",
  "Sources": "来源",
  "Speech model": "语音模型",
- "Speech: OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.": "语音：OpenAI Whisper（MIT），基于 MLX。笔记：Qwen（Apache 2.0），基于 MLX。说话人分离：pyannote segmentation（MIT）与 NVIDIA TitaNet（CC BY 4.0），基于 sherpa-onnx。",
+ "Speech: TheWhisper by TheStage AI (CC BY 4.0), based on OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.": "语音：TheStage AI 的 TheWhisper（CC BY 4.0，源自 OpenAI Whisper（MIT）），基于 MLX。笔记：Qwen（Apache 2.0），基于 MLX。说话人分离：pyannote segmentation（MIT）与 NVIDIA TitaNet（CC BY 4.0），基于 sherpa-onnx。",
  "Stand-up": "站会",
  "Standard": "标准",
  "Star on GitHub": "在 GitHub 上点星标",

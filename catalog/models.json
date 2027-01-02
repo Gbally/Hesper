@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13",
+  "updated": "2027-01-02",
   "notes": [
     {
       "id": "qwen3-4b",
@@ -125,6 +125,26 @@
   ],
   "speech": [
     {
+      "id": "thewhisper-turbo",
+      "repo": "Nibjorg/thewhisper-large-v3-turbo-mlx",
+      "name": "TheWhisper large-v3 turbo",
+      "size_gb": 1.6,
+      "min_ram_gb": 8,
+      "recommended_ram_gb": 8,
+      "quality": 5,
+      "speed": 3,
+      "license": "CC BY 4.0",
+      "tested": "2027-01-02",
+      "description": "Whisper turbo retrained by TheStage AI: fewer missed words in real meetings.",
+      "descriptions": {
+        "fr": "Whisper turbo réentraîné par TheStage AI : moins de mots manqués en vraie réunion.",
+        "es": "Whisper turbo reentrenado por TheStage AI: menos palabras perdidas en reuniones reales.",
+        "pt": "Whisper turbo retreinado pela TheStage AI: menos palavras perdidas em reuniões reais.",
+        "ja": "TheStage AI が再学習した Whisper turbo。実際の会議での聞き漏らしが少ない。",
+        "zh-Hans": "由 TheStage AI 重新训练的 Whisper turbo，真实会议中漏词更少。"
+      }
+    },
+    {
       "id": "whisper-turbo",
       "repo": "mlx-community/whisper-large-v3-turbo",
       "name": "Whisper large-v3 turbo",
@@ -223,6 +243,27 @@
       }
     ],
     "speech": [
+      {
+        "id": "thewhisper-large-v3-turbo-ct2",
+        "repo": "Nibjorg/thewhisper-large-v3-turbo-ct2",
+        "name": "TheWhisper large-v3 turbo",
+        "size_gb": 1.6,
+        "min_vram_gb": 2,
+        "min_ram_gb": 4,
+        "recommended_ram_gb": 4,
+        "quality": 4,
+        "speed": 4,
+        "license": "CC BY 4.0",
+        "tested": "2027-01-02",
+        "description": "Whisper turbo retrained by TheStage AI: fewer missed words in real meetings.",
+        "descriptions": {
+          "fr": "Whisper turbo réentraîné par TheStage AI : moins de mots manqués en vraie réunion.",
+          "es": "Whisper turbo reentrenado por TheStage AI: menos palabras perdidas en reuniones reales.",
+          "pt": "Whisper turbo retreinado pela TheStage AI: menos palavras perdidas em reuniões reais.",
+          "ja": "TheStage AI が再学習した Whisper turbo。実際の会議での聞き漏らしが少ない。",
+          "zh-Hans": "由 TheStage AI 重新训练的 Whisper turbo，真实会议中漏词更少。"
+        }
+      },
       {
         "id": "whisper-large-v3-turbo-ct2",
         "repo": "large-v3-turbo",

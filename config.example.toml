@@ -4,7 +4,7 @@
 # me = "Guillaume"                         # your name in transcripts (mic track)
 # app = "Microsoft Teams"                  # only capture this app's audio ("" = all system audio)
 
-# whisper_model = "mlx-community/whisper-large-v3-turbo"
+# whisper_model = "Nibjorg/thewhisper-large-v3-turbo-mlx"   # or "mlx-community/whisper-large-v3-turbo"
 # language = "en"                          # "" = auto-detect (en, fr, …)
 # vocabulary = "FlagQuest, Supabase, AdMob" # names/jargon to spell correctly
 

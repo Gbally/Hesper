@@ -645,7 +645,7 @@ struct AboutPane: View {
             }
         }
         Section("Credits") {
-            Caption("Speech: OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.")
+            Caption("Speech: TheWhisper by TheStage AI (CC BY 4.0), based on OpenAI Whisper (MIT), via MLX. Notes: Qwen (Apache 2.0), via MLX. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx.")
         }
         Section {
             Text(Brand.publisher).font(.caption).foregroundColor(.secondary)

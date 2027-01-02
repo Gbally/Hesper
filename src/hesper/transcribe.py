@@ -51,8 +51,10 @@ def transcribe(audio: np.ndarray, model: str, language: str = "", vocabulary: st
     short, original = condense(audio, pieces)
     words, lang = _transcribe_all(short, model, language, vocabulary, prefer)
     for w in words:
-        w.start, w.end = original(w.start, w.end)
-    return words, lang
+        w.start, w.end = original(w.start, w.end, word=True)
+    # In time order, which the passes above don't guarantee: a word put in the next stretch (its middle is there) can
+    # pass one that overlaps it. Out of order, a speaker piece and a line ran backwards (2027-01, a synthetic call).
+    return sorted(words, key=lambda w: w.start), lang
 
 
 def speech_pieces(audio: np.ndarray, relative: float = 0.04) -> list[tuple[float, float]]:
@@ -127,7 +129,7 @@ def _transcribe_in(langs: list[str], audio: np.ndarray, model: str, vocabulary: 
         short, original = condense(audio, spans)
         w, _ = _transcribe(short, model, lang, vocabulary)
         for x in w:
-            x.start, x.end = original(x.start, x.end)
+            x.start, x.end = original(x.start, x.end, word=True)
         words += w
     words.sort(key=lambda w: w.start)
     progress.whisper_span(0.0, 1.0)
@@ -158,7 +160,7 @@ def _transcribe(audio, model, language, vocabulary) -> tuple[list[Word], str]:
     short, original = condense(audio, [(s, e) for s, e, _ in gaps])
     again, _ = _whisper(short, model, language or lang, vocabulary)
     for w in again:
-        w.start, w.end = original(w.start, w.end)  # stays within its stretch
+        w.start, w.end = original(w.start, w.end, word=True)  # stays within its stretch
     # Over noise (music, typing, a hum) Whisper may write a word or two ("I don't know."): a stretch's
     # words count only if there are as many as speech has (2 to 3 a second; at least 1 is asked).
     found = []

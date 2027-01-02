@@ -1284,7 +1284,7 @@ async function drawPane() {
         item(L("Bugs and ideas"), `<a data-url="${REPO}/issues/new">${L("Report a problem…")}</a>`),
         item(L("License"), `<a data-url="${REPO}/blob/main/LICENSE">MIT</a> · <a data-url="${REPO}/blob/main/PRIVACY.md">${L("Privacy")}</a> · <a data-do="licenses">${L("Third-party licenses")}</a>`),
       ]) +
-      group(tr("Credits"), [caption(tr("Speech: OpenAI Whisper (MIT), via faster-whisper. Notes: Qwen (Apache 2.0), via llama.cpp. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx."))]) +
+      group(tr("Credits"), [caption(tr("Speech: TheWhisper by TheStage AI (CC BY 4.0), based on OpenAI Whisper (MIT), via faster-whisper. Notes: Qwen (Apache 2.0), via llama.cpp. Speaker separation: pyannote segmentation (MIT) and NVIDIA TitaNet (CC BY 4.0), via sherpa-onnx."))]) +
       `<div class="caption" style="text-align:center">${L("by Gbally")} · <a data-do="log">${L("Open the log")}</a></div>`;
   }
   bindPane(el);

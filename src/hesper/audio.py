@@ -63,11 +63,13 @@ def condense(audio: np.ndarray, pieces: list[tuple[float, float]], gap: float = 
                 return i + 1 if i + 1 < len(starts) and t > c + length + gap / 2 else i
         return 0
 
-    def original(start: float, end: float) -> tuple[float, float]:
+    def original(start: float, end: float, word: bool = False) -> tuple[float, float]:
         """A (start, end) span in the shorter audio → the original timeline. A word (a short span)
         is mapped within the stretch holding its middle: Whisper often starts or ends a word a
         little into the silence around it. Longer spans (diarization turns) can really run over
-        several stretches: each end is mapped in its own, so no part of the turn is lost."""
+        several stretches: each end is mapped in its own, so no part of the turn is lost. `word`:
+        a word never does, however long Whisper made it: it stays in the stretch it starts in
+        (mapped end to end, one word came out 274 s long, over the stretches cut out between)."""
         if not starts:
             return start, end
         a, b = piece(start), piece(end)
@@ -79,6 +81,8 @@ def condense(audio: np.ndarray, pieces: list[tuple[float, float]], gap: float = 
         if a == b or (b - a == 1 and end - start <= 2.5):
             k = piece((start + end) / 2)
             return one(start, k), max(one(end, k), one(start, k))
+        if word:
+            return one(start, a), max(one(end, a), one(start, a))
         return one(start, a), one(end, b)
 
     return (np.concatenate(chunks) if chunks else audio[:0]), original

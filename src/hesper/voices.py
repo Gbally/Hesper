@@ -35,7 +35,11 @@ def _get_extractor():
     return _extractor
 
 
+EMBED_LONGEST = 100.0  # seconds: the speaker model fails past about 123 s (12 288 frames)
+
+
 def embed(audio: np.ndarray) -> np.ndarray:
+    audio = audio[: int(EMBED_LONGEST * SR)]
     ex = _get_extractor()
     stream = ex.create_stream()
     stream.accept_waveform(SR, audio)
