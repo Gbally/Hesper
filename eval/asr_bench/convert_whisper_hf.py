@@ -5,6 +5,10 @@ thewhisper-large-v3-turbo, CC BY 4.0). Word timing uses the checkpoint's own ali
 
   PY="$HOME/Library/Application Support/Hesper/venv/bin/python"
   "$PY" eval/asr_bench/convert_whisper_hf.py TheStageAI/thewhisper-large-v3-turbo work/models/thewhisper-turbo-mlx
+  "$PY" eval/asr_bench/convert_whisper_hf.py TheStageAI/thewhisper-large-v3-turbo work/models/thewhisper-turbo-mlx-8bit --bits 8
+
+--bits 8 (or 4): the linear layers quantized in groups of 64, as mlx-whisper's own converter does
+(the token embedding stays float16: it is also the output layer).
 """
 import json
 import re
@@ -13,6 +17,7 @@ from pathlib import Path
 
 import mlx.core as mx
 from huggingface_hub import snapshot_download
+from mlx.utils import tree_unflatten
 
 RENAME = [
     (r"^model\.encoder\.layer_norm\.", "encoder.ln_post."),
@@ -32,7 +37,7 @@ RENAME = [
 SKIP = ("model.encoder.embed_positions.weight", "proj_out.weight")  # sinusoids in MLX; tied to the embedding
 
 
-def main(src: str, dest: str):
+def main(src: str, dest: str, bits: int = 0):
     folder = Path(snapshot_download(src, allow_patterns=["config.json", "generation_config.json", "*.safetensors"],
                                     ignore_patterns=["free/*"]))
     hf = json.loads((folder / "config.json").read_text())
@@ -62,6 +67,15 @@ def main(src: str, dest: str):
               "n_audio_head": hf["encoder_attention_heads"], "n_audio_layer": hf["encoder_layers"],
               "n_vocab": hf["vocab_size"], "n_text_ctx": hf["max_target_positions"], "n_text_state": hf["d_model"],
               "n_text_head": hf["decoder_attention_heads"], "n_text_layer": hf["decoder_layers"], "model_type": "whisper"}
+    if bits:
+        import mlx.nn as nn
+        from mlx.utils import tree_flatten
+        from mlx_whisper import whisper
+        model = whisper.Whisper(whisper.ModelDimensions(**{k: v for k, v in config.items() if k != "model_type"}), mx.float16)
+        model.update(tree_unflatten(list(weights.items())))
+        nn.quantize(model, 64, bits, class_predicate=lambda _, m: isinstance(m, nn.Linear) and m.weight.shape[1] % 64 == 0)
+        weights = dict(tree_flatten(model.parameters()))
+        config["quantization"] = {"group_size": 64, "bits": bits}
     out = Path(dest)
     out.mkdir(parents=True, exist_ok=True)
     mx.save_safetensors(str(out / "weights.safetensors"), weights)
@@ -70,4 +84,4 @@ def main(src: str, dest: str):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], int(sys.argv[sys.argv.index("--bits") + 1]) if "--bits" in sys.argv else 0)

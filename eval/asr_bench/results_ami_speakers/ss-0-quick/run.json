@@ -1,0 +1,34 @@
+{
+ "words_from": "2027-01-02-thewhisper-final",
+ "embedding": "nemo_en_titanet_small.onnx",
+ "threshold": 0.65,
+ "turns_from": null,
+ "snap_to_sentences": true,
+ "tie": "first",
+ "method": "words",
+ "merge": 0.7,
+ "small_share": 0.0,
+ "note": "small-voice share 0, tuning set",
+ "meetings": {
+  "ES2011a": {
+   "seconds": 8.9,
+   "peak_gb": 1.24,
+   "labels": 6
+  },
+  "IS1008d": {
+   "seconds": 13.0,
+   "peak_gb": 1.27,
+   "labels": 6
+  },
+  "TS3004a": {
+   "seconds": 10.6,
+   "peak_gb": 1.25,
+   "labels": 6
+  },
+  "EN2009b": {
+   "seconds": 19.9,
+   "peak_gb": 1.33,
+   "labels": 6
+  }
+ }
+}

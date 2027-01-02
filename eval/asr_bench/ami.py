@@ -175,12 +175,29 @@ class Peak:
 def whisper_engine(a):
     from hesper import transcribe as t
 
-    model = a.model or "mlx-community/whisper-large-v3-turbo"
+    model = a.model or "Nibjorg/thewhisper-large-v3-turbo-mlx"  # the Mac app's default
 
     def run(audio):  # the language setting as in the app: "en", "en,fr", or "" (Whisper tells)
         words, _ = t.transcribe(audio, model, a.language)
         return [(w.start, w.end, w.text) for w in words]
     return run, {"name": model, "code": "hesper.transcribe.transcribe (the app's own path)"}, {"language": a.language}
+
+
+def whisper_faster_engine(a):
+    """Hesper's PC path (faster-whisper, CTranslate2) on the same function; on a Mac it runs on the CPU, like a
+    PC without an NVIDIA card. Needs its own environment (README: fw-venv)."""
+    from hesper import hardware
+    os.environ.setdefault("HESPER_DEVICE", "cpu")
+    hardware.IS_MAC = False
+    from hesper import transcribe as t
+
+    model = a.model or "Nibjorg/thewhisper-large-v3-turbo-ct2"  # the PC app's default
+
+    def run(audio):
+        words, _ = t.transcribe(audio, model, a.language)
+        return [(w.start, w.end, w.text) for w in words]
+    return run, {"name": model, "code": "hesper.transcribe.transcribe, PC path (faster-whisper)",
+                 "device": "/".join(hardware.device().whisper)}, {"language": a.language}
 
 
 def parakeet_engine(a):
@@ -244,7 +261,8 @@ def collapse_loops(words, longest=10, keep=3):
     return out
 
 
-ENGINES = {"whisper-mlx": whisper_engine, "parakeet": parakeet_engine, "cohere-mlx": cohere_engine}
+ENGINES = {"whisper-mlx": whisper_engine, "whisper-faster": whisper_faster_engine, "parakeet": parakeet_engine,
+           "cohere-mlx": cohere_engine}
 
 
 def segments(m, words):

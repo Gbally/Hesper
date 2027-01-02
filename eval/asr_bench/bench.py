@@ -140,7 +140,7 @@ def whisper_engine(a, mac):
     if a.no_silence_threshold:
         no_silence_threshold()
     from hesper.transcribe import LANGUAGE_ID_MODEL, transcribe
-    model = a.model or ("mlx-community/whisper-large-v3-turbo" if mac else "large-v3-turbo")
+    model = a.model or ("Nibjorg/thewhisper-large-v3-turbo-mlx" if mac else "Nibjorg/thewhisper-large-v3-turbo-ct2")  # the app's
 
     def run(audio, name):
         words, lang = transcribe(audio, model, languages(name))

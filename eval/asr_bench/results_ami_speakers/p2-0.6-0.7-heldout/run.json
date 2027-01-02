@@ -1,0 +1,43 @@
+{
+ "words_from": "2027-01-01-cohere-nano-fixed-all",
+ "embedding": "nemo_en_titanet_small.onnx",
+ "threshold": 0.6,
+ "turns_from": null,
+ "snap_to_sentences": true,
+ "tie": "first",
+ "method": "words",
+ "merge": 0.7,
+ "note": "",
+ "meetings": {
+  "ES2011c": {
+   "seconds": 14.3,
+   "peak_gb": 1.25,
+   "labels": 4
+  },
+  "IS1008b": {
+   "seconds": 15.3,
+   "peak_gb": 1.23,
+   "labels": 4
+  },
+  "TS3004c": {
+   "seconds": 22.2,
+   "peak_gb": 1.34,
+   "labels": 8
+  },
+  "IB4001": {
+   "seconds": 15.2,
+   "peak_gb": 1.26,
+   "labels": 4
+  },
+  "IB4004": {
+   "seconds": 22.5,
+   "peak_gb": 1.3,
+   "labels": 5
+  },
+  "EN2006a": {
+   "seconds": 26.3,
+   "peak_gb": 1.44,
+   "labels": 6
+  }
+ }
+}

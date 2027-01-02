@@ -47,7 +47,7 @@ def home_for(out: Path, repo: str, languages: str = "en,fr") -> Path:
     (home / "config.toml").write_text(
         f'notes_dir = "{(out / "notes").as_posix()}"\nme = "Guillaume"\nlanguage = "{languages}"\nsummary_language = "auto"\n'
         f'summary_style = "standard"\ntemplate = "general"\nllm_model = "{repo}"\n'
-        f'whisper_model = "{"mlx-community/whisper-large-v3-turbo" if MAC else "large-v3-turbo"}"\n'
+        f'whisper_model = "{"Nibjorg/thewhisper-large-v3-turbo-mlx" if MAC else "Nibjorg/thewhisper-large-v3-turbo-ct2"}"\n'
         + (f'todo_filter = "{TODO_FILTER}"\n' if TODO_FILTER else ""))
     if not (home / "models").exists():
         if MAC:

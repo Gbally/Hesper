@@ -1,0 +1,744 @@
+[
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 11.620000000000001,
+"end_time": 12.9,
+"words": "Hello. Good morning."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 17.78,
+"end_time": 20.240000000000002,
+"words": "You have to put it exactly on the plate."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 22.680000000000003,
+"end_time": 23.48,
+"words": "Good morning."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 32.46000000000001,
+"end_time": 34.34,
+"words": "Should I bring my pen too?"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 35.36000000000001,
+"end_time": 38.980000000000004,
+"words": "No, that's for me. You just have to make some notes. I got my mouse."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 40.44000000000001,
+"end_time": 43.00000000000001,
+"words": "I also got my mouse, but I don't hear my mouse."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 48.0,
+"end_time": 50.19,
+"words": "Come on, there we are."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 58.4700625,
+"end_time": 59.7500625,
+"words": "My laptop is crashing."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 62.3700625,
+"end_time": 63.470062500000004,
+"words": "Damn computer."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 74.56006250000002,
+"end_time": 75.80006250000001,
+"words": "Help, help, help."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 77.63006250000001,
+"end_time": 79.2900625,
+"words": "Let's just check one more time."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 82.2700625,
+"end_time": 87.1799375,
+"words": "You can't hear me, hello? Actually my laptop doesn't work. i don't know check"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 91.76012500000002,
+"end_time": 94.42012500000001,
+"words": "okay i think it worked"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 96.60000000000001,
+"end_time": 99.25018750000002,
+"words": "test test yes it's working"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 106.20025000000003,
+"end_time": 114.16025000000002,
+"words": "so you all read what we're going to do or not okay i'm gonna make a remote control i think my laptop is a bit"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 118.05,
+"end_time": 122.79025000000001,
+"words": "edgy i just made a simple presentation"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 127.08,
+"end_time": 128.84025000000003,
+"words": "So we also put some things in it."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 140.48999999999998,
+"end_time": 141.90025,
+"words": "How does this work? I don't know."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 143.52025,
+"end_time": 163.18025,
+"words": "The one close to the right, yes, that one. This one? Press F11. Ah, cool. Okay. So that's my name, you know it all. We're going to make a remote control, you already know that. Let's have a look at how we're going to this agenda of our meeting. You know this is about 25 minutes, this meeting."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 165.81018749999998,
+"end_time": 230.16006249999998,
+"words": "so the first thing we have to know is you already know what we're going to do we also read what this things are not yet okay so yeah it has to be original trendy user-friendly now that's what we're going to design first we have three steps of making the remote control for the first thing is in the functional design it's very important we have to look what the needs are the effects of the functional design and how the remote control works. So that's where we're going to look in the functional design, that's for the next meeting. The second thing is the conceptual design. That's the specifications of the components and the properties and the specifications of the user interface. And we have to look at what the market is doing for what kind of remote controls are in the market. and the third thing is the detailed design and that's exactly you know what it is exactly how it looks in okay"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 231.92012499999998,
+"end_time": 238.400125,
+"words": "so now this is a these are two smart boards use the introduction of that one"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 240.20999999999998,
+"end_time": 248.02012499999998,
+"words": "now you already saw you know all that you can put things in the grid project map folder yes Okay,"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 253.0400625,
+"end_time": 254.66006249999998,
+"words": "so now we can have a look at that one."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 256.74,
+"end_time": 257.2700625,
+"words": "Okay,"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 259.070125,
+"end_time": 261.330125,
+"words": "so what we're going to do first"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 262.95,
+"end_time": 275.910125,
+"words": "is, so you can read. You have to draw a favorite animal on the whiteboard and say why it's your favorite animal."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 277.610125,
+"end_time": 284.890125,
+"words": "This is just to try it out and we have to use different pen colors and different thickness of the pen."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 286.610125,
+"end_time": 291.63012499999996,
+"words": "Ok, so first I have to show you, maybe you can come here to have a look how it works."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 296.1200625,
+"end_time": 298.0600625,
+"words": "This is a new page, it's ok."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 299.3800625,
+"end_time": 300.2800625,
+"words": "Use pen"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 301.92,
+"end_time": 302.60012500000005,
+"words": "format."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 304.59,
+"end_time": 308.3001875,
+"words": "and a different color can you see, no I don't know I just take pink,"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 311.07,
+"end_time": 312.48025,
+"words": "no there's no pink,"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 313.84025,
+"end_time": 314.06025,
+"words": "okay"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 317.50025000000005,
+"end_time": 326.2199375,
+"words": "and a line with 10 okay I'll just take what I'm going to draw is an elephant just"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 327.8603125,
+"end_time": 330.26031250000005,
+"words": "draw slowly because otherwise it won't work"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 336.09,
+"end_time": 339.37037499999997,
+"words": "it's a very nice elephant you can see"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 343.89,
+"end_time": 358.1604375,
+"words": "i don't know how it looks but it doesn't matter it looks very nice i'm just like this oh no it looks like a dinosaur because Because I like..."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 359.3004375,
+"end_time": 360.6204375,
+"words": "A pink elephant"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 368.49,
+"end_time": 370.89050000000003,
+"words": "This takes too long, ok, whatever Just"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 372.57,
+"end_time": 373.77049999999997,
+"words": "erase this one"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 376.0105,
+"end_time": 380.5705,
+"words": "It's a bit slow, you can see This is a bit annoying Ok"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 384.48049999999995,
+"end_time": 386.3804999999999,
+"words": "Ok, so just"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 387.40049999999997,
+"end_time": 390.1405,
+"words": "For you guys Just one of you can draw a painting"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 391.5605,
+"end_time": 397.2,
+"words": "Just don't Yeah, just Use it like that yeah that's okay okay just"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 401.30049999999994,
+"end_time": 403.1405,
+"words": "in format you can use appendix"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 405.44049999999993,
+"end_time": 409.00049999999993,
+"words": "okay and then what's the color how do i do it's in format"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 425.0605624999999,
+"end_time": 437.2205624999999,
+"words": "uh it has to be water but no it has to be an animal so if it should be a snake so i first draw the water the water is important"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 439.36056249999984,
+"end_time": 440.94,
+"words": "okay and now i"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 445.1205624999999,
+"end_time": 445.7805624999999,
+"words": "make the animal"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 455.67,
+"end_time": 457.72056249999997,
+"words": "It's a fish. Wow."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 484.77,
+"end_time": 485.7906249999999,
+"words": "This is a worm."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 488.61062499999997,
+"end_time": 497.75062499999996,
+"words": "Beautiful arm? Wow. You have to write down why it doesn't matter. Just to get used to the whiteboard. That's okay."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 498.83062499999994,
+"end_time": 500.9706249999999,
+"words": "Just make a new blank page."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 520.8606875,
+"end_time": 537.15075,
+"words": "well Paul yeah like this yeah not too far to the to the panel let's make it"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 544.35,
+"end_time": 545.0708125000001,
+"words": "a dog"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 568.5,
+"end_time": 572.0408125,
+"words": "maybe you should hold your pen a bit more to the back so that no to the"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 574.5,
+"end_time": 578.980875,
+"words": "I think it's a pig. A pig? No, it's a dog."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 581.640875,
+"end_time": 583.200875,
+"words": "A sheep? Now the head."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 586.650875,
+"end_time": 588.4708750000001,
+"words": "We only have 25 minutes."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 589.8308750000001,
+"end_time": 590.7508750000001,
+"words": "Take it easy."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 591.8308750000001,
+"end_time": 592.930875,
+"words": "Okay, I'll make a cat of it."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 596.1600000000001,
+"end_time": 597.8708750000001,
+"words": "I was gonna make a cat too."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 599.3508750000001,
+"end_time": 600.170875,
+"words": "Use your fantasy."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 602.150875,
+"end_time": 603.190875,
+"words": "Not too quick."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 604.7409375,
+"end_time": 607.2009375,
+"words": "Just hold it more to the back then you don't..."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 609.3900000000001,
+"end_time": 611.041,
+"words": "I just draw too quick, I think."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 612.5010625,
+"end_time": 613.6210625,
+"words": "Okay, that's it."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 615.5211250000001,
+"end_time": 617.8411250000001,
+"words": "More? No, that's okay, thank you."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 619.7611875,
+"end_time": 620.9011875,
+"words": "Just to get used to it."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 639.99125,
+"end_time": 642.47125,
+"words": "I thought these pens would be just..."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 643.51125,
+"end_time": 666.47125,
+"words": "You write it down and you download it to Word. You already did it or no? Yeah, I tried it, but you actually got to write on that paper. Sorry? You really got to write on that paper. Yeah, I know. It's a real pen. I thought it would be just in type words. Yeah, but it's just a picture. Yeah, it's just a picture. Oh. So, it's not that cool as I thought it would be. You can't edit it in words. No."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 668.8512499999999,
+"end_time": 669.57125,
+"words": "Oh, okay."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 685.3813125,
+"end_time": 686.2813125,
+"words": "It's a donkey."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 693.7800000000001,
+"end_time": 701.8413750000001,
+"words": "i don't know what time did we start this meeting i'm not sure i think it was uh half past half past ten okay"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 709.5,
+"end_time": 711.7614375,
+"words": "brilliant okay nice yeah"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 714.3900000000001,
+"end_time": 717.1415000000001,
+"words": "thank you you just have to save everything so"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 731.821625,
+"end_time": 736.6800000000001,
+"words": "oh this is definitely the best one okay so what"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 739.171625,
+"end_time": 744.771625,
+"words": "we know is that we have to sell this remote control for about 25 euros"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 746.2800000000001,
+"end_time": 819.3616875,
+"words": "excuse me and we have to make a profit of 50 million euros so we have to use a big market in europe these prediction costs about half the price of selling price sorry easy so can someone make a calculation about how many we have to sell these to make 50 million i don't know so we're gonna have a little discussion about what experiences are within remote control the first ideas and everything so just have a look how we think about remote controls yeah my first question was does it have to be a universal remote control oh Oh yeah, that's a good question. Because we sell it, not with the television, we sell it apart. I think it's... I'm not sure. Yeah, it probably would be universal. Not only a television or more devices? I don't think you can buy a universal remote control for 25 euros. Not sure. Yeah, I know, you can buy a universal control for only 20 euros. Just say that it's a universal remote control."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 822.0616875,
+"end_time": 834.3416875,
+"words": "And also for the VCR and DVD player? Yeah, everything. So a lot of buttons on the road. Yeah, probably. Not just the TV? No, just everything."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 837.0616875,
+"end_time": 861.7616875,
+"words": "So what's the remote control? it's a black thing with some buttons on it it's not nothing very special but um well we can try to make it special so do you have any ideas how it has to look for for usability i thought about making it the same as style as the television which yes we don't have the same television all the time, so that's no matter."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 864.3416875,
+"end_time": 870.1416875,
+"words": "If we control the VCR and the DVD player with it,"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 871.8000000000001,
+"end_time": 901.4818124999999,
+"words": "it has to be clear because kids and elderly are gonna use it, so it's not only for the technical persons I think it must be a very good control so you can use it from everywhere in your room the the infrared thing must be from very good quality"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 903.9300000000001,
+"end_time": 914.9399375,
+"words": "that's right should be good point okay nothing frustrated then and how big should it be yeah I don't know it"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 916.6719375,
+"end_time": 922.0519375,
+"words": "shouldn't be too big but I don't think we can make it too small because it has to have a lot of functions so"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 924.1800000000001,
+"end_time": 933.3299375,
+"words": "we can't make it smaller than things we see now I think just big enough for the buttons we have yeah we have to make something like"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 934.9120624999999,
+"end_time": 971.3520625,
+"words": "mobile phones that you can fold it open yeah maybe then you can make it smaller and unique or yes maybe more trendy but you think about a one you can fold open maybe for the DVD play or something yeah or just general things like volume and TV channels and inside things you don't use that often or you could think of an a small touch a touch screen on the remote control."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 973.1720624999999,
+"end_time": 986.3520625,
+"words": "Why should you use a touch screen on the remote control? Maybe to make a manual in it. Yeah, or maybe to keep it easy and small."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 987.3720625,
+"end_time": 987.4520624999999,
+"words": "Ok."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 988.6320625,
+"end_time": 993.5720624999999,
+"words": "It's not too expensive to put a touch screen on it. It's not reachable, I think."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 995.5120625,
+"end_time": 1096.1320624999998,
+"words": "and we have to care for the strength of the remote control because remote controls are most things in the house that falls down on the ground and get often broken and if you have a touchscreen in it it's definitely too yeah lots of lots of kids use it and touchscreen is not kids you can put games on your remote control and how about the batteries should you put it in a recharger or oh maybe that's a good idea you should put it on your television and just recharge you never use anyway that's a good idea but yeah we have to look at the price then i think yeah how expensive is a normal recharge how much is your standard mobile phone recharger i don't know yeah if you buy it separately from your phone it's probably expensive but i don't know what the project production costs are if you look at the market it's probably still the best way just to put batteries in because maybe it's too expensive yeah but the home station is a really good idea because lots of people are lose their remote control and don't know where it is and now you can put it always at the same place maybe it's therefore it's a good idea but Maybe it's expensive. Maybe use it as a separate option. Sell it separately. You can buy it. I have a mouse that's also rechargeable. And you just have normal batteries that you can recharge and just put it in the station. Or you can change the batteries."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1097.3320625000001,
+"end_time": 1118.58,
+"words": "Option, just the option. I said something on paper already. Size, looks, usable. the buttons on usual places the on off button must be on top it has to lay good in the hands you have to as it be has does it has to be have to be a different"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1120.1920625000002,
+"end_time": 1221.5320625000002,
+"words": "form than a normal remote controller I don't know I think we have to look at that because well you can do everything the standard way but you can make it very special to create our own looks but it's very hard if we want to make it special we probably have to do a lot of testing if it really works you can have basic things on the same place like on off button on top and the tv channels one two three four as a block yeah and then the volume obviously on top so you can see but the rest is you don't use that often so if you have a clear button with a good icon on it should be clear as well yeah so it doesn't matter what place it is on the remote control I think so you can do something unique with that and what we have to think about too is buttons that you use often are um maybe uh like when you fold it open when you have it closed you can still uh do the the functions yeah just for the tv yeah basic options on top basically when i'm watching tv i'm just using like five buttons or so yeah so maybe it's very hard to to make it full open and to look like it's very uh if you make it open it's all also the strength is not as good as a normal so maybe you have to to keep it like a square just normal remote control kind of that okay but yeah"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1222.89,
+"end_time": 1229.4320625,
+"words": "let's think about it we have to close this to finish this meeting so okay just some more things"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1231.1100000000001,
+"end_time": 1237.8121250000002,
+"words": "we have another 30 minutes so then we're going to meet again so you know what you have to do"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1240.1100000000001,
+"end_time": 1263.0721875,
+"words": "okay yeah for me the marketing expert the user requirements specification do I need to think as a user as only the looks and what you want to do with it yeah I think just if you have to know if it's for a tv a dvd player all the things okay also from a user but yeah it's also about strength"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1265.0721875000002,
+"end_time": 1269.9521875,
+"words": "yeah no maybe not not uh not strength that's not that's something for for"
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1271.3921875,
+"end_time": 1288.3121875000002,
+"words": "that's not for you okay just if what's in the market what's normal uh what kind of do you want to do with remote control what do you need on your own remote control i already I already wrote some down, some of these. Yep. Yep, just, is that okay? Okay. Okay."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1289.5121875,
+"end_time": 1294.2521875000002,
+"words": "There's already a document in the folder. Yeah, me too."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1298.1721875,
+"end_time": 1304.8921875,
+"words": "So, see you in 30 minutes. Okay, well, okay. For the next time, you have to put it exactly on the square."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1305.8921875,
+"end_time": 1306.6921875,
+"words": "Your laptop."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1307.9121875,
+"end_time": 1308.7121875,
+"words": "Oh, Paul."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1311.1721875,
+"end_time": 1314.2121875,
+"words": "He didn't say that. No, sorry. Your fault."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1316.6121875000001,
+"end_time": 1317.2521875000002,
+"words": "Ciao."
+},
+{
+"session_id": "TS3004a",
+"speaker": "x",
+"start_time": 1326.8121875000002,
+"end_time": 1328.3521875000001,
+"words": "Bye-bye."
+}
+]

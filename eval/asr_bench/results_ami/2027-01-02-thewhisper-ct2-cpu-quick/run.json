@@ -1,0 +1,41 @@
+{
+ "engine": "whisper-faster",
+ "model": {
+  "name": "eval/asr_bench/work/models/thewhisper-turbo-ct2",
+  "code": "hesper.transcribe.transcribe, PC path (faster-whisper)",
+  "device": "cpu/int8"
+ },
+ "settings": {
+  "language": "en"
+ },
+ "load_s": 0.2,
+ "note": "TheStageAI retrained turbo, CTranslate2 float16 (int8 on CPU), Hesper's PC path",
+ "started": "2027-01-02T00:17:43+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 553.7,
+   "peak_gb": 3.34,
+   "words": 2151
+  },
+  "IS1008d": {
+   "audio_min": 24.68,
+   "seconds": 631.6,
+   "peak_gb": 3.79,
+   "words": 3690
+  },
+  "TS3004a": {
+   "audio_min": 22.42,
+   "seconds": 422.7,
+   "peak_gb": 3.26,
+   "words": 2563
+  },
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 1137.8,
+   "peak_gb": 4.78,
+   "words": 7423
+  }
+ }
+}

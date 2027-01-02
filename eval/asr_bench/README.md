@@ -31,8 +31,8 @@ compare it only between runs from 2026-12-23 on.
 
 | Engine | What runs |
 |---|---|
-| `whisper-mlx` | Hesper on a Mac: `hesper.transcribe.transcribe` with mlx-whisper large-v3-turbo — silence cut out, the language of each stretch found with Whisper base, hallucination filters. Exactly the app's code, from this checkout. |
-| `whisper-faster` | Hesper on a PC: the same function with faster-whisper (CTranslate2). Runs on a Mac too (CPU, like a PC without an NVIDIA GPU). |
+| `whisper-mlx` | Hesper on a Mac: `hesper.transcribe.transcribe` with the app's model (TheWhisper large-v3-turbo since 0.8.0, Whisper large-v3-turbo before; `--model` for another) — silence cut out, the language of each stretch found with Whisper base, hallucination filters. Exactly the app's code, from this checkout. |
+| `whisper-faster` | Hesper on a PC: the same function with faster-whisper (CTranslate2) and the PC app's model. Runs on a Mac too (CPU, like a PC without an NVIDIA GPU). |
 | `parakeet` | NVIDIA Parakeet TDT 0.6B v3 (25 European languages, CC-BY-4.0), int8, through sherpa-onnx, which Hesper already ships for speaker separation. Hesper's speech pieces cut at pauses into pieces of at most 25 s (`--chunk`). |
 
 Each meeting is transcribed with its own languages ticked, plus English (the default):
@@ -106,6 +106,29 @@ PY="$HOME/Library/Application Support/Hesper/venv/bin/python"
 Limits: synthetic voices are cleaner than real calls (no crosstalk, no bad microphones), and
 what an engine invents over long silences or noise isn't measured. Compare runs with each other
 rather than reading the numbers as absolute.
+
+## Real meetings (AMI)
+
+The synthetic meetings can't show what real meetings do to an engine: crosstalk, "yeah" said over
+someone else, half sentences, quiet microphones. `ami.py` runs Hesper's engines on 10 meetings of the
+[AMI corpus](https://groups.inf.ed.ac.uk/ami/corpus/) (CC BY 4.0, University of Edinburgh; 5.4 hours),
+none of them among the 20 of the public benchmark
+([meeting-notes-benchmark](https://github.com/Gbally/meeting-notes-benchmark)), so Hesper can be tuned
+here without being tuned on the test. Scoring is the benchmark's (Whisper's English normalizer, jiwer),
+over the part of each meeting AMI wrote down.
+
+- `ami.py fetch | refs | run <engine> | score`: see the file's header. `--meetings quick` runs 4 of them
+  (ES2011a, IS1008d, TS3004a, EN2009b). Results: **[results_ami/README.md](results_ami/README.md)**.
+  EN2006a and EN2009b are in AMI's training part (a model may have learned from them), so the tables
+  also give the error rate without them ("dev part").
+- `ami_speakers.py`: who said what, with the words of one `ami.py` run fixed and only the speaker step
+  changing; cpWER − WER = words given to the wrong person. Results:
+  **[results_ami_speakers/README.md](results_ami_speakers/README.md)**.
+- `mem_probe.py`: Hesper's memory while it transcribes and finds the speakers, process by process.
+- `convert_whisper_hf.py`: a Whisper checkpoint from Hugging Face to MLX (how TheWhisper was converted for
+  the Mac; the PC copy comes from CTranslate2's own converter). `model_cards/`: the cards of the converted
+  models on Hugging Face.
+- `work/ami/` (audio, annotations) stays out of git, like `work/`.
 
 ## Findings
 
@@ -181,3 +204,59 @@ Whisper dropped, 11 to 20 s.
   load varies from run to run by ±30 %).
 - The one name fewer (79 of 93) is in the new `interview` audio: "Owen" is sometimes heard as
   "own".
+
+### 2027-01 — Real meetings (AMI): the silence cut, memory, TheWhisper, speakers from the words
+
+Hesper 0.8.0 in progress, Apple M2 with 8 GB; [results_ami](results_ami/README.md),
+[results_ami_speakers](results_ami_speakers/README.md). Round 0 of the public benchmark put Hesper at
+28.7 % of words wrong on AMI, against 20.3 % for Yogurt: about as many words *wrong*, far more *left out*.
+The synthetic meetings above couldn't show it (clean voices, no crosstalk).
+
+- **The silence cut lost quiet speech** (1043a07). Its bar was a fixed loudness, so quiet recordings lost
+  most of their speech before Whisper heard it (5 % of all words on 30 AMI meetings, 57 % in one). It now
+  follows each recording's background noise: 38.2 % → 29.0 % of words wrong on the 4 quick meetings.
+- **MLX's cache of freed GPU memory is capped at 1 GB while Whisper runs** (1043a07): the same words,
+  Whisper's peak from about 6 GB to under 4 GB, and not slower.
+- **TheWhisper large-v3-turbo**, TheStage AI's retrained turbo (CC BY 4.0), converted for Hesper
+  ([Mac](https://huggingface.co/Nibjorg/thewhisper-large-v3-turbo-mlx),
+  [PC](https://huggingface.co/Nibjorg/thewhisper-large-v3-turbo-ct2); `model_cards/`), the speech model from 0.8.0:
+
+  | | Whisper large-v3-turbo | TheWhisper |
+  |---|---|---|
+  | Mac, 10 meetings, words wrong | 27.2 % | **22.1 %** |
+  | …left out | 20.7 % | **15.1 %** |
+  | Mac, minutes per hour of audio | **9.5** | 10.4 |
+  | Mac, peak memory | 4.06 GB | **3.96 GB** |
+  | PC path (the Mac's CPU, int8), 4 meetings, words wrong | 28.1 % | **24.0 %** |
+  | PC path, minutes per hour of audio | **24.5** | 25.7 |
+  | Synthetic meetings (Mac), words wrong | **3.3 %** | 3.8 % |
+  | …names right, of 93 | **80** | 77 |
+
+  Real meetings count more than the clean synthetic ones, where it is slightly worse. Also tried:
+  TheWhisper in 8-bit, the same words (22.1 %) with 0.5 GB less but 12 % slower (not used); Cohere
+  Transcribe 2 nano, the model Yogurt uses for English, 20.9 % at 1.3 min per hour and 3.0 GB, but it takes
+  no vocabulary list and neither of Hesper's engines (mlx-whisper, faster-whisper) runs it; Parakeet TDT 0.6B
+  v3, 34.5 % on the 4 quick meetings.
+- **Speakers from the words** (`diarize.speakers_from_words`, the default from 0.8.0): a voiceprint per piece
+  of transcript between pauses, the pieces grouped by voice (0.65), then voices merged (0.7). The two
+  thresholds were chosen on the 4 quick meetings and checked on the 6 others. On the 10 meetings, with
+  TheWhisper's words: words given to the wrong person (cpWER − WER) 10.4 points with segmentation, **3.7**
+  with the words method; the right number of people in 8 meetings (9 with segmentation, which also leaves 51
+  labels holding under 1 % of the words, against 1); 2.5 min for the 10 meetings instead of 28, about 1.3 GB
+  instead of up to 7. A voice with under 3 % of the speech joins the closest one (`SMALL_SHARE`): without
+  that, 8 of the 10 meetings had a phantom person holding 1–3 % of the words; on the 6 held-out meetings it
+  takes 7.5 → 4.9 points and the right count from 2 to 5 (`ss-*` runs).
+- **Memory on a 59-minute meeting** (EN2006a, `mem_probe.py`, all processes): 8.8 GB the 0.7.6 way (Whisper's
+  cache not capped, speakers by segmentation in a second process, 31 of them); **3.75 GB** with 0.8.0's
+  (TheWhisper, the cache cap, speakers from the words: 4, the right number), and 10.3 min instead of 14.5. (In
+  the AMI rerun with 0.8.0's code, Whisper alone once peaked at 4.6 GB on that meeting; measured again, 3.75
+  GB.) On the 15 synthetic calls, the whole pipeline: words at the wrong person 0.7 % → 0.1 %, the number of
+  people right in all 15.
+- **A word 274 s long.** Stretches of speech are transcribed joined together (the silence cut out); a word
+  Whisper made longer than 2.5 s across a join had each end put back in its own stretch: one word spanned the
+  minutes cut out between (twice in the 10 meetings). Only its start counts for the error rate, but the new
+  speaker step took a voiceprint of those minutes and the speaker model failed (it takes about 2 minutes at
+  most). Now a word stays in the stretch it starts in (`audio.condense`), and a voiceprint never reads more
+  than 100 s (`voices.embed`). And words now leave `transcribe` in time order, which nothing guaranteed: in
+  one synthetic call (French and English) a word came out before earlier ones, and the speaker step made a
+  piece that ran backwards.

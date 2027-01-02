@@ -1,0 +1,4636 @@
+[
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 15.69,
+"end_time": 15.91,
+"words": "Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 19.99,
+"end_time": 20.3,
+"words": "See."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 22.62,
+"end_time": 23.4,
+"words": "On your marks? Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 26.72,
+"end_time": 27.27,
+"words": "Such a long time."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 27.27,
+"end_time": 35.27,
+"words": "Did you guys actually had sort of, um, interaction or discussions while you were doing the annotation? Did you have had? Stages of clarification, or I suppose you did."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 35.27,
+"end_time": 36.37,
+"words": "At the beginning, we did."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 36.51,
+"end_time": 37.21,
+"words": "Mm-hmm, um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 38.53,
+"end_time": 40.85,
+"words": "we did a training set, didn't we, and then compared to see."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 40.92,
+"end_time": 42.05,
+"words": "Yeah, we did two of those, didn't we?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 42.05,
+"end_time": 43.26,
+"words": "I think we probably did."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 43.26,
+"end_time": 47.24,
+"words": "I think we did two training sets, and then we had at least one meeting with you where we talked it all through."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 47.43,
+"end_time": 50.92,
+"words": "Mm-hmm, mm-hmm, and supposedly decided on things."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 51.49,
+"end_time": 54.2,
+"words": "Yeah, and we did all the rest of them separately. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 54.71,
+"end_time": 67.93,
+"words": "So, did you feel that it was some, some kind of some process of convergence, like that you initially had quite different ideas about the phrase types and, and. Markations and then eventually you came up with some kind of rules that you set up between the two of you or?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 68.76,
+"end_time": 99.97,
+"words": "Actually, no, but okay. I, I mean, I thought we had basically the same ideas. I don't remember ever having strong arguments about what should be in what group, or it was just the rules about things. Yeah, mm-hmm, and what counted as, as for the spectral features, it was more just what counted as a spectral feature. We had a long discussion about that, but I don't remember sort of arguing from different sides and converging, just sort of. Piecing out what would come up and agreeing what we'd do."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 100.14,
+"end_time": 105.63,
+"words": "Mm-hmm, and we, we had a manual which we haven't got here. Do you reckon we could get a copy? Would that be useful?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 106.37,
+"end_time": 107.06,
+"words": "It probably would be."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 108.24,
+"end_time": 109.34,
+"words": "Are we allowed to leave the meeting now?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 109.34,
+"end_time": 112.07,
+"words": "It's been a long time, yeah, since we've done this."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 112.07,
+"end_time": 113.59,
+"words": "Can we get Ben to print us out one?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 114.04,
+"end_time": 116.71,
+"words": "Yeah, I think so. Okay. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 117.66,
+"end_time": 118.53,
+"words": "Yes, now we're moving."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 119.31,
+"end_time": 122.38,
+"words": "Do you reckon Ben has the, um, the file for the manual?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 122.64,
+"end_time": 125.19,
+"words": "We did send it to him. He has it. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 125.41,
+"end_time": 127.02,
+"words": "Otherwise, we can go onto our system and get it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 133.29,
+"end_time": 133.76,
+"words": "Now he's gone."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 133.95,
+"end_time": 141.49,
+"words": "There's a cool little countdown clock that lets you know exactly how long you've been meeting as well. Excellent. Ooh. Count up."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 141.78,
+"end_time": 145.36,
+"words": "We should have these things in our area, you know, we don't have high."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 145.36,
+"end_time": 146.56,
+"words": "I don't know how little work we did."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 147.88,
+"end_time": 150.83,
+"words": "Well, I guess actually telescopes, but that's, that's different to those, isn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 150.83,
+"end_time": 151.62,
+"words": "They're hardly in our areas."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 153.61,
+"end_time": 154.16,
+"words": "They have got a"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 156.33,
+"end_time": 159.59,
+"words": "conference thing, haven't they? In the ATC."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 159.86,
+"end_time": 163.63,
+"words": "Yeah, that's right, although. Um, it isn't actually used all that often these days, I think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 163.94,
+"end_time": 179.47,
+"words": "I had to fly to Germany to do a teleconference, the same as you did for the ESO in interview. Gosh. And they fly you to Germany and put you on a four way teleconference with three people in Chile. And had they asked, we could have done it fine at ATC. Right. And saved them having to go to Germany for the day. Nice. Gosh."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 180.89,
+"end_time": 181.67,
+"words": "We hadn't got that far."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 183.03,
+"end_time": 212.23,
+"words": "It's a very strange interview feeling as well because you can't see any missile the body language. While you're giving your talk because they just show. Usually they have a camera on you and a camera on them. Right. But during the talk part. They have a camera on, I believe them, because I could see that guy reading a newspaper halfway through my talk, and then they had a camera on showing what my slides were, and so you forget that they can see you at all, and so when all of that was over, they were answering me questions, and the view switched again, and I realized I was sitting there in the interview going,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 215.21,
+"end_time": 229.54,
+"words": "and mine was even, it was different again, we had, it was a four way split screen with me and three other people, and it just stayed like that, and I had the talk on a laptop in front of me, and they had the talk on their laptops, and I had to tell, tell them when to. Use the button to turn the page."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 230.58,
+"end_time": 232.42,
+"words": "And you can't say looking over here."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 232.91,
+"end_time": 266.01,
+"words": "If you see towards the top left of the image, and luckily Olivia had warned me it might be complicated. And so I had something with without very many, um, not little arrows flying in and things, because that would just make it really difficult. But I practiced the talk, you know, standing up in front of it and pointing to things. And you're sitting down in front of it and you could see yourself, but not only could you see yourself, you see yourself bounce back two seconds later. By the time the signal had gone to Chile, in fact. So you're like, oh, did I just do that? And then you're reacting to what you did a while ago. It's a really daft situation."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 270.6,
+"end_time": 270.91,
+"words": "Great."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 273.26,
+"end_time": 274.7,
+"words": "Right, we can start writing about."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 275.03,
+"end_time": 276.21,
+"words": "Shall we dive in, in the interim?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 276.65,
+"end_time": 277.47,
+"words": "Yes, let's."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 280.03,
+"end_time": 282.1,
+"words": "Continuum flux or continuum."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 291.96,
+"end_time": 296.43,
+"words": "Flux on its own wouldn't be a spectral feature. I think it should probably just be continuum."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 301.1,
+"end_time": 301.18,
+"words": "If"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 303.41,
+"end_time": 306.47,
+"words": "it was continuum luminosity, you probably wouldn't animate it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 308.31,
+"end_time": 312.8,
+"words": "No, you wouldn't do. I think I'm no I think I'm working out who's top and bottom. Um."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 315.97,
+"end_time": 317.08,
+"words": "Yeah, I'm happy enough with that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 317.66,
+"end_time": 318.9,
+"words": "I don't feel strongly about it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 320.94,
+"end_time": 322.57,
+"words": "Okay, let's mark that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 323.18,
+"end_time": 330.84,
+"words": "I actually haven't really thought about like, uh, marking or not marking who's top and who's bottom. I think maybe that would make sense for you guys to know. I don't know."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 331.26,
+"end_time": 334.52,
+"words": "Ben said he, he left it out on purpose, which is recent. Yes. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 334.63,
+"end_time": 335.85,
+"words": "And I'm pretty sure I'm bottom anyway."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 335.93,
+"end_time": 336.61,
+"words": "I'm pretty sure I'm top."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 336.82,
+"end_time": 338.6,
+"words": "So, okay, if you're on bottom, we can tell."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 341.21,
+"end_time": 344.4,
+"words": "Because I would fight for line being a spectral feature as well. Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 344.68,
+"end_time": 345.94,
+"words": "Yeah, I think that's probably right as well."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 346.63,
+"end_time": 347.86,
+"words": "It's a bit hard to mark on this."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 348.44,
+"end_time": 351.89,
+"words": "Let's do that. Okay. Next."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 353.22,
+"end_time": 359.54,
+"words": "So, so you sorry, um, just for the convention, you you're marking which, uh, which annotation you think is is the right one. Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 360.47,
+"end_time": 363.58,
+"words": "And if neither, then we'll have to put something else. Mm-hmm. Thank you."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 364.84,
+"end_time": 368.67,
+"words": "Okay, so here we're missing soft component on the bottom."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 369.94,
+"end_time": 371.75,
+"words": "And I think that you're probably right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 371.75,
+"end_time": 375.57,
+"words": "A soft component is a if you get line, I get soft component. You think?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 376.53,
+"end_time": 379.06,
+"words": "Sorry, I should intervene probably, but."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 379.24,
+"end_time": 380.15,
+"words": "No, go ahead."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 380.65,
+"end_time": 390.76,
+"words": "Well, um, isn't it that if, um, it's a region of the spectrum that's, um, you can point at it, um, then it is a sp a spectral."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 391.81,
+"end_time": 392.42,
+"words": "Mm-hmm, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 393.8,
+"end_time": 397.44,
+"words": "Feature and that isn't you can point to a soft component."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 397.98,
+"end_time": 399.43,
+"words": "You think? Yeah. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 399.84,
+"end_time": 400.43,
+"words": "Okay, all right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 400.71,
+"end_time": 402.52,
+"words": "It's a big bump in the soft bit."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 403.03,
+"end_time": 405.98,
+"words": "Okay, okay. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 406.33,
+"end_time": 408.52,
+"words": "Now is a feature, part of a spectral feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 412.49,
+"end_time": 413.74,
+"words": "I think you're right there as well."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 414.2,
+"end_time": 415.93,
+"words": "Uh, yeah, I'm not fussed about that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 415.93,
+"end_time": 426.99,
+"words": "It's not just absorption. But it's not just absorption at point five kV, it is actually something in the absorption that you're seeing. If it was a, a dip in absorption or a"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 429.51,
+"end_time": 432.66,
+"words": "Yeah, a lack of absorption. You would put it in the same way you would put it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 433.5,
+"end_time": 438.29,
+"words": "Yeah, that's the thing you point to, and this is a, a physical mechanism. Mm-hmm, so, yeah, I'd say."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 441.94,
+"end_time": 443.89,
+"words": "Two down, two hundred and fifty."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 447.16,
+"end_time": 447.62,
+"words": "Excellent."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 448.71,
+"end_time": 449.4,
+"words": "That's two."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 450.67,
+"end_time": 452.71,
+"words": "Mm, that's definitely two. You're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 456.87,
+"end_time": 463.99,
+"words": "Ah, this one with the equivalent width. And I think you're right there. We, we weren't going to mark the equivalent width, but we were going to mark the lines."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 464.46,
+"end_time": 467.09,
+"words": "I think that's true. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 470.96,
+"end_time": 471.64,
+"words": "Alrighty."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 475.95,
+"end_time": 479.28,
+"words": "What are we missing? Broad line. Broad line. Yeah, that's true. You get that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 479.63,
+"end_time": 480.66,
+"words": "And nebulae."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 482.03,
+"end_time": 485.32,
+"words": "Uh. As a source type."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 487.17,
+"end_time": 492.39,
+"words": "I don't remember what we were doing with nebulae. We weren't doing like H. Two regions and stuff, were we?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 495.47,
+"end_time": 496.02,
+"words": "I can't remember."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 496.02,
+"end_time": 496.95,
+"words": "I can't remember, actually."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 497.26,
+"end_time": 498.7,
+"words": "Should we see when the manual comes?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 498.7,
+"end_time": 500.34,
+"words": "Let's come back to that one. Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 502.41,
+"end_time": 502.92,
+"words": "yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 507.72,
+"end_time": 510.15,
+"words": "I can't remember what we were doing about that either. MM"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 511.49,
+"end_time": 517.9,
+"words": "We were doing descriptions that made things separate classes, in which case I'd argue for elliptical, I think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 518.21,
+"end_time": 519.18,
+"words": "That seems really simple."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 522.23,
+"end_time": 524.66,
+"words": "My God, I've just gone mad with the underlining here."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 528.36,
+"end_time": 528.86,
+"words": "Yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 530.23,
+"end_time": 534.69,
+"words": "Um, yeah, I break in the power law index."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 534.81,
+"end_time": 538.26,
+"words": "I think that's probably a. You can point to it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 538.97,
+"end_time": 541.12,
+"words": "Yeah, that's the thing, but you wouldn't know it was not a."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 541.5,
+"end_time": 542.96,
+"words": "Yeah, it's something you've derived."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 543.93,
+"end_time": 549.47,
+"words": "The power law index is something you desire. Derive a break in a spectrum is something you can point at. So."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 550.6,
+"end_time": 552.04,
+"words": "So what's it making a parallel index?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 552.84,
+"end_time": 557.58,
+"words": "I think that's a feature. Um, because in this spectrum it does that and then does that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 557.8,
+"end_time": 559.19,
+"words": "Yeah, that thing there. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 559.99,
+"end_time": 562.25,
+"words": "That's that is where it breaks. So yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 562.73,
+"end_time": 567.21,
+"words": "Slight depression of the continuum near the Lyman limit. I think you're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 567.24,
+"end_time": 577.28,
+"words": "And if I did it again, I'd say slight depression of the continuum and possibly well. But we're supposed to say both this slight depression and the Lyman limit, but we're supposed to say th descriptive words of the features."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 577.49,
+"end_time": 584.33,
+"words": "So yeah, if it was absorption at H alpha, that would all be one. Or absorption at 5,000 nanometers would all be one anyway."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 585.13,
+"end_time": 594.78,
+"words": "Yeah, but they would be the same. They'd both be the same spectral feature. Whereas here there's two spectral features. There's a Lyman limit, which you could see, and then there's a slight depression near it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 595.64,
+"end_time": 599.83,
+"words": "Yeah, I think you're right. It's, it's near rather than at. It's not. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 602.31,
+"end_time": 602.81,
+"words": "Let's mark that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 602.81,
+"end_time": 604.15,
+"words": "Do you have a sense about that?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 605.11,
+"end_time": 607.74,
+"words": "Oh, you want to split that one then, do you, into two?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 607.96,
+"end_time": 608.51,
+"words": "Yeah, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 608.75,
+"end_time": 610.51,
+"words": "Yeah, I I'd agree with that, I think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 615.7,
+"end_time": 615.83,
+"words": "Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 616.02,
+"end_time": 617.36,
+"words": "Is that kind of clear? Excellent."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 618.23,
+"end_time": 619.05,
+"words": "It's good blood liverhood."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 621.52,
+"end_time": 622.24,
+"words": "Yeah, okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 626.82,
+"end_time": 629.83,
+"words": "Uh, absorption."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 631.82,
+"end_time": 641.37,
+"words": "That I didn't mark because it's the physical process of absorption. Yes, and you like that as well. The thing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 642.81,
+"end_time": 644.32,
+"words": "Teddy was more awake at this."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 646.51,
+"end_time": 650.17,
+"words": "Would there be other cases where you would actually mark it an ab absorption or?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 650.53,
+"end_time": 663.41,
+"words": "Yeah, if it was there's an absorption feature or absorption is seen at the spectrum at this wavelength. Mm-hmm. But when you say, for example, the, the quasar is absorbed, that just means the quasar is behind a, a bunch of stuff."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 663.43,
+"end_time": 664.14,
+"words": "Cheers, thanks."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 664.14,
+"end_time": 670.91,
+"words": "So that's describing something physically rather than describing the spectrum itself. Mm-hmm. Okay. Thank you."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 672.17,
+"end_time": 674.6,
+"words": "There is no steep soft component below 2 kV."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 678.57,
+"end_time": 681.21,
+"words": "I don't remember what we were going to do about things that weren't there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 689.98,
+"end_time": 694.08,
+"words": "It's not something you can point to. You could point to it if it were there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 695.5,
+"end_time": 699.07,
+"words": "Yes, you could. I tend to miss out on things if they're too long,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 702.76,
+"end_time": 703.1,
+"words": "um."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 714.24,
+"end_time": 719.25,
+"words": "But if it had been there, I mean, you would have had it as a feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 719.82,
+"end_time": 723.43,
+"words": "Yes, I think you were. Yeah. Should we go back to number five? Is"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 725.14,
+"end_time": 728.72,
+"words": "that the nebula? Was it the nebula? Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 729.05,
+"end_time": 731.83,
+"words": "What are we saying about nebula? Source types."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 746.46,
+"end_time": 747.67,
+"words": "No, nebula counts, doesn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 751.0,
+"end_time": 759.01,
+"words": "I think it does. Right. We weren't matching H two regions because it was a region, I think was the argument for that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 768.24,
+"end_time": 782.17,
+"words": "Line again. Line ratios. But I remember we weren't going to mark line ratios, but we were going to mark because here where you've got equivalent width of H beta, or if it's a But ratios different, I guess."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 782.17,
+"end_time": 787.75,
+"words": "Line and in line and line ratios is modifying ratios. It isn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 787.92,
+"end_time": 789.04,
+"words": "It's, I guess."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 789.1,
+"end_time": 792.1,
+"words": "It's not talking about specific lines. A line ratio is a thing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 793.88,
+"end_time": 798.87,
+"words": "Yeah, because having actually listed explicitly, and that you're not going to include it. Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 799.87,
+"end_time": 802.82,
+"words": "Don't include line ratios after abundances."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 804.97,
+"end_time": 806.78,
+"words": "So is that the value or is it the word?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 808.09,
+"end_time": 810.5,
+"words": "Oh, I see what you mean. Um. Don't you?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 810.55,
+"end_time": 815.76,
+"words": "Yeah, yeah, I mean, you wouldn't derive property. You wouldn't include abundances or line strengths. No."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 816.09,
+"end_time": 821.65,
+"words": "Yeah, you wouldn't include line in that. Okay, I don't think. Oh, no."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 822.62,
+"end_time": 825.85,
+"words": "Oh, I see what you're doing. You're circling the one we want to keep. Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 827.82,
+"end_time": 833.2,
+"words": "Damped Lyman alpha absorbers. I think that's a spectral feature, even though it's."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 835.39,
+"end_time": 841.23,
+"words": "You wouldn't mark the source type. Oh, sorry. Um, here."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 841.3,
+"end_time": 847.24,
+"words": "So, so can you just ask? Now you just, uh, aligned. Uh, sorry, you circled the word in the, in the upper line, which didn't?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 847.64,
+"end_time": 848.96,
+"words": "Yes, because we don't want it underlined."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 849.37,
+"end_time": 852.7,
+"words": "Right, sorry, oh, oh, I see, okay. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 855.46,
+"end_time": 868.51,
+"words": "Uh, right, damp, live, see again, that's a, these are source types, um, I mean, it's not a source type, mm-hmm, but it's also a, but damp, live, and alpha absorbers are, are physical things, not spectral features."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 868.59,
+"end_time": 885.58,
+"words": "But you also absorb them by, you observe them by their spectral feature. What were we doing for things? Broad absorption line quasar, for example, we were marking the broad absorption line as well as broad absorption line quasar. So I think it should be the same as that. If it's defined by a spectral feature, we should mark it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 888.59,
+"end_time": 890.59,
+"words": "But, uh,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 891.65,
+"end_time": 896.38,
+"words": "you wouldn't be able to point to something in a spectrum and say that's a damped Lyman alpha absorber unless you'd."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 896.71,
+"end_time": 905.23,
+"words": "You could point to damped Lyman alpha, though. Because it says, yeah, spectral features we're not referring to a type of source, e.g., Balin Balquasar."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 905.98,
+"end_time": 908.09,
+"words": "But we wouldn't say absorbers were a type of source."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 910.12,
+"end_time": 916.91,
+"words": "Um, not a sp specific type of source, but I think still the, the spectral feature counts even though it's a modifier or something."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 918.74,
+"end_time": 921.27,
+"words": "Okay, I'm not certain about that, but I."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 922.12,
+"end_time": 924.6,
+"words": "What do you reckon about that? Um."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 928.55,
+"end_time": 938.88,
+"words": "Well, I mean, you can look up this, this spectrum in spots that, um, th the Lyman alpha has been damped, but that is a spectral feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 939.97,
+"end_time": 947.29,
+"words": "Don't with damped lamin alpha absorbers, you see them a variety of places along the line of sight. So you have to know."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 947.5,
+"end_time": 948.56,
+"words": "Oh, yeah, no, that's true."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 948.93,
+"end_time": 951.69,
+"words": "How does it work? I don't know what damped lamin alpha absorbers."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 951.69,
+"end_time": 961.76,
+"words": "If you look at a quasar and you see a bunch of, if you got a bunch of clouds of gas in the way, you can see these things. But you wouldn't be able to point at one of them and say, Ah, that's a redshift."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 961.77,
+"end_time": 962.47,
+"words": "Yeah, yeah, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 962.65,
+"end_time": 963.77,
+"words": "They're going to be at different redshifts."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 965.07,
+"end_time": 968.36,
+"words": "But that doesn't mean that it's, you can still say that's damped lamin alpha and that's damped lamin alpha."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 969.61,
+"end_time": 970.73,
+"words": "I don't know how they do that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 970.73,
+"end_time": 973.07,
+"words": "Yeah, they say all of that is damped Lyman alpha."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 973.07,
+"end_time": 974.47,
+"words": "But you're guessing in a way, though, aren't you?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 974.81,
+"end_time": 978.72,
+"words": "So, but isn't that always the case with something that's not particularly?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 979.19,
+"end_time": 984.49,
+"words": "Well, no, but you see them in all sorts of different red redshifts. It's like the, the Lyman alpha forest, sort of."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 987.53,
+"end_time": 991.33,
+"words": "And I'm not certain I would, I would mark that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 993.61,
+"end_time": 995.16,
+"words": "Hmm, that's a, that's a tricky one."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 995.16,
+"end_time": 996.22,
+"words": "That's a tricky one. Certainly."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 996.5,
+"end_time": 1000.3,
+"words": "If it was, if it was some other spectral feature and then absorbers,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1002.74,
+"end_time": 1003.54,
+"words": "would we mark it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1006.57,
+"end_time": 1021.12,
+"words": "Um, no, I wouldn't because it's they're physical things, not spectral features. You can't point at something on a spectrum and say that's definitely a damped Lyman alpha. Some and I guess it's because they're modifiers of this source type and we wouldn't mark that source type."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1022.32,
+"end_time": 1024.53,
+"words": "But we include modifiers of source type, which we would mark."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1024.91,
+"end_time": 1025.64,
+"words": "We wouldn't mark absorbers."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1025.64,
+"end_time": 1048.2,
+"words": "We're not marking absorbers. But if it was a damped Lyman alpha quasar, then we would mark quasar and we would mark damped Lyman alpha. Right. Well, if it was absorption line quasar, we would mark it. In the manual. Yeah. So it's just, I guess, whether damp climbing alpha is a spectral feature in itself. MM Which I would probably say it was, but then I've never looked at it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1049.47,
+"end_time": 1058.59,
+"words": "I guess it is. Okay. And that it is altering the spectrum, isn't it? I mean, it's a ch change in this spectrum of."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1060.01,
+"end_time": 1067.39,
+"words": "It doesn't have to be something that's specific. I guess, you know, we, we say a big blue bump or a soft or a continuum, and we include those."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1069.13,
+"end_time": 1075.97,
+"words": "But we weren't going to include descriptions of spectral features that were based on fitting. That's true."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1076.43,
+"end_time": 1086.78,
+"words": "We have included power law, though. Have we? Well, no, we included steep soft component, sorry. And here we included breaking the power law because of the break."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1086.95,
+"end_time": 1093.36,
+"words": "Steep soft component. Yeah, breaking the power law is something I'm not certain of. Steep soft component is something you can point at in a spectrum and say."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1093.62,
+"end_time": 1098.37,
+"words": "There's still some degree of fitting in the notes. Yeah. You know, what's steep and what's shallow."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1102.38,
+"end_time": 1103.26,
+"words": "It's tricky."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1104.57,
+"end_time": 1109.07,
+"words": "Let's have that for now. Then, if, if we change our mind later when we go through, we can always come back to it and say, \"No.\""
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1112.38,
+"end_time": 1113.18,
+"words": "um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1114.17,
+"end_time": 1117.74,
+"words": "Again, I'd say this, this is a physical process, not a spectral feature. Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1123.17,
+"end_time": 1125.27,
+"words": "And, uh, absorption again. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1131.93,
+"end_time": 1132.1,
+"words": "Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1132.11,
+"end_time": 1133.17,
+"words": "What have we got different here?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1134.57,
+"end_time": 1135.24,
+"words": "Uh,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1135.86,
+"end_time": 1137.68,
+"words": "I don't have K star, but I should do."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1138.96,
+"end_time": 1140.54,
+"words": "Yeah, that's that one."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1141.46,
+"end_time": 1147.63,
+"words": "And this one here. Oh, we were including feature within spectral feature. We were."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1152.1,
+"end_time": 1153.36,
+"words": "Okay, okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1158.08,
+"end_time": 1159.21,
+"words": "What's wrong with broad H alpha?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1160.57,
+"end_time": 1171.73,
+"words": "I think I just missed it. Right. I think it's not as if it's a, although it's full width south maximum, it's still the, the line within it. Yeah. Okay. All's easy."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1176.96,
+"end_time": 1186.91,
+"words": "Silicon two is an element rather than a in this context. Rather than a line. These are the lines."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1189.3,
+"end_time": 1199.21,
+"words": "I guess what you w if Viather wasn't in there, then you'd have it Silicon two lines at. But without with Viather, I think that means Silicon two derived from these two features."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1204.44,
+"end_time": 1206.08,
+"words": "Yeah, I think so too. That"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1209.43,
+"end_time": 1214.93,
+"words": "that's actually an ionic species, isn't it? Actually, not a spectral feature such on its own."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1215.02,
+"end_time": 1215.67,
+"words": "Yeah, that's true."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1217.63,
+"end_time": 1218.67,
+"words": "Lyman Alpha Forest clouds."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1218.67,
+"end_time": 1221.04,
+"words": "Oh no, we're back to it again."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1222.1,
+"end_time": 1223.88,
+"words": "Lyman Alpha Forest, you can point to on the spectrum."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1225.08,
+"end_time": 1225.87,
+"words": "That's"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1226.63,
+"end_time": 1230.35,
+"words": "true, but Lyman Alpha Forest clouds are source types we aren't marking."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1231.36,
+"end_time": 1239.36,
+"words": "So we haven't, basically, we just haven't got a rule for. Spectral features within a referring to types of source when we're both marking the source. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1242.23,
+"end_time": 1245.04,
+"words": "But we're marking H two and H two regions, for example."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1246.06,
+"end_time": 1248.97,
+"words": "And I don't think we are, because that's not a spectral feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1249.67,
+"end_time": 1260.93,
+"words": "Yeah, but I guess it's not, it's not defined by a spectral feature, though H two region. Whereas Lyman Alpha Forest is defined by the definition of Lyman Alpha Forest clouds is that they have Lyman Alpha Forests."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1261.55,
+"end_time": 1277.43,
+"words": "But saying that isn't the same as saying we've seen that in a spectrum, whereas a Broad line quasar, someone has looked at it and they've seen a broad line. But if you're discussing Lyman Alpha Forest Clouds, they could just be discussing the physical object, which we aren't marking."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1279.79,
+"end_time": 1280.88,
+"words": "Why aren't you marking it then?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1282.17,
+"end_time": 1284.4,
+"words": "Because they weren't, I don't know."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1286.33,
+"end_time": 1287.06,
+"words": "I don't think we were marking it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1287.06,
+"end_time": 1288.59,
+"words": "Anything to be, I didn't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1288.68,
+"end_time": 1292.51,
+"words": "Diffuse emission or. Yeah. Uh huh. Um."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 1293.42,
+"end_time": 1295.64,
+"words": "It, it, it wouldn't count as a source type or."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1296.13,
+"end_time": 1298.42,
+"words": "Well, that's what I'm. Yeah. Yeah. Wondering, really. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1298.61,
+"end_time": 1303.23,
+"words": "um, I w I remembered not marking nebula or clouds or"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1305.3,
+"end_time": 1319.86,
+"words": "Yeah, but this is, um, just one s species of cloud, it's a P a particular species of cloud, not just a general cloud, isn't it? So isn't that different?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1323.23,
+"end_time": 1327.0,
+"words": "It's a modifier of f of clouds, but I d don't think if we're including the"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1329.29,
+"end_time": 1333.67,
+"words": "Yeah. I think if we're not including nebula and clouds, we can't include."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1334.08,
+"end_time": 1336.73,
+"words": "Yeah, but Bob's saying maybe we should be including nebula and clouds."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1336.86,
+"end_time": 1344.87,
+"words": "Perhaps we should have done, but we haven't, but we haven't done the whole thing. So I think maybe we just need to put number don't include diffuse emission."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1350.8,
+"end_time": 1356.29,
+"words": "But then we still have to decide if we don't enable the source, what do we do about the spectral features that define that source?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1358.33,
+"end_time": 1364.08,
+"words": "If we have, for example, broad absorption line object, we mark that. We might broad absorption line in that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1364.43,
+"end_time": 1368.83,
+"words": "But that's because we've to know it's a rad absorption line object, we have seen it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1369.14,
+"end_time": 1372.26,
+"words": "But to, to know this is a Lyman Alpha Forest cloud, we've seen Lyman Alpha Forest."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1375.05,
+"end_time": 1382.71,
+"words": "Um, but it's in the spectrum of another object, though. It, it isn't the spectrum of the."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1383.77,
+"end_time": 1389.79,
+"words": "But it's still a spectral feature, even if it's not. It might be a spectral feature. Yeah. Not in the cloud, but it's a spectral feature in the quasar."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1390.09,
+"end_time": 1394.45,
+"words": "Lyman Alpha Forest. Yeah. And you could point at it. That's true. And say, that is."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1394.8,
+"end_time": 1397.17,
+"words": "Let's keep them. Yeah. Okay. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1397.34,
+"end_time": 1399.02,
+"words": "Even if not marked."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1402.67,
+"end_time": 1404.49,
+"words": "No one else can read that, sorry. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1405.95,
+"end_time": 1410.4,
+"words": "Okay, so Limon Alpha Forest again. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1412.47,
+"end_time": 1422.07,
+"words": "And that definitely is a spectral feature on its own then, because it doesn't even say forest clouds. Yeah. Each helium two optical depth. I think that's an elemental."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1422.45,
+"end_time": 1424.54,
+"words": "Yeah, that's derived. You're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1429.27,
+"end_time": 1429.66,
+"words": "Oh."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1430.57,
+"end_time": 1434.5,
+"words": "Oh, we marked the same lines. Excellent. What have we done differently?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1434.54,
+"end_time": 1436.48,
+"words": "Uh, you've got line brightness temperatures."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1438.94,
+"end_time": 1441.46,
+"words": "It's a derived property of the line. We're gonna have a lot of these."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1441.58,
+"end_time": 1442.16,
+"words": "Yeah, we are."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1442.39,
+"end_time": 1450.28,
+"words": "And we weren't using line. What was the one we didn't do before? Line ratio, we weren't doing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1450.28,
+"end_time": 1457.03,
+"words": "Yeah, I don't think line brightness temperatures counts. Because it's not talking about a specific line. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1457.57,
+"end_time": 1459.38,
+"words": "It's talking about lines. Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1460.25,
+"end_time": 1461.03,
+"words": "I don't think that counts."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1466.63,
+"end_time": 1467.25,
+"words": "Line feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 1470.72,
+"end_time": 1478.55,
+"words": "Um, sorry, can we just go back, uh, one page? Did did you resolve the, the line the different, um, segmentations? Like, uh, the main problem was?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1479.46,
+"end_time": 1480.58,
+"words": "There's only one difference here."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 1481.13,
+"end_time": 1486.98,
+"words": "Oh, sorry, I, I thought it was a problem of like, uh, one having underlined the entire. Oh, sorry. No, no, I, I said okay, sorry."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1489.03,
+"end_time": 1489.85,
+"words": "Quite impressively."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1490.56,
+"end_time": 1491.33,
+"words": "Yes, excellent."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1492.42,
+"end_time": 1493.27,
+"words": "Uh, what's the same?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1493.43,
+"end_time": 1494.62,
+"words": "Damped line in alpha again."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1496.78,
+"end_time": 1497.63,
+"words": "Systems"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1501.26,
+"end_time": 1503.15,
+"words": "and damped Lyman Alpha data."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1504.93,
+"end_time": 1506.13,
+"words": "That's a modifier of data."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1507.69,
+"end_time": 1510.22,
+"words": "I can't even. But if you said,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1511.95,
+"end_time": 1514.49,
+"words": "I mean, that's, that's a type of data."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1515.02,
+"end_time": 1515.73,
+"words": "The continuum spec."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1517.27,
+"end_time": 1518.88,
+"words": "I really don't think that counts."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1520.04,
+"end_time": 1525.98,
+"words": "But if it said damped Lyman Alpha spectrum, you'd mark damped Lyman Alpha because it's in the spectrum, and, and data is equivalent to spectrum."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1528.63,
+"end_time": 1537.22,
+"words": "I think just because it's got a spectral feature in the phrase, you wouldn't, for example, when we were saying silicon two levels, we didn't mark silicon two."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1538.53,
+"end_time": 1542.46,
+"words": "That's, that's because it was towards the spectrum. But if it's saying silicon two line"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1544.37,
+"end_time": 1545.14,
+"words": "levels, then you would."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1545.16,
+"end_time": 1554.28,
+"words": "But what this actually means is we've made some measurements based on damped Lyman alpha measurements, and they tell us this answer, and this answer is in."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1554.28,
+"end_time": 1556.42,
+"words": "I think you're probably right in the case of it being data."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1556.52,
+"end_time": 1557.5,
+"words": "Yeah, I don't think that's right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1562.06,
+"end_time": 1582.31,
+"words": "I'm not sure, actually. I th I think I would mark it, um, in that it is a region of the spectrum, and they are actually using a region of the spectrum as the data. Um, if it's an emission line, but if you both want not to mark it, then fine, don't mark it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1582.66,
+"end_time": 1583.16,
+"words": "Mm-hmm,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1583.91,
+"end_time": 1590.06,
+"words": "if it's an emission line data, would we put it in? I wouldn't, but if it just said, but if it just said emission line, we would."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1592.54,
+"end_time": 1595.32,
+"words": "The, the emission line is strong. The emission line data shows strong."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1599.07,
+"end_time": 1604.32,
+"words": "Then I think it's the same actually. I th I think it's data isn't even needed."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1606.88,
+"end_time": 1614.79,
+"words": "It's inconsistent with the damped Lyman alpha at more than 99% or the damped Lyman alpha feature. If you put feature there rather than data, then you'd mark it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1615.0,
+"end_time": 1616.02,
+"words": "Oh, feature, absolutely."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1616.4,
+"end_time": 1617.79,
+"words": "But I think data is the equivalent of."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 1618.88,
+"end_time": 1666.79,
+"words": "So, from the perspective of the named entity recognition task, so I th I think th there, there was also this one guideline of saying, for example, if something. Uh, sitting under a negation, right? That there was no, um, damped L, Y, Alpha, something, then, um, we, then I think the convention was that we still, that you still would mark that, right? So it's more like a, it's, it's sort of like a quite literal task, so it's really like finding these kind of, uh, these types of strings, uh, rather than really referring to the underlying physical reality, which, I mean, sort of like if, if, if you were to resolve these kind of, uh, cases in order to put them, say, in a database or so, then you'd probably be right in this case, right? But, uh, given that the kind of thing is, that, that this named anti-directing task is, is a much It's a much more, uh, literal thing, like really just find finding these kind of strings. I think in this case, um, I, I would say this is probably an entity. Okay, okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1670.85,
+"end_time": 1685.46,
+"words": "Given that we can argue about it for 10 minutes, it's probably not like clear cut. All right. Damped Lyman Alpha systems. It shouldn't be either of them. It should be damped Lyman Alpha in red, whatever that is, spectral feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1689.77,
+"end_time": 1694.5,
+"words": "And that shouldn't be there at all. Okay. And I've done it twice."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1701.84,
+"end_time": 1703.37,
+"words": "Is that clear enough? Yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1707.3,
+"end_time": 1707.59,
+"words": "Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1707.87,
+"end_time": 1711.48,
+"words": "Source type. Did we have a rule about this?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1712.33,
+"end_time": 1726.96,
+"words": "We were including modifiers. We're including broadline quasars, non broadline quasars as well. So I think we should probably include because flat spectrum radio radio quasars are very different from that's true steep spectrum."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1727.36,
+"end_time": 1728.39,
+"words": "That is true."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1733.51,
+"end_time": 1735.8,
+"words": "We're 10% of the way there. Are we? Excellent."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1737.35,
+"end_time": 1738.65,
+"words": "Just hitting the half an hour mark."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1739.37,
+"end_time": 1740.04,
+"words": "Continua."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1740.05,
+"end_time": 1742.04,
+"words": "Speed up. We're gonna here we go."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1743.31,
+"end_time": 1747.7,
+"words": "Remarkably soft ionizing continua. You're right there, I think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1749.14,
+"end_time": 1761.54,
+"words": "Oh, see that that's talking about the. The flux of, of ionizing photons, rather than the absorption, the continuum of that spectrum. Mm-hmm, yes, I don't like that one."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1765.74,
+"end_time": 1767.21,
+"words": "Oxygen should be there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1767.23,
+"end_time": 1769.34,
+"words": "That's, that's not observed."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1775.17,
+"end_time": 1778.29,
+"words": "Heavy element absorption lines, I think, should be there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1779.1,
+"end_time": 1780.55,
+"words": "I'm happy enough with that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1782.82,
+"end_time": 1783.81,
+"words": "Now what else is different?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1784.26,
+"end_time": 1787.42,
+"words": "Blue shifted. That's okay with me, I don't care."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1789.46,
+"end_time": 1790.98,
+"words": "Yeah, you can have that as well."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1791.65,
+"end_time": 1792.35,
+"words": "Oh, thank you."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1792.51,
+"end_time": 1793.5,
+"words": "There you go, that one."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1795.72,
+"end_time": 1796.3,
+"words": "Next."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1799.19,
+"end_time": 1802.51,
+"words": "You're right, star forming galaxies are distinct."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1803.12,
+"end_time": 1803.78,
+"words": "I think they are."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1808.23,
+"end_time": 1809.34,
+"words": "I don't know why I did that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1809.34,
+"end_time": 1814.25,
+"words": "Yeah, I don't like that at all. Probably because you were doing 7,000 of these."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1814.38,
+"end_time": 1831.62,
+"words": "Yeah, it could be that I was a bit sleepy. Lines from ions? Yeah. You can't tell the difference between a line from an ion and a line from something else. You mean not? Well, you know where they are in the. Well, I guess, yeah, I don't know."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1831.78,
+"end_time": 1834.91,
+"words": "If it was lines from H two, yeah, you'd mark it. That's true."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1836.86,
+"end_time": 1838.18,
+"words": "That's true. All right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1839.13,
+"end_time": 1841.85,
+"words": "Blue wing flux. What were we going to do about flux?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1856.39,
+"end_time": 1856.86,
+"words": "Doesn't say?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1857.12,
+"end_time": 1862.92,
+"words": "Yeah, but the feature itself is blue wing flux, or if it was said blue wing feature, we'd mark feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1866.6,
+"end_time": 1868.55,
+"words": "Yes, it's the amount of stuff in the blue wing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1868.58,
+"end_time": 1869.6,
+"words": "Yeah, I'm happy with that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1873.57,
+"end_time": 1874.58,
+"words": "Line peak,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1880.81,
+"end_time": 1886.46,
+"words": "I think that should be marked. Even though it's talking about increasing line peak, it's also talking about increasing excess blue wing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1890.89,
+"end_time": 1892.46,
+"words": "Shouldn't it actually be excess blue wing flux?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1894.61,
+"end_time": 1894.94,
+"words": "Possibly."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1895.17,
+"end_time": 1895.7,
+"words": "I don't know."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1899.18,
+"end_time": 1899.48,
+"words": "Anyway."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1902.5,
+"end_time": 1904.47,
+"words": "I think line peak is something you can point to."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1904.47,
+"end_time": 1908.18,
+"words": "You can point to it, but can you point to a line peak velocity shift?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1908.55,
+"end_time": 1909.59,
+"words": "No, but you can't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1909.83,
+"end_time": 1912.62,
+"words": "You can't also point to incre increasing blue wing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1913.4,
+"end_time": 1924.64,
+"words": "Well, you can point to blue wing flux because you have your line and there's the blue wing flux. But if a line peak is increasingly shifted, you. Yeah, I don't think that's a feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1925.4,
+"end_time": 1925.74,
+"words": "Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 1928.91,
+"end_time": 1934.67,
+"words": "There's a system issue again, so we should be consistent and keep it, right?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1935.13,
+"end_time": 1936.13,
+"words": "Mm-hmm, yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 1946.11,
+"end_time": 1946.43,
+"words": "Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1947.92,
+"end_time": 1950.26,
+"words": "Neutral hydrogen, gun Peterson absorption."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1953.45,
+"end_time": 1956.25,
+"words": "I think all of that's a spectrum feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1958.92,
+"end_time": 1984.21,
+"words": "It's basically a way of saying the gun Peterson. It's a way of saying the gun Peterson trough, though. Which, if you just said that, well, it's gun Peterson absorption from the neutral hydrogen rather than. I if it was a if it was hydrogen absorption, it'd mark the whole thing. If it was hydrogen line, you would, so you should mark if it was. Or H beta absorption. It's a marks the kind of spectral feature, doesn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 1984.99,
+"end_time": 1986.04,
+"words": "It's a process, isn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 1987.06,
+"end_time": 2004.6,
+"words": "But so's H beta absorb emission is a process from H beta, but it's still, this is a process from neutral hydrogen. I guess what I'm meaning is neutral hydrogen should be in there, and the fact that Gun Peterson comes between it is just a pain. Well, I wouldn't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2005.91,
+"end_time": 2011.42,
+"words": "Have any of it, I think, actually. I think all of that is, um, just the description of a process,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2013.85,
+"end_time": 2014.08,
+"words": "isn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2014.12,
+"end_time": 2016.81,
+"words": "I think I might agree with you,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2019.54,
+"end_time": 2024.05,
+"words": "because this definitely shouldn't be marked, because that is a process now. Yeah,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2026.57,
+"end_time": 2028.44,
+"words": "and if that shouldn't be marked, then that shouldn't be marked."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2029.09,
+"end_time": 2031.64,
+"words": "Okay, let's just cross everything out."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2038.0,
+"end_time": 2038.41,
+"words": "Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2041.75,
+"end_time": 2042.89,
+"words": "Blue shifted absorption."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2050.91,
+"end_time": 2054.24,
+"words": "I think it's a modifier of the thing, and so probably should be there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 2057.87,
+"end_time": 2058.45,
+"words": "Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2059.73,
+"end_time": 2064.6,
+"words": "As in we're pretty weak and strong absorption would count, so I think blue shifted should. Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2066.65,
+"end_time": 2068.03,
+"words": "that's talking about the line, isn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2071.93,
+"end_time": 2072.74,
+"words": "So that should be in."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2076.52,
+"end_time": 2079.22,
+"words": "Mm, yes, okay. You think?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2081.33,
+"end_time": 2082.52,
+"words": "Yeah, it's talking about, uh,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2085.91,
+"end_time": 2094.46,
+"words": "and use strength rather than. It's not the abundance of it or any derived property, it's just the strength of the lines."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2096.32,
+"end_time": 2099.76,
+"words": "You don't think that it actually is abundance, really, in a way?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2104.46,
+"end_time": 2107.24,
+"words": "I'm not sure, but I guess perhaps it is. I'm not sure."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2107.68,
+"end_time": 2108.62,
+"words": "Yeah, I'm not sure either."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2109.0,
+"end_time": 2111.55,
+"words": "Um, let's make a decision."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2119.22,
+"end_time": 2120.31,
+"words": "I guess it could be abundant."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2121.15,
+"end_time": 2125.88,
+"words": "Well, yeah, either that if that shouldn't be in, neither should either of those."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2127.41,
+"end_time": 2136.36,
+"words": "Yes, that's true. I think it probably should then. 'Cause. We will put narrow line strength. I if it said F. F. E. Two line strength, we would definitely put it in."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2137.35,
+"end_time": 2138.6,
+"words": "Yeah, that's right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2138.91,
+"end_time": 2141.01,
+"words": "And I think that's what it's referring to, even though it's not."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2143.54,
+"end_time": 2144.42,
+"words": "It's not saying. Well, but it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2146.39,
+"end_time": 2154.5,
+"words": "Isn't this an elemental, um, abundance that you'd estimate actually using a number of lines? It, it isn't just one discrete"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2156.97,
+"end_time": 2157.95,
+"words": "line in the spectrum, is it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2159.87,
+"end_time": 2161.11,
+"words": "F E two lines."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2163.47,
+"end_time": 2164.12,
+"words": "Well, F E two."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2164.12,
+"end_time": 2166.49,
+"words": "It's an abundance. It's an element, I guess, but it's."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2166.81,
+"end_time": 2169.24,
+"words": "Two is an ionic species that'll have a number of."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2171.51,
+"end_time": 2173.85,
+"words": "Lines in the spectrum, and you'll estimate"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2178.41,
+"end_time": 2181.81,
+"words": "on the abundance of the species actually using all the lines."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2182.75,
+"end_time": 2190.83,
+"words": "Uh, but it says strength rather than abundance. I think that's still looking at the amount of flux coming out of the out of all the FE two lines rather than."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2191.76,
+"end_time": 2193.41,
+"words": "We've marked thing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2193.43,
+"end_time": 2194.84,
+"words": "Have we marked things like?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2196.16,
+"end_time": 2200.29,
+"words": "Yeah, I don't know if we've marked things like silicon one throughout."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2201.15,
+"end_time": 2210.74,
+"words": "In general, we haven't. If it's specifically saying it's a line. Yeah. But I guess the question is, does this specifically refer to a line? And I maybe it's not clear enough to mark."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2211.51,
+"end_time": 2212.06,
+"words": "Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2213.27,
+"end_time": 2213.92,
+"words": "Let's not mark it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2213.94,
+"end_time": 2216.51,
+"words": "Yeah, if we don't mark it, though, we definitely shouldn't mark these two, should we?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2216.68,
+"end_time": 2223.92,
+"words": "Well, no, 'cause that's line, narrow line. If it said at F. E. Two line strength, then we would mark it. 'Cause You're talking about the line of it rather than the I element."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2225.28,
+"end_time": 2225.87,
+"words": "Do you agree with that?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2226.11,
+"end_time": 2226.91,
+"words": "I think so."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2227.08,
+"end_time": 2231.63,
+"words": "If that's true, then they're leaving out the word line, I don't think, should mean that it shouldn't be marked."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2231.69,
+"end_time": 2233.09,
+"words": "The word line should be in there, or"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2234.91,
+"end_time": 2236.5,
+"words": "We know what they mean, right? Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2237.5,
+"end_time": 2238.05,
+"words": "I think they mean,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2240.33,
+"end_time": 2244.73,
+"words": "I think they mean the line strength rather than the Fe2 abundance. Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2244.91,
+"end_time": 2245.53,
+"words": "Well then have a look."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2245.53,
+"end_time": 2247.13,
+"words": "That's what they probably mean next."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2251.25,
+"end_time": 2252.67,
+"words": "Yes, bloated star."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2253.61,
+"end_time": 2258.0,
+"words": "Oh, is that what that means? Yeah. Oh yeah. Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2259.23,
+"end_time": 2260.77,
+"words": "Um, take out line."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2263.23,
+"end_time": 2272.39,
+"words": "Mm-hmm. And that's just the one that's just the one color, as is that you're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2273.07,
+"end_time": 2274.03,
+"words": "I think"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2279.16,
+"end_time": 2279.7,
+"words": "you're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2279.7,
+"end_time": 2280.84,
+"words": "That counts, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2290.41,
+"end_time": 2291.75,
+"words": "Yep, yeah, I too, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2296.51,
+"end_time": 2297.48,
+"words": "And you're right there as well."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2298.72,
+"end_time": 2302.31,
+"words": "It's a physical process. Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2306.86,
+"end_time": 2307.4,
+"words": "That counts."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2307.4,
+"end_time": 2313.46,
+"words": "Yes, that was one I wasn't sure about because I'm going to do fur infrared. Yeah. And if it was mid infrared, if it was ULIX, you'd put it in."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2318.14,
+"end_time": 2320.67,
+"words": "That's just the wrong net. That's this."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2321.97,
+"end_time": 2322.98,
+"words": "This should be a source in this."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2323.1,
+"end_time": 2324.62,
+"words": "Shouldn't be. Should it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2325.64,
+"end_time": 2326.19,
+"words": "I don't know."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2326.83,
+"end_time": 2330.83,
+"words": "M, does those count as modifiers? Active? We definitely include active."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2331.98,
+"end_time": 2335.84,
+"words": "Yes, I guess the problem is G two. What does that mean?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 2336.18,
+"end_time": 2340.46,
+"words": "I presumed it kind of elliptical, is it? E two is kind of elliptical."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2340.61,
+"end_time": 2341.53,
+"words": "I don't know what the J means."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2341.53,
+"end_time": 2342.05,
+"words": "Okay, right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2343.21,
+"end_time": 2347.29,
+"words": "Guess that's one I just didn't know what it. I thought it was a catalog."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2353.82,
+"end_time": 2355.58,
+"words": "H alpha, I think, should be marked."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2356.22,
+"end_time": 2361.86,
+"words": "Those can. Does that not mean a? A broadband detection. And does that count?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2363.23,
+"end_time": 2364.14,
+"words": "Sorry, what's the"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2364.75,
+"end_time": 2365.74,
+"words": "H alpha detection?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2367.69,
+"end_time": 2371.57,
+"words": "Yeah, you're still detecting the line, even if you're detecting it from broadband filters."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 2374.64,
+"end_time": 2377.59,
+"words": "But don't we say we don't do that? Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2380.08,
+"end_time": 2380.68,
+"words": "Ah,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2381.33,
+"end_time": 2382.21,
+"words": "I'm right, look."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2382.51,
+"end_time": 2385.52,
+"words": "Don't include modifiers of regions or systems, e.g."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2386.27,
+"end_time": 2387.8,
+"words": "Borderline regions. You are right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2387.8,
+"end_time": 2389.68,
+"words": "Systems. That's why I wasn't doing it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2389.68,
+"end_time": 2392.69,
+"words": "And now a line nebulae. Okay, we need to go back and change that. You're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2394.73,
+"end_time": 2397.35,
+"words": "Okay, where was it? It started here. Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2401.11,
+"end_time": 2403.18,
+"words": "where did it? So we mark."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2406.05,
+"end_time": 2407.38,
+"words": "We have got nebulae marked here."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2409.99,
+"end_time": 2414.4,
+"words": "Yeah, but, uh, modifiers of these systems is the."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2414.4,
+"end_time": 2415.24,
+"words": "Give a yell if you see one."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2415.52,
+"end_time": 2419.23,
+"words": "Yeah, we could always change this if we think we're right, rather than going back through."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2419.24,
+"end_time": 2422.43,
+"words": "So damped Lyman alpha absorbers shouldn't be in there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2423.78,
+"end_time": 2426.98,
+"words": "Based on this, but we could change this rule rather than changing all those things."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2427.51,
+"end_time": 2432.47,
+"words": "But then the, I mean, I've probably used that rule half the time and just forgotten to use it other times."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 2434.31,
+"end_time": 2452.97,
+"words": "Um, just about changing rules, I mean, in a sense, you also want to make sure that the annotation, that they, the agreements that you arrive on today, that they're consistent with what you did before, right? So, uh, I mean, this really only displays those cases where you disagreed. Right. But if you sort of like change a rule now on the fly, then that might be, then that might, uh, create inconsistency."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2453.59,
+"end_time": 2461.23,
+"words": "Yes, I, I'm sure I followed that rule sometimes and just forgotten. So let's take that out. Um, um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2466.99,
+"end_time": 2468.58,
+"words": "Lyman Alpha Forest here. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2470.99,
+"end_time": 2476.13,
+"words": "But Lyman Alpha Forest should be in here because it's not talking about, uh, it's not modifier."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2476.19,
+"end_time": 2476.93,
+"words": "Yeah, that's fine."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2480.9,
+"end_time": 2482.25,
+"words": "Damp Lyman Alpha Systems."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2484.61,
+"end_time": 2486.87,
+"words": "Damp Lyman Alpha Data."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2492.26,
+"end_time": 2497.81,
+"words": "Data, I think we should keep in. Okay. Because it's would be the same as feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2500.68,
+"end_time": 2506.1,
+"words": "I, I still don't think data is the same as spectrum, but because the data is a spectrum. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2506.74,
+"end_time": 2507.73,
+"words": "I still don't like it, but."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2508.6,
+"end_time": 2510.43,
+"words": "Final viewable, but I don't have passion."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2510.44,
+"end_time": 2512.09,
+"words": "I wouldn't, I think, now, probably."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2523.24,
+"end_time": 2525.85,
+"words": "And this one comes out as well. Yep."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2528.98,
+"end_time": 2529.81,
+"words": "Okay, so we want."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2530.98,
+"end_time": 2532.26,
+"words": "Yeah, just cross that out."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2537.86,
+"end_time": 2537.98,
+"words": "Yep."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2540.86,
+"end_time": 2541.15,
+"words": "Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2562.11,
+"end_time": 2570.34,
+"words": "Oops. Whether right. So what were we looking at this page for anyway? It was for something like HL detection detection. Uh,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2572.58,
+"end_time": 2577.05,
+"words": "broadband detections isn't don't include. But I wouldn't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2577.29,
+"end_time": 2579.58,
+"words": "Is HL detection?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2580.98,
+"end_time": 2584.44,
+"words": "Whether you just said it would be a narrowband detection, narrowband imaging detection. All right, good."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2586.12,
+"end_time": 2586.64,
+"words": "I think so."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2588.64,
+"end_time": 2588.88,
+"words": "H."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2588.88,
+"end_time": 2593.86,
+"words": "Alpha emitters are not a distinct class of source, I don't think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2593.87,
+"end_time": 2594.64,
+"words": "No, they aren't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2597.97,
+"end_time": 2598.38,
+"words": "Line."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 2602.08,
+"end_time": 2607.85,
+"words": "Just out of curiosity, this narrow and broadband that that refers to the type of spectrogram that you have, like on the type of filter, or is it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2607.85,
+"end_time": 2609.96,
+"words": "Yeah, exactly that. Yeah, exactly that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2611.26,
+"end_time": 2621.41,
+"words": "But I guess if you're picking out a spectral feature, even with a broadband or narrowband, then it's still a spectral feature feature. If you're picking out a line, yeah, w however you pick it out."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2625.86,
+"end_time": 2630.7,
+"words": "Line on its own. I think there's gonna be a lot of those, which makes life simpler."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2631.9,
+"end_time": 2632.71,
+"words": "Okay, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2634.98,
+"end_time": 2635.26,
+"words": "Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2640.55,
+"end_time": 2642.73,
+"words": "This is another systems thing. Yep."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2648.44,
+"end_time": 2653.07,
+"words": "Absorption profiles. I think that I think the whole thing should actually be marked."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2656.8,
+"end_time": 2663.08,
+"words": "Even with complex, how far should we go? Complex, just absorption profiles."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 2664.43,
+"end_time": 2665.96,
+"words": "MM um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2668.45,
+"end_time": 2670.8,
+"words": "yeah, absorption profiles. I'll go for. Why not?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2678.74,
+"end_time": 2679.24,
+"words": "Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2683.04,
+"end_time": 2686.05,
+"words": "Lyman Alpha Forest Line blanketing or Lyman Alpha Forest Line?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2688.06,
+"end_time": 2689.08,
+"words": "Yeah, take out the blanketing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2691.0,
+"end_time": 2691.55,
+"words": "Is"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2696.19,
+"end_time": 2696.68,
+"words": "this?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2698.75,
+"end_time": 2699.4,
+"words": "Ah, right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2700.23,
+"end_time": 2702.28,
+"words": "Is it a system? Yep."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2707.58,
+"end_time": 2710.54,
+"words": "VLBI is an instrument. Oh, is it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2711.0,
+"end_time": 2712.47,
+"words": "No, VLBI is a network."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 2713.08,
+"end_time": 2714.15,
+"words": "It's, it's a. This is it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2714.71,
+"end_time": 2717.51,
+"words": "VLBI is interferometer. It's a technique. It's not a. Yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2717.81,
+"end_time": 2721.96,
+"words": "The network is an instrument, though. V. Isn't it? What's it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2721.96,
+"end_time": 2726.34,
+"words": "It's called something else, isn't it? The VL. Very long baseline array."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2726.56,
+"end_time": 2727.69,
+"words": "Yeah, so you can't really use it."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2728.01,
+"end_time": 2730.25,
+"words": "If you had an A on the end, it would be the net instrument."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2730.53,
+"end_time": 2736.16,
+"words": "This is VLBI network image. So do they mean the VLBI?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2736.84,
+"end_time": 2737.75,
+"words": "Isn't all of"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2739.96,
+"end_time": 2741.7,
+"words": "this is an instrument if you have it all, isn't it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2742.03,
+"end_time": 2746.48,
+"words": "European VLBI net is it an it's an insta group instrument, not a research group."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2747.11,
+"end_time": 2755.03,
+"words": "Yes, it takes an image. So research group would take an image. Okay, let's. How much of modifiers are we putting in?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2757.17,
+"end_time": 2757.7,
+"words": "Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2758.83,
+"end_time": 2761.78,
+"words": "it's only supposed to be proper names, but I don't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2762.03,
+"end_time": 2762.72,
+"words": "Which it is."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2762.72,
+"end_time": 2763.67,
+"words": "Uh, yeah, is that?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2764.02,
+"end_time": 2767.12,
+"words": "So this whole thing is an instrument from 1.6?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2767.14,
+"end_time": 2767.91,
+"words": "That's born, I think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2767.91,
+"end_time": 2768.48,
+"words": "European."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2769.03,
+"end_time": 2778.02,
+"words": "Oh, I think just, uh, um, s. Or just from V. O. B. I. Starting with, um, Europe."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2781.61,
+"end_time": 2783.74,
+"words": "It is in Canada. Oh, I see, I see. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2785.1,
+"end_time": 2787.12,
+"words": "So is this like it's a subset of the BRBA?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2788.62,
+"end_time": 2793.2,
+"words": "Uh, yes. Uh-huh. Just in Europe. Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2795.22,
+"end_time": 2805.61,
+"words": "But it's actually Merlin and all the, um, international analogs in Europe, all hooked up into one instrument, basically. Cool. Yeah. Okay. Right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2809.02,
+"end_time": 2809.27,
+"words": "Uh,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2811.65,
+"end_time": 2813.2,
+"words": "that is a source name. You're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2821.45,
+"end_time": 2823.57,
+"words": "That's just broadband, isn't it? Borderline emission."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2825.79,
+"end_time": 2827.39,
+"words": "Yeah, that's so that shouldn't be marked."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2835.36,
+"end_time": 2841.51,
+"words": "Radio loud objects. It's not raid. It's not a mod for the re."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2841.73,
+"end_time": 2843.07,
+"words": "It's not a regional system."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2843.62,
+"end_time": 2846.07,
+"words": "We say something about objects, and I think it's that we don't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2847.01,
+"end_time": 2848.79,
+"words": "Anything ending in object, we don't expect. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2851.95,
+"end_time": 2853.07,
+"words": "So, none of those."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2861.89,
+"end_time": 2863.32,
+"words": "Now we've both marked line ratios here."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2863.62,
+"end_time": 2864.91,
+"words": "Yeah, but we shouldn't have done."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2869.29,
+"end_time": 2870.49,
+"words": "And that's the same. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2874.99,
+"end_time": 2878.97,
+"words": "Continue. Yeah. That's fair enough. It's certainly not a source name."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2880.65,
+"end_time": 2884.26,
+"words": "And there it's different because you're talking about the ionizing continuum."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2884.53,
+"end_time": 2890.22,
+"words": "Yeah, that means which is a that's a process. It's a processor. It's a it's the type of photons. It's not the continuum you're looking at."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2896.6,
+"end_time": 2899.28,
+"words": "I think you can point to line pairs. Sure, you can. Yep."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2902.77,
+"end_time": 2904.17,
+"words": "That shouldn't be in there. Nope."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2906.3,
+"end_time": 2907.13,
+"words": "Lisa showed that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2914.21,
+"end_time": 2918.77,
+"words": "You're right there. It's all one big spectral feature."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2921.32,
+"end_time": 2923.33,
+"words": "And nebula shouldn't be marked."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2925.62,
+"end_time": 2926.32,
+"words": "Have we agreed on that?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2928.4,
+"end_time": 2936.1,
+"words": "We only agreed that so far we've only agreed that we can't include spectral features modifying nebula, but I don't see yet where it's written down that you can't."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2936.1,
+"end_time": 2937.62,
+"words": "We did mark nebula, yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2942.82,
+"end_time": 2949.6,
+"words": "It was things that weren't distinct, like, yeah, but see, there's so many different kinds of nebula, I think, is why I wasn't doing it. Mm-hmm."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2949.9,
+"end_time": 2952.99,
+"words": "Yeah, it's a difficult one, but if we're going to stick to it, let's stick."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2952.99,
+"end_time": 2955.07,
+"words": "Yeah, if we're going to have them, let's have them."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2960.91,
+"end_time": 2963.29,
+"words": "What's different? Oh, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 2963.96,
+"end_time": 2966.2,
+"words": "Um, don't mind."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2967.35,
+"end_time": 2970.31,
+"words": "I think if we put stop putting that in, we could get confused."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2970.58,
+"end_time": 2971.85,
+"words": "Mm, you're right there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2976.32,
+"end_time": 2976.83,
+"words": "Mm-hmm,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 2980.37,
+"end_time": 2981.98,
+"words": "you're right there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2983.14,
+"end_time": 2983.84,
+"words": "Source time, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2990.01,
+"end_time": 2992.03,
+"words": "Line blanketing, I think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 2992.36,
+"end_time": 2995.15,
+"words": "I know, I don't think I do, do I?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 2995.15,
+"end_time": 2998.23,
+"words": "We had line blanketing just now, we included it, I think it may. Did you?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 2998.45,
+"end_time": 3001.78,
+"words": "I thought it was a process and that it, it wasn't included."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3003.29,
+"end_time": 3003.83,
+"words": "Where was it?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3005.82,
+"end_time": 3007.25,
+"words": "We did just have it. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3007.66,
+"end_time": 3010.62,
+"words": "It wasn't that far back, was it? I don't think."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3010.92,
+"end_time": 3011.76,
+"words": "No, it wasn't that far back."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3011.78,
+"end_time": 3016.87,
+"words": "Lyman Forest Line blanket. We took the everything out. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3016.87,
+"end_time": 3017.71,
+"words": "I don't think that should be in."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3022.86,
+"end_time": 3023.79,
+"words": "That's all the same. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3028.01,
+"end_time": 3032.53,
+"words": "Uh, that's a source name. Yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3033.53,
+"end_time": 3036.74,
+"words": "Yes, it is. Red and blue components."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3039.99,
+"end_time": 3041.06,
+"words": "I think you're right there as well."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3043.59,
+"end_time": 3043.81,
+"words": "MM"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3046.23,
+"end_time": 3047.29,
+"words": "Yeah. You could say."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3047.29,
+"end_time": 3048.59,
+"words": "Yeah, I think I'm right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3051.94,
+"end_time": 3052.23,
+"words": "Really?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3054.56,
+"end_time": 3056.38,
+"words": "Yeah, I think in the same way that you can point to"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3058.62,
+"end_time": 3061.49,
+"words": "the soft X. Rays or, or the hard X. Rays, you can point to the red and the."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3061.76,
+"end_time": 3068.96,
+"words": "Well, I would argue about that, you see, because I think that I mean that you only extract that after you actually model a sp spectrum, don't you?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3070.16,
+"end_time": 3076.54,
+"words": "Hmm, hmm, the soft excess you can definitely point to on an X-ray thing. You know if there's one there or not."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3076.7,
+"end_time": 3080.07,
+"words": "You could say that's that. So, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3080.07,
+"end_time": 3081.0,
+"words": "You're saying you wouldn't know it was."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3081.0,
+"end_time": 3082.7,
+"words": "Some components, though, as such."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3084.06,
+"end_time": 3084.89,
+"words": "Oh, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3085.03,
+"end_time": 3095.81,
+"words": "So, we're talking about the, the continuum, though. If you have a galaxy spectrum, you could say there's the blue component, there's the red component to the spectrum. Yeah. Oh, I see what you mean. Like, it comes from adding two different things together."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3095.82,
+"end_time": 3097.53,
+"words": "Yeah, that's, that's what I'm thinking. That"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3098.52,
+"end_time": 3099.39,
+"words": "I can see that, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3102.26,
+"end_time": 3107.57,
+"words": "It's actually really after you actually modeled a spectrum, not just actually looking at a spectrum."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3107.82,
+"end_time": 3108.96,
+"words": "Yes. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3109.23,
+"end_time": 3119.39,
+"words": "I give that for red and blue components, but I wouldn't probably give that for soft component. Because a soft excess is a, I mean, that's an X-ray thing. Like a break, you said."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3119.39,
+"end_time": 3122.71,
+"words": "If it said red or blue excess rather than red or blue component."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3122.82,
+"end_time": 3127.61,
+"words": "Yeah, but on component it is means it's an element actually in the model, though."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3127.81,
+"end_time": 3129.02,
+"words": "Yeah, I take out red and blue."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3132.15,
+"end_time": 3139.92,
+"words": "That's which means maybe we should take out soft, but well it's such a basic sort of you look at a spectrum and you say that's a,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3140.52,
+"end_time": 3143.72,
+"words": "a soft excess, it's a soft the excess is, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3143.95,
+"end_time": 3154.09,
+"words": "But I'm looking if you modeled it with two parts, one that had a harder and softer spectrum. Hubble and Hubble Deepfield South. Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3155.6,
+"end_time": 3157.01,
+"words": "Hubble and Hubble Deep South."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3159.12,
+"end_time": 3161.98,
+"words": "I didn't include it. Although it does apply to the test."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3161.98,
+"end_time": 3166.69,
+"words": "I might read it. Yeah. But yeah. Let's keep going."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3166.89,
+"end_time": 3171.27,
+"words": "So, so did we have a soft component earlier? Yes. So we sh should kill it. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3172.58,
+"end_time": 3174.18,
+"words": "Anyone remember when? No."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3176.0,
+"end_time": 3177.86,
+"words": "I think actually pretty early on, I'd have thought."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3177.86,
+"end_time": 3178.69,
+"words": "Stuff at the beginning."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3181.35,
+"end_time": 3183.29,
+"words": "There it is. Nope. Excellent."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3190.02,
+"end_time": 3192.4,
+"words": "Um, right. How about?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3199.04,
+"end_time": 3201.01,
+"words": "Right, the top one I think you should include"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3203.81,
+"end_time": 3205.6,
+"words": "possibly with flux as well, though."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3208.82,
+"end_time": 3209.51,
+"words": "Yeah, okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3218.45,
+"end_time": 3220.13,
+"words": "Yeah, that's fine. I'm happy with it. And then,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3221.79,
+"end_time": 3222.57,
+"words": "yes, the whole thing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3232.56,
+"end_time": 3240.8,
+"words": "Hyzer radio galaxies. Now, what did we say about acronyms where part of it was useful? Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3244.99,
+"end_time": 3251.79,
+"words": "do we, uh, do we make a decision about Hyzer radio galaxies? Because I think they are discussed as a separate source type, aren't they?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 3253.81,
+"end_time": 3256.43,
+"words": "Well, are they? Hmm, Hyzer radio galaxies?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3256.98,
+"end_time": 3257.67,
+"words": "Only just"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3259.85,
+"end_time": 3263.2,
+"words": "i interesting because on the hour it's at Hyzer, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3264.01,
+"end_time": 3267.13,
+"words": "Yeah, I don't think we should mark high redshift in that."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3267.61,
+"end_time": 3269.55,
+"words": "Yeah, they are just redshift. But yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3269.78,
+"end_time": 3270.39,
+"words": "They're just, yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3270.68,
+"end_time": 3272.5,
+"words": "What do we say about acronyms where?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3273.79,
+"end_time": 3276.6,
+"words": "Where part of it's useful? I think you're supposed to mark the whole thing, aren't you?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3276.6,
+"end_time": 3277.24,
+"words": "Yes, I think you are."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3277.24,
+"end_time": 3278.02,
+"words": "Yeah, so you're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3287.04,
+"end_time": 3287.63,
+"words": "Um,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3288.33,
+"end_time": 3290.84,
+"words": "Seaford 1.8 and 1.9 galaxies."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3293.8,
+"end_time": 3300.05,
+"words": "It's a subclassification of Seafords. Gnome would make us. You wouldn't say we're talking about C for 1.8."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3300.56,
+"end_time": 3304.38,
+"words": "Well, people do though, don't they? It's pretty stupid, but they."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3307.01,
+"end_time": 3307.97,
+"words": "I think they probably are."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3308.77,
+"end_time": 3310.2,
+"words": "Yeah, I think so. Separate."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3310.42,
+"end_time": 3315.3,
+"words": "It's just the and that's a noise. Mission line feature we're going to include. Yep."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3322.16,
+"end_time": 3324.82,
+"words": "Galaxy formation doesn't count."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3327.23,
+"end_time": 3327.43,
+"words": "And."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3328.68,
+"end_time": 3329.92,
+"words": "Ah, now this is one."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3329.93,
+"end_time": 3330.61,
+"words": "That counts."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3331.18,
+"end_time": 3336.66,
+"words": "Where it should be this one, but what have you done if these are doubly underlined? Has it just plotted the top color?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 3338.63,
+"end_time": 3345.03,
+"words": "Oh, was it actually possible to doubly underline things? Um, I don't know which one it would display then."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3345.98,
+"end_time": 3353.17,
+"words": "Okay, because what we want here, let's just mark what we want and mark that, but with also a borderline."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3356.42,
+"end_time": 3357.03,
+"words": "I can't write."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 3357.28,
+"end_time": 3362.55,
+"words": "I, I actually didn't know that was possible to have this. So you, you allowed this kind of embedded annotations, right?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3362.6,
+"end_time": 3371.04,
+"words": "Okay, because quite often. Uh, an object class is defined by a spectral feature. Mm-hmm. Okay. Like borderline radio galaxies. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3377.09,
+"end_time": 3378.15,
+"words": "Borderlines."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3378.37,
+"end_time": 3380.08,
+"words": "Yeah, I think think that should go in."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3387.45,
+"end_time": 3388.71,
+"words": "Just the wrong mind."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3389.09,
+"end_time": 3392.64,
+"words": "Wrong color for a few things. Oh, it's over here. Hyperluminous galaxy."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3394.99,
+"end_time": 3399.07,
+"words": "If you're having ultra luminous, yeah. MM Then I think you have to have hyperlinks."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3399.07,
+"end_time": 3404.31,
+"words": "So yeah, this is just a color issue. Is it? Where is it? Oh, right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3404.78,
+"end_time": 3407.35,
+"words": "And Q. S. O. is not. Yeah, you're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3408.1,
+"end_time": 3410.37,
+"words": "Yeah, this should not be in that one."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3410.98,
+"end_time": 3411.11,
+"words": "Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3416.14,
+"end_time": 3416.84,
+"words": "ISM."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3418.14,
+"end_time": 3418.8,
+"words": "It's diffuse."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3420.35,
+"end_time": 3421.5,
+"words": "So it probably shouldn't be in there."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3423.87,
+"end_time": 3427.36,
+"words": "The ISM isn't a source type. Is it? No."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3427.47,
+"end_time": 3428.16,
+"words": "I don't think so."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3430.04,
+"end_time": 3431.57,
+"words": "What were we doing about Nebula again? I've forgotten."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3432.82,
+"end_time": 3435.34,
+"words": "We're now including Nebula, aren't we? Okay. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3439.02,
+"end_time": 3439.09,
+"words": "Mm,"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3440.62,
+"end_time": 3442.42,
+"words": "what have we done? Features."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3449.4,
+"end_time": 3450.58,
+"words": "Flex spectrum radio."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3451.02,
+"end_time": 3452.59,
+"words": "Yeah, we've decided to create."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3456.75,
+"end_time": 3459.69,
+"words": "Strong drop in the continuum. I think you're right there. Okay."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3463.57,
+"end_time": 3465.41,
+"words": "Nope. I think you're right again."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3465.85,
+"end_time": 3468.2,
+"words": "That's just the place. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3475.37,
+"end_time": 3477.3,
+"words": "We aren't doing emission line objects."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3479.69,
+"end_time": 3483.24,
+"words": "And we're not doing emission line when it's a modifier of objects, are we?"
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3483.27,
+"end_time": 3484.65,
+"words": "Oh no, we aren't doing that either. You're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3485.56,
+"end_time": 3490.24,
+"words": "The question is, are emission line objects a separate class of source? I think they are."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3492.36,
+"end_time": 3492.83,
+"words": "No."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3492.86,
+"end_time": 3496.1,
+"words": "But you're arguing not to have anything with object in it, though. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3497.13,
+"end_time": 3498.09,
+"words": "Yes, you're right."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3498.19,
+"end_time": 3499.45,
+"words": "So that goes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S6",
+"start_time": 3499.45,
+"end_time": 3500.65,
+"words": "Yeah, anything I do with objects."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S5",
+"start_time": 3500.65,
+"end_time": 3501.29,
+"words": "So nothing."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3501.33,
+"end_time": 3504.56,
+"words": "And see if it galaxies should be one. You're right there. Yeah."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S4",
+"start_time": 3508.93,
+"end_time": 3509.54,
+"words": "Yes."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S2",
+"start_time": 3511.9,
+"end_time": 3512.91,
+"words": "You've got to be seventy."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S1",
+"start_time": 3515.12,
+"end_time": 3516.58,
+"words": "That's pretty good. That's nearly a third."
+},
+{
+"session_id": "EN2006a",
+"speaker": "S3",
+"start_time": 3518.82,
+"end_time": 3521.31,
+"words": "And you'll speed you up as well, I think. So."
+}
+]

@@ -1,0 +1,63 @@
+{
+ "words_from": "2027-01-02-thewhisper-final",
+ "embedding": "nemo_en_titanet_small.onnx",
+ "threshold": 0.6,
+ "turns_from": "small-0.6-turns",
+ "snap_to_sentences": true,
+ "tie": "first",
+ "method": "segmentation",
+ "merge": null,
+ "note": "0.7.6's speaker step (turns of small-0.6) on the same words",
+ "meetings": {
+  "ES2011a": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 5
+  },
+  "ES2011c": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 6
+  },
+  "IS1008b": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 6
+  },
+  "IS1008d": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 7
+  },
+  "TS3004a": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 11
+  },
+  "TS3004c": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 9
+  },
+  "IB4001": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 6
+  },
+  "IB4004": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 7
+  },
+  "EN2006a": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 31
+  },
+  "EN2009b": {
+   "seconds": 0.0,
+   "peak_gb": 0.05,
+   "labels": 9
+  }
+ }
+}

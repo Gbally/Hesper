@@ -1,0 +1,44 @@
+{
+ "ES2011c": {
+  "wer": 0.1928,
+  "cpwer": 0.2601,
+  "people": 4,
+  "labels_1pct": 5,
+  "labels": 5
+ },
+ "IS1008b": {
+  "wer": 0.1132,
+  "cpwer": 0.1178,
+  "people": 4,
+  "labels_1pct": 4,
+  "labels": 4
+ },
+ "TS3004c": {
+  "wer": 0.2476,
+  "cpwer": 0.3306,
+  "people": 4,
+  "labels_1pct": 6,
+  "labels": 7
+ },
+ "IB4001": {
+  "wer": 0.1867,
+  "cpwer": 0.2734,
+  "people": 4,
+  "labels_1pct": 5,
+  "labels": 7
+ },
+ "IB4004": {
+  "wer": 0.2064,
+  "cpwer": 0.2513,
+  "people": 4,
+  "labels_1pct": 4,
+  "labels": 4
+ },
+ "EN2006a": {
+  "wer": 0.2706,
+  "cpwer": 0.3949,
+  "people": 4,
+  "labels_1pct": 5,
+  "labels": 9
+ }
+}

@@ -1,21 +1,25 @@
 """Who said what, on the AMI meetings of ami.py: Hesper's speaker separation, scored alone.
 
 The words stay fixed (the timed words of one ami.py run); only the speaker step changes, done as
-the app does it (hesper.diarize.speakers, then each word to the turn it overlaps most, then
-sentences kept whole). Scored like the public benchmark: cpWER (MeetEval; the words of each
-reference speaker against the best-matching label) minus the run's WER tells how many words
-went to the wrong person; and the number of labels holding 1 % of the words or more.
+the app does it (turns, then each word to the turn it overlaps most, then sentences kept whole).
+Two speaker steps: `--method words`, the app's since 2027-01 (hesper.diarize.speakers_from_words: a
+voiceprint per piece of transcript between pauses, grouped by voice, then voices merged), and
+`--method segmentation`, the app's before (hesper.diarize.speakers: pyannote segmentation +
+clustering; called "app" in the runs made before the switch, as "pieces" was the words method).
+Scored like the public benchmark: cpWER (MeetEval; the words of each reference speaker against the
+best-matching label) minus the run's WER tells how many words went to the wrong person; and the
+number of labels holding 1 % of the words or more.
 
   PY="$HOME/Library/Application Support/Hesper/venv/bin/python"
-  "$PY" eval/asr_bench/ami_speakers.py run --words 2027-01-01-cohere-nano-all --tag small-0.6
-  "$PY" eval/asr_bench/ami_speakers.py run --words ... --embedding work/models/nemo_en_titanet_large.onnx --threshold 0.6 --tag large-0.6
+  "$PY" eval/asr_bench/ami_speakers.py run --words 2027-01-01-cohere-nano-fixed-all --tag words
+  "$PY" eval/asr_bench/ami_speakers.py run --words ... --method segmentation --threshold 0.6 --tag small-0.6
+  "$PY" eval/asr_bench/ami_speakers.py run --words ... --method segmentation --embedding work/models/nemo_en_titanet_large.onnx --tag large-0.6
   <python with meeteval + jiwer + whisper-normalizer> eval/asr_bench/ami_speakers.py score
 
-Other ways, same scoring: --method pieces (no segmentation model: a voiceprint per piece of
-transcript between pauses, grouped by voice); --turns-from <run> (reuse a run's speaker turns, only
-the words' assignment changes: --no-snap, --tie shorter). 2027-01: the pieces method's threshold was
-chosen on the quick meetings (ES2011a IS1008d TS3004a EN2009b) and checked on the 6 others
-("-heldout" runs; "app-heldout" = the app's method on the same 6).
+--turns-from <run> reuses a run's speaker turns, only the words' assignment changes (--no-snap,
+--tie shorter). 2027-01: the words method's two thresholds were chosen on the quick meetings
+(ES2011a IS1008d TS3004a EN2009b) and checked on the 6 others ("-heldout" runs; "app-heldout" =
+segmentation on the same 6).
 """
 import argparse
 import json
@@ -41,62 +45,15 @@ def _speaker_step(m, embedding, threshold):
     return [[t.start, t.end, t.speaker] for t in turns]
 
 
-def _segment_step(m, words_run, embedding, threshold, gap=0.5, longest=12.0):
-    """Another way to tell the speakers apart, without the segmentation model: the transcript is
-    cut where speech pauses (≥ `gap` s), at ends of sentence and every `longest` s; each piece of a
-    second or more gets a voiceprint; pieces are grouped by voice (average linkage, cosine ≥
-    `threshold`); shorter pieces join the closest voice, or the speaker before when too short for a
-    print. A change of speaker can then only fall where speech breaks."""
-    import numpy as np
-    from scipy.cluster.hierarchy import fcluster, linkage
-
+def _words_step(m, words_run, embedding, same_piece, same_voice, small_share):
+    """hesper.diarize.speakers_from_words on an AMI meeting, in its own process."""
     from hesper import diarize, voices
+    from hesper.transcribe import Word
     if embedding:
         diarize.EMBEDDING_MODEL = voices.EMBEDDING_MODEL = Path(embedding).resolve()
-    audio = ami.load(m)
-    words = json.loads((ami.WORK / "words" / words_run / f"{m}.json").read_text())
-    pieces, cur = [], []
-    for w in words:
-        if cur and (w[0] - cur[-1][1] >= gap or cur[-1][2].rstrip().endswith((".", "?", "!"))
-                    or w[1] - cur[0][0] > longest):
-            pieces.append(cur)
-            cur = []
-        cur.append(w)
-    if cur:
-        pieces.append(cur)
-    spans = [(p[0][0], p[-1][1]) for p in pieces]
-    prints = {}
-    for i, (a, b) in enumerate(spans):
-        if b - a >= 0.5:
-            v = voices.embed(audio[int(a * 16000): int(b * 16000)])
-            prints[i] = v / (np.linalg.norm(v) or 1)
-    long = [i for i in prints if spans[i][1] - spans[i][0] >= 1.0]
-    label = {}
-    if len(long) >= 2:
-        groups = fcluster(linkage(np.stack([prints[i] for i in long]), "average", metric="cosine"),
-                          1 - threshold, "distance")
-        for i, g in zip(long, groups):
-            label[i] = int(g)
-    elif long:
-        label[long[0]] = 1
-    # voices with under 5 s in all: a few pieces in another tone, they join the closest main voice
-    size = {}
-    for i, g in label.items():
-        size[g] = size.get(g, 0) + spans[i][1] - spans[i][0]
-    centre = {g: np.mean([prints[i] for i in label if label[i] == g], axis=0) for g in size}
-    main = [g for g in size if size[g] >= 5] or list(size)
-    for i, g in list(label.items()):
-        if g not in main:
-            label[i] = max(main, key=lambda h: float(prints[i] @ centre[h]))
-    for i in prints:
-        if i not in label and main:
-            label[i] = max(main, key=lambda h: float(prints[i] @ centre[h]))
-    turns, prev = [], main[0] if main else 1
-    for i, (a, b) in enumerate(spans):
-        prev = label.get(i, prev)
-        turns.append([a, b, prev])
-    order = {}
-    return [[a, b, order.setdefault(g, len(order))] for a, b, g in turns]
+    words = [Word(*w) for w in json.loads((ami.WORK / "words" / words_run / f"{m}.json").read_text())]
+    turns, _ = diarize.speakers_from_words(ami.load(m), words, 0, 0, same_piece, same_voice, small_share)
+    return [[t.start, t.end, t.speaker] for t in turns]
 
 
 def speaker_for_shorter(word, turns):
@@ -126,10 +83,16 @@ def cmd_run(a):
 
     if a.embedding:
         diarize.EMBEDDING_MODEL = voices.EMBEDDING_MODEL = Path(a.embedding).resolve()
+    a.method = {"app": "segmentation", "pieces": "words"}.get(a.method, a.method)
+    if a.threshold is None:
+        a.threshold = diarize.SAME_PIECE if a.method == "words" else 0.6
+    if a.method == "words":
+        a.merge = None if a.no_merge else diarize.SAME_VOICE if a.merge is None else a.merge
+        a.small_share = diarize.SMALL_SHARE if a.small_share is None else a.small_share
     out = RESULTS / a.tag
     out.mkdir(parents=True, exist_ok=True)
     meta = {"words_from": a.words, "embedding": Path(diarize.EMBEDDING_MODEL).name, "threshold": a.threshold,
-            "turns_from": a.turns_from, "snap_to_sentences": not a.no_snap, "tie": a.tie, "method": a.method,
+            "turns_from": a.turns_from, "snap_to_sentences": not a.no_snap, "tie": a.tie, "method": a.method, "merge": a.merge, "small_share": a.small_share,
             "note": a.note, "meetings": {}}
     if a.turns_from:  # the speaker step of an earlier run, only the words' assignment changes
         old_meta = json.loads((RESULTS / a.turns_from / "run.json").read_text())
@@ -145,7 +108,7 @@ def cmd_run(a):
             else:
                 import multiprocessing as mp
                 with mp.get_context("spawn").Pool(1) as pool:
-                    job = (_segment_step, (m, a.words, a.embedding, a.threshold)) if a.method == "pieces" else \
+                    job = (_words_step, (m, a.words, a.embedding, a.threshold, a.merge, a.small_share)) if a.method == "words" else \
                         (_speaker_step, (m, a.embedding, a.threshold))
                     turns = [diarize.Turn(*t) for t in pool.apply(*job)]
         dt = time.time() - t0
@@ -188,11 +151,16 @@ def cmd_score(a):
              "Written by `ami_speakers.py score`. Same words in every run (from the ami.py run named); "
              "cpWER − WER = words given to the wrong person. Labels: those holding ≥ 1 % of the words, "
              "then how many meetings got the right number (AMI: 4, EN2009b: 3). "
-             "`pieces-*`: a voiceprint per piece of transcript between pauses (`--method pieces`); its threshold was "
-             "chosen on the 4 quick meetings (`-quick`) and checked on the 6 others (`-heldout`; `app-heldout` = the "
-             "app's method on those 6). `v-*`: the app's turns (from `small-0.6-turns`), words assigned another way.", "",
-             "| Run | Embedding | Threshold | WER | cpWER | cpWER − WER | Right count | Small labels | Time |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "`small-*`, `large-*`, `app-*`: segmentation, the app's method before 2027-01 (threshold = its "
+             "clustering threshold). `pieces-*` (one pass) and `p2-*` (two passes: pieces, then voices merged; "
+             "threshold-merge in the name), `words-*`: a voiceprint per piece of transcript between pauses, the "
+             "app's method since 2027-01 (threshold = how alike two pieces must be). Its settings were chosen on "
+             "the 4 quick meetings (`-quick`) and checked on the 6 others (`-heldout`; `app-heldout` = segmentation "
+             "on those 6). `ss-*`: a voice with under that share of the speech joins the closest one (0.03 kept). "
+             "`words-final`, `segmentation-final`: 0.8.0's method and 0.7.6's, on the words of 0.8.0's code "
+             "(TheWhisper). `v-*`: segmentation's turns (from `small-0.6-turns`), words assigned another way.", "",
+             "| Run | Method | Embedding | Threshold | Merge | WER | cpWER | cpWER − WER | Right count | Small labels | Time |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for d in sorted(p for p in RESULTS.iterdir() if (p / "run.json").exists()):
         meta = json.loads((d / "run.json").read_text())
         e = n = ce = cn = right = small = 0
@@ -219,7 +187,11 @@ def cmd_score(a):
                          "people": len({s["speaker"] for s in ref}), "labels_1pct": main, "labels": len(per)}
         (d / "score.json").write_text(json.dumps(detail, indent=1))
         k = len(meta["meetings"])
-        lines.append(f"| {d.name} | {meta['embedding']} | {meta['threshold']} | {e / n:.1%} | **{ce / cn:.1%}** | "
+        method = {"app": "segmentation", "pieces": "words"}.get(meta.get("method") or "app", meta.get("method"))
+        if meta.get("turns_from"):
+            method = "segmentation (reused turns)"
+        merge = meta.get("merge") if meta.get("merge") is not None else "–"
+        lines.append(f"| {d.name} | {method} | {meta['embedding']} | {meta['threshold']} | {merge} | {e / n:.1%} | **{ce / cn:.1%}** | "
                      f"{(ce / cn - e / n) * 100:.1f} | {right}/{k} | {small} | {secs / 60:.1f} min |")
     (RESULTS / "README.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
@@ -232,13 +204,19 @@ def main():
     r.add_argument("--words", required=True, help="an ami.py run whose timed words to use")
     r.add_argument("--tag", required=True)
     r.add_argument("--embedding", help="speaker embedding model (.onnx); default: the app's")
-    r.add_argument("--threshold", type=float, default=0.6, help="clustering threshold (the app's default: 0.6)")
+    r.add_argument("--threshold", type=float, help="segmentation: clustering threshold (default 0.6); words: how alike "
+                   "two pieces' voiceprints must be (default diarize.SAME_PIECE)")
     r.add_argument("--meetings", default="all")
     r.add_argument("--note", default="")
     r.add_argument("--turns-from", help="reuse the speaker turns saved by an earlier run (no speaker step)")
     r.add_argument("--no-snap", action="store_true", help="don't move speaker changes to sentence ends")
-    r.add_argument("--method", default="app", choices=["app", "pieces"],
-                   help="app: hesper.diarize.speakers; pieces: a voiceprint per piece of transcript between pauses")
+    r.add_argument("--method", default="words", choices=["words", "segmentation", "pieces", "app"],
+                   help="words: the app's since 2027-01; segmentation: the app's before (pieces, app: their old names)")
+    r.add_argument("--merge", type=float, help="words: how alike two voices' minute-long voiceprints must be to merge "
+                   "(default diarize.SAME_VOICE)")
+    r.add_argument("--no-merge", action="store_true", help="words: skip merging voices")
+    r.add_argument("--small-share", type=float, help="words: a voice with less than this share of the meeting's speech "
+                   "joins the closest one (default diarize.SMALL_SHARE)")
     r.add_argument("--tie", default="first", choices=["first", "shorter"],
                    help="a word two turns cover as much: the app's (the turn that started first) or the shorter turn")
     r.set_defaults(f=cmd_run)

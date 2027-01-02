@@ -1,0 +1,41 @@
+{
+ "engine": "whisper-faster",
+ "model": {
+  "name": "large-v3-turbo",
+  "code": "hesper.transcribe.transcribe, PC path (faster-whisper)",
+  "device": "cpu/int8"
+ },
+ "settings": {
+  "language": "en"
+ },
+ "load_s": 0.8,
+ "note": "Hesper's PC path, faster-whisper large-v3-turbo, CPU int8",
+ "started": "2027-01-01T23:34:02+00:00",
+ "machine": "arm64, 27.0.1",
+ "meetings": {
+  "ES2011a": {
+   "audio_min": 18.56,
+   "seconds": 531.1,
+   "peak_gb": 3.37,
+   "words": 1982
+  },
+  "IS1008d": {
+   "audio_min": 24.68,
+   "seconds": 661.7,
+   "peak_gb": 3.17,
+   "words": 3524
+  },
+  "TS3004a": {
+   "audio_min": 22.42,
+   "seconds": 488.6,
+   "peak_gb": 3.25,
+   "words": 2306
+  },
+  "EN2009b": {
+   "audio_min": 41.24,
+   "seconds": 938.5,
+   "peak_gb": 4.76,
+   "words": 6364
+  }
+ }
+}
