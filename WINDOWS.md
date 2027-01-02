@@ -268,6 +268,56 @@ does**:
 - `.github/workflows/linux.yml` builds the Windows app on every push touching these files, so a
   change that breaks either app shows there.
 
+### Next: 0.8.0, TheWhisper and speakers from the words (2027-01-02, Mac side done)
+
+Version 0.8.0 (pyproject, both csproj, uv.lock, the bug report template). Measured on real meetings (AMI, see
+`eval/asr_bench/README.md` → Findings, 2027-01).
+
+What changed for Windows and Linux (shared code) — **written on the Mac, not compiled there** (no .NET SDK on the Mac;
+the Linux workflow on push is the first build):
+- **TheWhisper large-v3-turbo is the speech model** (TheStage AI's retrained turbo, CC BY 4.0), converted to
+  CTranslate2 for Hesper: [Nibjorg/thewhisper-large-v3-turbo-ct2](https://huggingface.co/Nibjorg/thewhisper-large-v3-turbo-ct2).
+  On 4 AMI meetings, PC path on the Mac's CPU: 28.1 % → 24.0 % of words wrong, 24.5 → 25.7 min per audio hour, same
+  memory. Engine default (`config.py`), `Settings.cs` fallback, first in the catalog's `windows.speech`
+  (`catalog/models.json`: installed apps see it once a release publishes the catalog).
+- **One-time move** (`AppModel.cs` `MoveToTheWhisper`, `Settings.MovingToTheWhisper` / `MovedToTheWhisper`): a PC still
+  on the old default (`large-v3-turbo`) downloads TheWhisper when nothing is recorded or processed (the engine runs one
+  job at a time, so a meeting that ends during the download waits for it), switches, then deletes the old model. A
+  download that fails says nothing (`Job.Quiet`) and is tried again at the next start; a model chosen in Settings
+  meanwhile is kept; anyone on another model is left alone. Called from `EveryMinute` and when the download ends.
+- **Speakers from the words** (`diarize.speakers_from_words`, config `speaker_method = "words"`): after Whisper, a
+  voiceprint per piece of transcript between pauses, grouped by voice, then voices merged. No second process beside
+  Whisper any more; a voice with under 3 % of the speech joins the closest one. On 10 AMI meetings, words given to the
+  wrong person 10.4 → 3.7 points, and much less memory. `speaker_method = "segmentation"` in config.toml gives the old
+  method back. With it, three fixes: a word Whisper stretched across the silence cut out stays in its stretch
+  (`audio.condense`; one came out 274 s long), a voiceprint reads at most 100 s (`voices.embed`; the speaker model
+  failed past ~2 min and stopped the meeting's processing), and `transcribe` returns the words in time order (out of
+  order, a line ran backwards).
+- **Silence cut** (`transcribe.py`, 1043a07): the bar follows each recording's background noise (a fixed one cut most
+  of the speech of quiet recordings). Greeting words are no longer taken for names.
+- **Credits** (About → Credits, `app.js` + `i18n-windows.json`): "Speech: TheWhisper by TheStage AI (CC BY 4.0), based on
+  OpenAI Whisper (MIT), via faster-whisper."; THIRD_PARTY_NOTICES.md has TheWhisper's row.
+
+Test on the PC, then release:
+1. Build, 0 errors; `eval\test_rules.py`.
+2. **The move**, in a test setup (HESPER_HOME) set up with 0.7.6's default (`large-v3-turbo` installed and chosen): start
+   0.8.0 → within a minute TheWhisper downloads (Settings → AI models shows it), becomes the speech model, and
+   `large-v3-turbo` is deleted. Again with the network off during the download: no error shown, still on the old model,
+   tried again at the next start. And with another speech model chosen: nothing happens.
+3. A real call (or an imported recording with 3+ people): the words and the speakers look right; Task Manager's peak
+   memory while it transcribes.
+4. On the RTX 3080 (`uv sync --frozen --extra cuda`): a recording processed with TheWhisper on the GPU.
+5. Release, once the Mac has published v0.8.0 (from `main`): `.\scripts\release_windows.ps1 "What's new"`, then
+   `-Publish`. What's new:
+   ```
+   - New speech model, TheWhisper (by TheStage AI): about a sixth fewer words wrong in real meetings. Hesper downloads it by itself and removes the old one, unless you chose another model
+   - Speakers are found from the transcript: fewer words given to the wrong person, and much less memory
+   - Quiet recordings no longer lose speech before it is transcribed
+   - "Hello" and "Hi" are no longer taken for names
+   ```
+6. Store: `scripts\store_windows.ps1` → MSIX **0.8.0.0**, then a Partner Center update (What's new in
+   `win/Store/LISTING.md`).
+
 ### Next: 0.7.6, fixes (code review of 2026-12-21, checked in the code)
 
 Version 0.7.6 (pyproject, both csproj, uv.lock, the bug report template).

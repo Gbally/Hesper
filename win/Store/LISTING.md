@@ -128,16 +128,13 @@ Free and open source (MIT): https://github.com/Gbally/Hesper
 Always tell the other participants that you're recording, and follow your company's rules and the law where you are.
 ```
 
-**What's new in this version** (0.7.6)
+**What's new in this version** (0.8.0)
 
 ```
-- New optional notes model, Qwen4 35B: our best notes, for PCs with an NVIDIA graphics card (8 GB) and 32 GB of memory (a 32 GB download)
-- Skipped speech is found: a stretch of speech that came out with no words is transcribed again
-- A meeting in a language you didn't tick no longer loses the other side's lines
-- Updated speech recognition engine
-- An error no longer stops the queue; quitting stops the notes engine, and a meeting quit while its notes were being written gets them at the next start
-- Settings and notes are saved more safely, also in a OneDrive folder
-- Small fixes: numbers that look like dates no longer stop the notes, imported transcripts keep their times, the brief shows for every meeting of a series
+- New speech model, TheWhisper (by TheStage AI): about a sixth fewer words wrong in real meetings. Hesper switches to it by itself and removes the old model, unless you chose another one
+- Speakers are found from the transcript: fewer words given to the wrong person, and much less memory
+- Quiet recordings no longer lose speech before it is transcribed
+- Greetings like "Hello" are no longer taken for names
 ```
 
 **Short description**
@@ -211,16 +208,13 @@ Gratuit et open source (MIT) : https://github.com/Gbally/Hesper
 Prévenez toujours les autres participants que vous enregistrez, et respectez les règles de votre entreprise et la loi de votre pays.
 ```
 
-**What's new in this version** (0.7.6)
+**What's new in this version** (0.8.0)
 
 ```
-- Nouveau modèle de notes en option, Qwen4 35B : nos meilleures notes, pour les PC avec une carte graphique NVIDIA (8 Go) et 32 Go de mémoire (32 Go à télécharger)
-- Les paroles sautées sont retrouvées : un passage parlé resté sans aucun mot est transcrit à nouveau
-- Une réunion dans une langue que vous n'avez pas cochée ne perd plus les phrases des autres participants
-- Moteur de reconnaissance vocale mis à jour
-- Une erreur n'arrête plus la file d'attente ; quitter Hesper arrête le moteur de notes, et une réunion interrompue pendant l'écriture de ses notes les reçoit au prochain démarrage
-- Réglages et notes enregistrés de façon plus sûre, y compris dans un dossier OneDrive
-- Petites corrections : les nombres qui ressemblent à des dates n'arrêtent plus les notes, les transcriptions importées gardent leurs horaires, le rappel avant réunion s'affiche pour chaque réunion d'une série
+- Nouveau modèle de reconnaissance vocale, TheWhisper (de TheStage AI) : environ un sixième de mots erronés en moins dans les vraies réunions. Hesper l'adopte tout seul et supprime l'ancien modèle, sauf si vous en avez choisi un autre
+- Les intervenants sont reconnus à partir de la transcription : moins de mots attribués à la mauvaise personne, et beaucoup moins de mémoire utilisée
+- Les enregistrements à faible volume ne perdent plus de paroles avant la transcription
+- Les salutations comme « Bonjour » ne sont plus prises pour des noms
 ```
 
 **Short description**
@@ -294,16 +288,13 @@ Gratis y de código abierto (MIT): https://github.com/Gbally/Hesper
 Avisa siempre a los demás participantes de que estás grabando, y respeta las normas de tu empresa y la ley de tu país.
 ```
 
-**What's new in this version** (0.7.6)
+**What's new in this version** (0.8.0)
 
 ```
-- Nuevo modelo de notas opcional, Qwen4 35B: nuestras mejores notas, para PC con una tarjeta gráfica NVIDIA (8 GB) y 32 GB de memoria (descarga de 32 GB)
-- Se recupera el habla omitida: un tramo hablado que quedó sin palabras se transcribe de nuevo
-- Una reunión en un idioma que no marcaste ya no pierde las frases de los demás
-- Motor de reconocimiento de voz actualizado
-- Un error ya no detiene la cola; al salir de Hesper se detiene el motor de notas, y una reunión interrumpida mientras se escribían sus notas las recibe en el siguiente inicio
-- Los ajustes y las notas se guardan de forma más segura, también en una carpeta de OneDrive
-- Pequeñas correcciones: los números que parecen fechas ya no detienen las notas, las transcripciones importadas conservan sus tiempos, el aviso previo aparece en cada reunión de una serie
+- Nuevo modelo de reconocimiento de voz, TheWhisper (de TheStage AI): alrededor de una sexta parte menos de palabras erróneas en reuniones reales. Hesper lo adopta solo y elimina el modelo anterior, salvo que hayas elegido otro
+- Los participantes se identifican a partir de la transcripción: menos palabras atribuidas a la persona equivocada y mucha menos memoria
+- Las grabaciones con poco volumen ya no pierden habla antes de transcribirse
+- Los saludos como «Hola» ya no se toman por nombres
 ```
 
 **Short description**
@@ -377,16 +368,13 @@ Gratuito e de código aberto (MIT): https://github.com/Gbally/Hesper
 Sempre avise os outros participantes de que você está gravando, e siga as regras da sua empresa e a lei do seu país.
 ```
 
-**What's new in this version** (0.7.6)
+**What's new in this version** (0.8.0)
 
 ```
-- Novo modelo de notas opcional, Qwen4 35B: nossas melhores notas, para PCs com placa de vídeo NVIDIA (8 GB) e 32 GB de memória (download de 32 GB)
-- A fala omitida é recuperada: um trecho falado que ficou sem nenhuma palavra é transcrito de novo
-- Uma reunião em um idioma que você não marcou não perde mais as falas dos outros
-- Mecanismo de reconhecimento de fala atualizado
-- Um erro não interrompe mais a fila; sair do Hesper encerra o mecanismo de notas, e uma reunião interrompida enquanto suas notas eram escritas as recebe na próxima inicialização
-- Ajustes e notas são salvos com mais segurança, também em uma pasta do OneDrive
-- Pequenas correções: números que parecem datas não interrompem mais as notas, as transcrições importadas mantêm seus horários, o lembrete antes da reunião aparece em cada reunião de uma série
+- Novo modelo de reconhecimento de fala, TheWhisper (da TheStage AI): cerca de um sexto a menos de palavras erradas em reuniões reais. O Hesper passa a usá-lo sozinho e remove o modelo antigo, a menos que você tenha escolhido outro
+- Os participantes são identificados a partir da transcrição: menos palavras atribuídas à pessoa errada e muito menos memória
+- Gravações com volume baixo não perdem mais falas antes da transcrição
+- Cumprimentos como "Olá" não são mais confundidos com nomes
 ```
 
 **Short description**
@@ -460,16 +448,13 @@ Hesper は会議を録音し、PC 上でメモにまとめます。クラウド�
 録音するときは必ずほかの参加者に伝え、会社の規則と各国の法律に従ってください。
 ```
 
-**What's new in this version** (0.7.6)
+**What's new in this version** (0.8.0)
 
 ```
-- 新しいオプションのメモ用モデル Qwen4 35B：これまでで最良のメモを作成します。8 GB の NVIDIA グラフィックス カードと 32 GB のメモリを搭載した PC 向け（ダウンロードは 32 GB）
-- 抜け落ちた発言を補完：言葉がまったく書き起こされなかった発話部分を、もう一度文字起こしします
-- 選択していない言語の会議でも、相手の発言が失われなくなりました
-- 音声認識エンジンを更新
-- エラーが起きても処理待ちの会議は止まりません。Hesper を終了するとメモ生成エンジンも停止し、メモの作成中に中断された会議は次回の起動時に処理されます
-- 設定とメモをより安全に保存（OneDrive フォルダーでも）
-- 小さな修正：日付に似た数字でメモ作成が止まる問題、読み込んだ文字起こしの時刻、定例会議ごとの事前のお知らせ
+- 新しい音声認識モデル TheWhisper（TheStage AI 製）：実際の会議での誤認識が約 6 分の 1 減少。別のモデルを選んでいない場合は Hesper が自動で切り替え、古いモデルを削除します
+- 話者を文字起こしから判別：別の人の発言として扱われる言葉が減り、メモリ使用量も大幅に減少
+- 音量の小さい録音でも、文字起こしの前に発言が失われなくなりました
+- 「Hello」などのあいさつが名前として扱われなくなりました
 ```
 
 **Short description**
@@ -543,16 +528,13 @@ Hesper 录制你的会议并在你的电脑上整理成笔记：任何内容都�
 录音前请务必告知其他参与者，并遵守你所在公司的规定和当地法律。
 ```
 
-**What's new in this version** (0.7.6)
+**What's new in this version** (0.8.0)
 
 ```
-- 新增可选笔记模型 Qwen4 35B：我们目前最好的笔记，适用于配备 NVIDIA 显卡（8 GB）和 32 GB 内存的电脑（需下载 32 GB）
-- 找回漏掉的语音：有人说话却没有转写出任何文字的片段会重新转写
-- 会议使用了你未勾选的语言时，不再丢失其他人的发言
-- 更新了语音识别引擎
-- 出错时不再中断处理队列；退出 Hesper 时笔记引擎会一并停止，生成笔记时被中断的会议会在下次启动时继续处理
-- 设置和笔记的保存更安全，在 OneDrive 文件夹中也是如此
-- 小修复：看起来像日期的数字不再中断笔记，导入的转写保留时间，系列会议的每一次都会显示会前提醒
+- 新的语音识别模型 TheWhisper（由 TheStage AI 开发）：真实会议中的错误词减少约六分之一。除非你选择了其他模型，Hesper 会自动切换并删除旧模型
+- 根据转写内容识别发言人：被归到错误发言人的词更少，内存占用也大大降低
+- 音量较小的录音在转写前不再丢失语音
+- “Hello” 等问候语不再被当作人名
 ```
 
 **Short description**
